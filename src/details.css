@@ -31,7 +31,8 @@
   display: block;
   width: 100%;
   height: auto;
-  mix-blend-mode: multiply;
+  mix-blend-mode: var(--art-blend);
+  filter: var(--art-filter);
 }
 .campus a {
   position: absolute;
@@ -66,7 +67,7 @@
 }
 .lostSign > svg:first-child {
   fill: none;
-  stroke: #17181b;
+  stroke: var(--ink);
   stroke-linecap: round;
   stroke-linejoin: round;
   stroke-width: 10;
@@ -92,6 +93,8 @@
   font-size: 14px;
 }
 .emptySearch img {
+  mix-blend-mode: var(--art-blend);
+  filter: var(--art-filter);
   width: 92px;
   display: block;
   margin: 0 auto 16px;
@@ -144,7 +147,7 @@
   font: inherit;
   font-size: 15px;
   border: 1px solid var(--line);
-  background: white;
+  background: var(--surface);
   color: inherit;
   padding: 9px;
   border-radius: 9px;
@@ -159,8 +162,8 @@
   cursor: default;
 }
 .stepForm button:has(svg) {
-  background: #e6f8ee;
-  color: #08733b;
+  background: light-dark(#e6f8ee, #17372c);
+  color: light-dark(#08733b, #70e4ae);
   opacity: 1;
   box-shadow: none;
 }

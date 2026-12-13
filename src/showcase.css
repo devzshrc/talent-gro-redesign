@@ -18,12 +18,12 @@
   flex: none;
 }
 .storyLead button:hover {
-  background: #f5f5f7;
+  background: var(--soft);
 }
 .storyGrid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  border: 1px solid #dddde1;
+  border: 1px solid var(--rule);
   border-radius: 11px;
   overflow: hidden;
   background: var(--line);
@@ -32,7 +32,7 @@
 }
 .storyMain,
 .scene {
-  background: white;
+  background: var(--surface);
   display: grid;
   padding: clamp(20px, 2vw, 34px);
   gap: 22px;
@@ -41,7 +41,7 @@
 }
 .storyMain {
   grid-row: span 2;
-  background: #f3f3f5;
+  background: var(--soft);
   grid-template-rows: 1fr auto;
 }
 .storyCopy h3 {
@@ -61,7 +61,7 @@
   align-self: end;
   width: 88%;
   margin: auto auto 0;
-  background: white;
+  background: var(--surface);
   box-shadow: 0 2px 8px #17172206;
   border-radius: 10px 10px 0 0;
   border: 1px solid var(--line);
@@ -92,7 +92,7 @@
 .sampleRail i,
 .sampleFoot i,
 .sampleTask em {
-  background: #eeeef0;
+  background: var(--selected);
   border-radius: 6px;
   display: block;
   height: 8px;
@@ -136,18 +136,18 @@
   border-radius: 6px;
 }
 .sheetTitle span[data-done="true"] {
-  color: #00894b;
-  background: #effaf4;
+  color: light-dark(#00894b, #70e4ae);
+  background: light-dark(#effaf4, #17372c);
 }
 .sampleTask {
   border-bottom: 1px dashed var(--line);
-  color: #56565f;
+  color: var(--muted);
 }
 .sampleTask i {
   height: 15px;
   width: 15px;
   border-radius: 5px;
-  border: 1px solid #ddd;
+  border: 1px solid var(--rule);
   display: grid;
   place-items: center;
   flex: none;
@@ -199,7 +199,7 @@
 .statusPill,
 .skillPill,
 .conversation div {
-  background: white;
+  background: var(--surface);
   border: 1px solid var(--line);
   padding: 10px 14px;
   box-shadow:
@@ -241,7 +241,7 @@
   left: 10%;
   background: repeating-linear-gradient(
     90deg,
-    #d9d9df 0 1px,
+    var(--rule) 0 1px,
     transparent 1px 20px
   );
   mask-image: linear-gradient(black, transparent);
@@ -256,7 +256,7 @@
 .conversation span {
   gap: 5px;
   margin: 0 0 7px 5px;
-  color: #585861;
+  color: var(--muted);
 }
 .conversation .friend {
   width: 17px;
@@ -276,10 +276,10 @@
 .logTrack div {
   height: 36px;
   gap: 10px;
-  color: #75757f;
+  color: var(--muted);
 }
 .logTrack [data-active="true"] {
-  color: #18191c;
+  color: var(--ink);
 }
 .logTrack [data-active="true"] svg {
   color: #00ad58;

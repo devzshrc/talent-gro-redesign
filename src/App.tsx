@@ -1,3 +1,4 @@
+import { ThemeSwitch, useTheme } from "./Theme";
 import { MorphLabel } from "./MorphLabel";
 import { DirectoryPage, entries, institutions } from "./Directory";
 import NumberFlow from "@number-flow/react";
@@ -218,6 +219,7 @@ function Header({ navigate }: { navigate?: (org: boolean) => void }) {
         <a href="/blog">Blog</a>
       </nav>
       <div className="actions">
+        <ThemeSwitch />
         <a className="btn light" href={url(9)}>
           Book a Call
         </a>
@@ -276,12 +278,12 @@ function Report() {
             key={r}
             points={skills.map((_, i) => point(i, r)).join(" ")}
             fill="none"
-            stroke="#e0e1eb"
+            stroke="var(--rule)"
           />
         ))}
         {points.map(([x, y], i) => (
           <g key={i}>
-            <path stroke="#e0e1eb" d={"M100 90L" + point(i, 80)} />
+            <path stroke="var(--rule)" d={"M100 90L" + point(i, 80)} />
             <polygon
               points={["100,90", points[i], points[(i + 1) % 6]].join(" ")}
               fill="#8040ff"
@@ -710,7 +712,7 @@ function RouteArt({
       <svg viewBox="0 0 400 200" fill="none">
         <path
           d="M-10 148 H68 C125 148 106 55 162 55 S201 146 256 146 S284 70 350 70 H410"
-          stroke="#c6c6cf"
+          stroke="var(--strong-rule)"
           strokeWidth="1.5"
           strokeDasharray="4 5"
         />
@@ -1762,11 +1764,12 @@ function ProgramFinder() {
   );
 }
 function Organization() {
+  const theme = useTheme();
   return (
     <>
       <BorderBeam
         size="md"
-        theme="light"
+        theme={theme}
         colorVariant="colorful"
         strength={0.7}
         duration={7}

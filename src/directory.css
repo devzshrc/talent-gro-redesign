@@ -8,7 +8,7 @@
   align-items: center;
   gap: 6%;
   padding: clamp(44px, 6vw, 96px) 4%;
-  background: radial-gradient(ellipse 32% 64% at 79% 50%, #f6f5ff, transparent);
+  background: radial-gradient(ellipse 32% 64% at 79% 50%, light-dark(#f6f5ff, #221e37), transparent);
   font-size: 14px;
   color: var(--muted);
   border-bottom: 1px dashed var(--line);
@@ -18,7 +18,7 @@
   margin: 0 5px;
 }
 .localHero h1 {
-  color: #18191c;
+  color: var(--ink);
   text-wrap: balance;
   font-size: clamp(38px, 4.2vw, 68px);
 }
@@ -35,7 +35,6 @@
   width: 100%;
   height: clamp(170px, 20vw, 295px);
   object-fit: contain;
-  mix-blend-mode: multiply;
 }
 .directory #content {
   padding: clamp(30px, 4vw, 64px) 4%;
@@ -124,7 +123,7 @@
   width: 100%;
   padding: 14px;
   object-fit: contain;
-  background: #f7f7f9;
+  background: var(--panel);
   background-blend-mode: multiply;
   border-radius: 10px;
 }
@@ -158,8 +157,8 @@
 }
 .localFilters [aria-pressed="true"],
 .localFilters [aria-current="page"] {
-  background: #18191c;
-  color: white;
+  background: var(--ink);
+  color: var(--inverse);
 }
 .directory
   :is(
@@ -170,12 +169,12 @@
     .pageIndex a
   ):hover {
   box-shadow: 0 3px 12px #24194a0d;
-  border-color: #bdbacb;
+  border-color: var(--strong-rule);
 }
 .directorySearch {
   width: 100%;
   max-width: 450px;
-  background: #fafafa;
+  background: var(--panel);
   border: 1px solid var(--line);
   padding: 14px;
   border-radius: 10px;
@@ -197,8 +196,8 @@
   display: grid;
   align-self: start;
   position: sticky;
-  top: 26px;
-  max-height: 88vh;
+  top: calc(var(--nav-offset) + 20px);
+  max-height: calc(100dvh - var(--nav-offset) - 40px);
   overflow: auto;
   gap: 2px;
   padding-right: 12px;
@@ -209,14 +208,14 @@
 }
 .pageIndex a {
   font-size: 14px;
-  color: #585860;
+  color: var(--muted);
   border-radius: 8px;
 }
 .pageIndex a:hover {
-  background: #f6f6f8;
+  background: var(--soft);
 }
 .localPart:target h2 {
-  color: #6344b5;
+  color: light-dark(#6344b5, #c5acff);
 }
 .directory .localPart.answers {
   width: 100%;
@@ -260,7 +259,7 @@
   height: 40px;
   display: grid;
   place-items: center;
-  background: #f7f7f9;
+  background: var(--panel);
   border-radius: 8px;
 }
 .episodeList button {
@@ -280,7 +279,7 @@
   grid-template-columns: auto 1fr;
   align-items: center;
   gap: 16px;
-  background: #f8f8fa;
+  background: var(--panel);
 }
 .enquire h2 {
   margin: 0;
@@ -301,7 +300,7 @@
 }
 .directory .enquire a,
 .directory .recordGrid a {
-  color: #5a40c0;
+  color: light-dark(#5a40c0, #c5acff);
 }
 @media (max-width: 960px) {
   .recordGrid,
@@ -319,7 +318,7 @@
     gap: 22px;
   }
   .localHero {
-    background: white;
+    background: var(--surface);
     padding: 30px 2%;
   }
   .localHero .localSketch {
@@ -351,7 +350,8 @@
   inset: 0;
   grid-template: minmax(0, 1fr) / minmax(0, 1fr);
   place-items: center;
-  mix-blend-mode: multiply;
+  mix-blend-mode: var(--art-blend);
+  filter: var(--art-filter);
 }
 .courseList .inkScene {
   inset: 14px;

@@ -1,3 +1,4 @@
+import { ThemeSwitch } from "./Theme";
 import { MorphLabel } from "./MorphLabel";
 import { Progress, NextStep, Ink } from "./Details";
 import { useEffect, useState, useRef } from "react";
@@ -200,6 +201,7 @@ export function Library() {
           <ArrowLeft size={15} />
           Back to TalentGro
         </a>
+        <ThemeSwitch />
         <button
           aria-label="Open library"
           onClick={() => drawer.current?.showModal()}

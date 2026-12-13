@@ -1,7 +1,7 @@
 main {
   position: relative;
   --paper-shadow:
-    inset 0 1px 0 #ffffffd9, 0 2px 5px #17172906, 0 12px 32px #17172908;
+    inset 0 1px 0 light-dark(#ffffffd9, #ffffff0d), 0 2px 5px #17172906, 0 12px 32px #17172908;
 }
 main h2 {
   letter-spacing: -0.055em;
@@ -34,20 +34,20 @@ main .stage .window {
 }
 main .stage {
   background:
-    radial-gradient(ellipse at 9% 88%, #e9e6fa88, transparent 38%), #f4f4f6;
+    radial-gradient(ellipse at 9% 88%, light-dark(#e9e6fa88, #51458155), transparent 38%), var(--soft);
 }
 main.org .stage {
   background:
-    radial-gradient(ellipse at 9% 88%, #deeefe88, transparent 38%), #f4f4f6;
+    radial-gradient(ellipse at 9% 88%, light-dark(#deeefe88, #20467d66), transparent 38%), var(--soft);
 }
 main > section:not(.end)::before {
   height: 9px;
   margin-top: -4px;
   background:
-    linear-gradient(#bfc0cc 0 0) left center/9px 1px no-repeat,
-    linear-gradient(#bfc0cc 0 0) 4px center/1px 9px no-repeat,
-    linear-gradient(#bfc0cc 0 0) right center/9px 1px no-repeat,
-    linear-gradient(#bfc0cc 0 0) calc(100% - 4px) center/1px 9px no-repeat,
+    linear-gradient(var(--strong-rule) 0 0) left center/9px 1px no-repeat,
+    linear-gradient(var(--strong-rule) 0 0) 4px center/1px 9px no-repeat,
+    linear-gradient(var(--strong-rule) 0 0) right center/9px 1px no-repeat,
+    linear-gradient(var(--strong-rule) 0 0) calc(100% - 4px) center/1px 9px no-repeat,
     repeating-linear-gradient(90deg, var(--guide) 0 5px, transparent 5px 10px)
       center/100% 1px no-repeat;
   width: calc(var(--page-width) + 2 * var(--gutter) + 8px);
