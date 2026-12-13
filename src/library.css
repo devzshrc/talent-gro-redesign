@@ -1,0 +1,395 @@
+.readingShelf > div,
+.readingShelf a,
+.docBar,
+.docBar > a,
+.docIndex a,
+.docIndex label,
+.docMeta,
+.docMeta button,
+.docNext,
+.docExample {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.readingShelf > div:first-child,
+.docNext {
+  justify-content: space-between;
+}
+.readingShelf > div:last-child {
+  margin-top: 30px;
+  border-block: 1px solid var(--line);
+  gap: 0;
+}
+.readingShelf > div:last-child a {
+  flex: 1;
+  padding: 30px 2%;
+  gap: 16px;
+  font-size: 18px;
+  letter-spacing: -0.035em;
+  font-weight: 550;
+  align-self: stretch;
+}
+.readingShelf a + a {
+  border-left: 1px dashed var(--line);
+}
+.readingShelf small,
+.docNext small {
+  margin: 0 0 5px;
+  font-size: 13px;
+  letter-spacing: 0;
+}
+.readingShelf .readingSketch {
+  width: clamp(68px, 7vw, 108px);
+  aspect-ratio: auto 1/1;
+  height: auto;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  flex: none;
+}
+.readingShelf a > svg:last-child {
+  margin-left: auto;
+  flex: none;
+}
+.library {
+  padding: 0 1vw 80px;
+}
+.docBar {
+  height: 72px;
+  gap: 26px;
+  position: sticky;
+  top: 0;
+  z-index: 6;
+  background: white;
+  border-bottom: 1px solid var(--line);
+  font-weight: 550;
+}
+.docBar .brand {
+  gap: 4px;
+  margin-right: 6px;
+}
+.docBar a:not(.brand) {
+  color: var(--muted);
+}
+.docBar a[aria-current] {
+  color: #18191c;
+  box-shadow: 0 2px #18191c;
+  height: 100%;
+}
+.docBar .docBack {
+  margin-left: auto;
+  font-size: 14px;
+}
+.docBar button {
+  display: none;
+}
+.docLayout {
+  display: grid;
+  grid-template-columns: 230px minmax(0, 720px) 190px;
+  justify-content: space-between;
+  gap: 4%;
+  max-width: 1360px;
+  margin: 0 auto;
+  padding-top: 48px;
+}
+.docLayout > .docIndex,
+.docOutline {
+  position: sticky;
+  top: 112px;
+  align-self: start;
+  max-height: calc(100dvh - 135px);
+  overflow: auto;
+}
+.docIndex,
+.docOutline {
+  font-size: 14px;
+}
+.docIndex label {
+  padding: 10px 12px;
+  border-radius: 9px;
+  border: 1px solid var(--line);
+  background: #fafafb;
+  color: var(--muted);
+}
+.docIndex label:focus-within {
+  outline: 2px solid #9166ff;
+}
+.docIndex input {
+  font: inherit;
+  min-width: 0;
+  width: 100%;
+  background: none;
+  border: none;
+  outline: none;
+}
+.docIndex b,
+.docOutline b {
+  display: block;
+  font-weight: 650;
+  margin: 28px 10px 9px;
+}
+.docIndex a,
+.docOutline a {
+  padding: 10px;
+  color: var(--muted);
+  line-height: 1.35;
+  border-radius: 8px;
+}
+.docIndex .friend {
+  width: 19px;
+  flex: none;
+}
+.docIndex a[aria-current],
+.docIndex a:hover,
+.docMeta button:hover,
+.docNext:hover,
+.readingShelf > div:last-child a:hover {
+  background: #f5f5f7;
+  color: #18191c;
+}
+.docOutline b {
+  margin: 0 0 16px;
+}
+.docOutline a {
+  display: block;
+  border-left: 1px solid var(--line);
+  border-radius: 0;
+  padding: 7px 14px;
+}
+.docOutline a[aria-current],
+.docOutline a:hover {
+  border-color: #18191c;
+  color: #18191c;
+  font-weight: 550;
+}
+.docMeta {
+  color: var(--muted);
+  font-size: 14px;
+}
+.docMeta button {
+  margin-left: auto;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 7px 10px;
+  font-size: 13px;
+  color: #18191c;
+}
+.docStatus {
+  position: fixed;
+  bottom: 18px;
+  left: 50%;
+  translate: -50%;
+  background: #19191c;
+  color: white;
+  border-radius: 9px;
+  padding: 10px 15px;
+  z-index: 8;
+}
+.docStatus:empty {
+  display: none;
+}
+.docBody h1 {
+  white-space: normal;
+  font-size: clamp(36px, 3.6vw, 54px);
+  line-height: 1.08;
+  margin: 28px 0 16px;
+}
+.docBody p {
+  line-height: 1.72;
+  font-size: 17px;
+  color: #47474e;
+  text-wrap: pretty;
+}
+.docBody > p {
+  font-size: 20px;
+  line-height: 1.52;
+  color: var(--muted);
+}
+.docBody h2 {
+  font-size: clamp(24px, 2vw, 30px);
+  margin: 44px 0 14px;
+  line-height: 1.22;
+  letter-spacing: -0.045em;
+  scroll-margin-top: 110px;
+}
+.docBody h2 button {
+  color: #888893;
+  vertical-align: middle;
+  padding: 5px;
+}
+.docPath {
+  display: flex;
+  justify-content: space-around;
+  position: relative;
+  isolation: isolate;
+  background:
+    radial-gradient(#dddde5 0.8px, transparent 1px) center/15px 15px,
+    #f8f8fa;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  margin: 32px 0;
+  padding: 46px 0;
+}
+.docPath:before {
+  content: "";
+  position: absolute;
+  inset: calc(50% - 14px) 17% auto;
+  border-top: 1px dashed #aaaab7;
+  z-index: -1;
+}
+.docPath a {
+  flex: 1;
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  font-size: 14px;
+  font-weight: 550;
+}
+.docPath span {
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: white;
+  box-shadow: 0 4px 12px #1616250a;
+  padding: 12px;
+}
+.docPath .friend {
+  width: 36px;
+}
+.docExample {
+  margin: 34px 0;
+  padding: 22px;
+  align-items: start;
+  border-radius: 12px;
+  background: #f7f7fa;
+  gap: 14px;
+}
+.docExample p {
+  font-size: 16px;
+  margin-top: 6px;
+}
+.docExample .readingSketch {
+  width: clamp(72px, 9vw, 125px);
+  mix-blend-mode: multiply;
+  aspect-ratio: auto 1/1;
+  height: auto;
+  object-fit: contain;
+  flex: none;
+}
+.docNext {
+  border-top: 1px dashed var(--line);
+  padding: 28px 4px;
+  font-size: 20px;
+  font-weight: 550;
+}
+.library dialog {
+  margin: auto;
+  padding: 22px;
+  width: min(94vw, 440px);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  max-height: 85dvh;
+}
+.library dialog::backdrop {
+  background: #15162355;
+}
+.library dialog > button {
+  float: right;
+  margin: 6px 0 0 10px;
+}
+.library dialog .docIndex {
+  clear: none;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .docPath .friend,
+  .readingShelf .readingSketch {
+    transition: transform 0.25s var(--settle);
+  }
+  .docPath a:hover .friend,
+  .readingShelf a:hover .readingSketch {
+    transform: translateY(-3px) rotate(8deg);
+  }
+}
+@media (max-width: 1100px) {
+  .docLayout {
+    grid-template-columns: 220px minmax(0, 1fr);
+  }
+  .docOutline {
+    display: none;
+  }
+}
+@media (max-width: 850px) {
+  .readingShelf > div:last-child {
+    flex-direction: column;
+  }
+  .readingShelf > div:last-child a {
+    padding: 18px 4px;
+  }
+  .readingShelf a + a {
+    border: 0;
+    border-top: 1px dashed var(--line);
+  }
+  .readingShelf h2 {
+    font-size: 28px;
+  }
+  .readingShelf > div:first-child a {
+    font-size: 13px;
+    white-space: nowrap;
+  }
+  .docLayout {
+    display: block;
+    padding-top: 24px;
+  }
+  .docBar {
+    gap: 16px;
+    height: 62px;
+    font-size: 14px;
+  }
+  .docBar .brand {
+    font-size: 21px;
+    margin: 0;
+  }
+  .docBar .brand img {
+    width: 23px;
+  }
+  .docBar .docBack,
+  .docLayout > .docIndex {
+    display: none;
+  }
+  .docBar button {
+    display: flex;
+    margin-left: auto;
+  }
+  .docPath {
+    padding: 32px 0;
+  }
+  .docPath .friend {
+    width: 26px;
+  }
+  .docPath span {
+    padding: 8px;
+    border-radius: 12px;
+  }
+  .docPath a {
+    font-size: 12px;
+  }
+  .docBody > p {
+    font-size: 18px;
+  }
+  .docBody p {
+    font-size: 16px;
+  }
+  .docMeta {
+    font-size: 13px;
+    gap: 6px;
+  }
+  .docMeta button {
+    gap: 5px;
+    padding: 7px;
+  }
+}
+
+@media (max-width: 540px) {
+  .docExample {
+    flex-direction: column;
+  }
+}

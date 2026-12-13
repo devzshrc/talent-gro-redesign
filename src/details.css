@@ -1,0 +1,257 @@
+.penWord {
+  position: relative;
+  white-space: nowrap;
+}
+.penWord svg {
+  position: absolute;
+  left: 0;
+  top: 96%;
+  width: 100%;
+  height: 0.24em;
+  overflow: visible;
+  pointer-events: none;
+}
+.penWord path {
+  fill: none;
+  stroke: #168afa;
+  stroke-width: 2.7;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+}
+.org .penWord path {
+  stroke: #a433ff;
+}
+.campus {
+  position: relative;
+  margin: 48px auto 28px;
+  width: 100%;
+  max-width: 1180px;
+}
+.campus img {
+  display: block;
+  width: 100%;
+  height: auto;
+  mix-blend-mode: multiply;
+}
+.campus a {
+  position: absolute;
+  left: 35%;
+  bottom: 27%;
+  width: 44px;
+  height: 44px;
+  translate: -50% 0;
+  display: grid;
+  place-items: end center;
+}
+.campus .friend {
+  width: clamp(18px, 2vw, 30px);
+}
+.lost {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100svh;
+  text-align: center;
+  gap: 22px;
+  padding-top: 28px;
+}
+.lost .brand {
+  align-self: flex-start;
+  margin-bottom: auto;
+}
+.lostSign {
+  position: relative;
+  width: min(66vw, 300px);
+  margin-top: 42px;
+}
+.lostSign > svg:first-child {
+  fill: none;
+  stroke: #17181b;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 10;
+}
+.lostSign .friend {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  width: 20%;
+  translate: -50% -50%;
+}
+.lost h1 {
+  font-size: clamp(32px, 4vw, 54px);
+  line-height: 1.2;
+  margin: 0;
+}
+.lost .campus {
+  margin-top: auto;
+  padding-top: 0;
+}
+.emptySearch {
+  text-align: center;
+  padding: 30px 4px;
+  font-size: 14px;
+}
+.emptySearch img {
+  width: 92px;
+  display: block;
+  margin: 0 auto 16px;
+}
+.emptySearch p {
+  margin: 6px 0 14px;
+  color: var(--muted);
+}
+.emptySearch button {
+  margin: auto;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.readProgress {
+  appearance: none;
+  position: absolute;
+  inset: auto 0 -1px;
+  width: 100%;
+  height: 3px;
+  border: none;
+  background: transparent;
+  pointer-events: none;
+}
+.readProgress::-webkit-progress-bar {
+  background: transparent;
+}
+.readProgress::-webkit-progress-value {
+  background: #168afa;
+}
+.readProgress::-moz-progress-bar {
+  background: #168afa;
+}
+.stepForm {
+  margin: 28px 0;
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+}
+.stepForm label {
+  font-weight: 600;
+}
+.stepForm > div {
+  display: flex;
+  gap: 10px;
+}
+.stepForm select {
+  min-width: 0;
+  flex: 1;
+  font: inherit;
+  font-size: 15px;
+  border: 1px solid var(--line);
+  background: white;
+  color: inherit;
+  padding: 9px;
+  border-radius: 9px;
+  text-overflow: ellipsis;
+}
+.stepForm .btn {
+  min-width: 110px;
+  justify-content: center;
+}
+.stepForm button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.stepForm button:has(svg) {
+  background: #e6f8ee;
+  color: #08733b;
+  opacity: 1;
+  box-shadow: none;
+}
+.stepForm small {
+  color: var(--muted);
+  font-size: 13px;
+}
+@media (max-width: 540px) {
+  .stepForm > div {
+    flex-direction: column;
+  }
+  .stepForm select {
+    width: 100%;
+  }
+  .lost .btn {
+    padding-inline: 12px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+  ::view-transition-group(root) {
+    animation-duration: 200ms;
+  }
+  ::view-transition-new(root) {
+    animation: pageIn 220ms ease-out both;
+  }
+  @keyframes pageIn {
+    from {
+      opacity: 0;
+      transform: translateY(4px);
+    }
+  }
+  .arrived .penWord path,
+  .lost .penWord path {
+    animation: inkStroke 0.55s 0.12s ease-out backwards;
+  }
+  @keyframes inkStroke {
+    from {
+      stroke-dashoffset: 1;
+    }
+  }
+  :is(.stepForm, .library, .plan) .lucide-check path {
+    stroke-dasharray: 28;
+    animation: tickIn 0.32s ease-out;
+  }
+  @keyframes tickIn {
+    from {
+      stroke-dashoffset: 28;
+    }
+  }
+  .campus a:is(:hover, :focus-visible) .friend,
+  .docPath a[aria-current] .friend,
+  .answers details[open] .friend,
+  .journey button[aria-pressed="true"] .friend,
+  .lostSign .friend {
+    animation: mascotNod 0.44s ease-out;
+  }
+  @keyframes mascotNod {
+    30% {
+      translate: 0 -5px;
+      rotate: -10deg;
+    }
+    65% {
+      rotate: 5deg;
+    }
+  }
+  .lostSign .friend {
+    translate: none;
+    left: 40%;
+    top: 24%;
+  }
+  @supports (animation-timeline: view()) {
+    .campus img,
+    .readingSketch,
+    .partnerSketch,
+    .solutionArt .inkScene {
+      animation: sketchIn linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 85%;
+    }
+    @keyframes sketchIn {
+      from {
+        translate: 0 10px;
+        opacity: 0.65;
+      }
+      to {
+        translate: 0 0;
+        opacity: 1;
+      }
+    }
+  }
+}

@@ -1,0 +1,205 @@
+.readingShelf a {
+  position: relative;
+}
+.readingShelf .peek {
+  display: block;
+  position: absolute;
+  bottom: 98%;
+  left: 4%;
+  width: min(320px, 92%);
+  padding: 18px;
+  font-size: 14px;
+  line-height: 1.5;
+  letter-spacing: -0.01em;
+  background: white;
+  color: var(--muted);
+  box-shadow: 0 8px 32px #16162612;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  opacity: 0;
+  visibility: hidden;
+  z-index: 4;
+}
+.peek b {
+  display: block;
+  color: #17181b;
+  margin-bottom: 5px;
+}
+@media (hover: hover) {
+  .readingShelf a:hover .peek {
+    opacity: 1;
+    visibility: visible;
+  }
+}
+.readingShelf a:focus-visible .peek {
+  opacity: 1;
+  visibility: visible;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .peek {
+    transition:
+      opacity 0.18s,
+      visibility 0.18s;
+  }
+  .readingShelf a:hover .peek {
+    transition-delay: 0.35s;
+  }
+  .friend[data-character="scout"] {
+    --gesture: rotate(-14deg) translateY(-3px);
+  }
+  .friend[data-character="builder"] {
+    --gesture: scale(1.14, 0.88);
+  }
+  .friend[data-character="runner"] {
+    --gesture: translateX(4px) rotate(12deg);
+  }
+  .friend[data-character="planner"] {
+    --gesture: rotate(38deg);
+  }
+  .friend[data-character="editor"] {
+    --gesture: translateY(-6px) scale(1.07);
+  }
+  .friend[data-character="coach"] {
+    --gesture: rotate(9deg) scale(1.15);
+  }
+  .friend[data-character="guide"] {
+    --gesture: translate(-2px, -4px);
+  }
+  :is(.journey button, .docPath a, .faqCrew i, .routeArt span, .bars button):is(
+      :hover,
+      :focus-visible
+    )
+    .friend,
+  .stepForm button:has(svg) svg {
+    animation: hello 0.52s ease-in-out;
+  }
+  @keyframes hello {
+    45% {
+      transform: var(--gesture, scale(1.25));
+    }
+  }
+  @keyframes assemble {
+    0%,
+    100% {
+      translate: 0 9px;
+      opacity: 0;
+    }
+    35%,
+    80% {
+      translate: 0;
+      opacity: 1;
+    }
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .grid > a {
+      position: relative;
+      overflow: hidden;
+    }
+    .grid > a:before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: #6051f309;
+      pointer-events: none;
+      opacity: 0;
+    }
+    .grid > a:hover:before {
+      opacity: 1;
+      animation: edgeIn 0.32s var(--ease-out);
+    }
+    @keyframes edgeIn {
+      from {
+        transform: var(--enter, translateY(100%));
+      }
+    }
+  }
+  .solutionArt[data-part] .inkScene {
+    transform: none !important;
+  }
+  [data-part="plane"] {
+    --cut: 0% 0%, 56% 0%, 56% 38%, 100% 38%, 100% 100%, 0% 100%;
+  }
+  [data-part="flag"] {
+    --cut: 0% 0%, 53% 0%, 53% 24%, 100% 24%, 100% 100%, 0% 100%;
+  }
+  [data-part="summit"] {
+    --cut: 0% 0%, 50% 0%, 50% 36%, 100% 36%, 100% 100%, 0% 100%;
+  }
+  [data-part="scope"] {
+    --cut:
+      0% 0%, 100% 0%, 100% 100%, 0% 100%, 0% 30%, 41% 30%, 53% 23%, 78% 23%,
+      85% 45%, 64% 54%, 49% 48%, 41% 53%, 41% 30%, 0% 30%;
+  }
+  .solutionArt[data-part] img:first-child {
+    clip-path: polygon(evenodd, var(--cut));
+  }
+  [data-part="flag"] img + img {
+    transform-origin: 53% 10%;
+  }
+  [data-part="summit"] img + img {
+    transform-origin: 50% 10%;
+  }
+  .grid
+    a:is(:hover, :focus-visible)
+    :is([data-part="flag"], [data-part="summit"])
+    img
+    + img {
+    animation: wave 1s ease-in-out;
+  }
+  .grid a:is(:hover, :focus-visible) [data-part="plane"] img + img {
+    animation: flyPaper 1.15s ease-in-out;
+  }
+  .grid a:is(:hover, :focus-visible) [data-part="scope"] img + img {
+    transform-origin: 42% 46%;
+    animation: lookUp 1s ease-in-out;
+  }
+  @keyframes wave {
+    25%,
+    75% {
+      transform: skewY(5deg) scaleX(0.94);
+    }
+    50% {
+      transform: skewY(-5deg);
+    }
+  }
+  @keyframes flyPaper {
+    25% {
+      transform: translate(-4%, 3%) rotate(-4deg);
+    }
+    56% {
+      transform: translate(19%, -10%);
+      opacity: 0;
+    }
+    57% {
+      transform: translate(-12%, 7%);
+      opacity: 0;
+    }
+  }
+  @keyframes lookUp {
+    45% {
+      transform: rotate(-6deg);
+    }
+  }
+}
+.artAssembly {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  justify-content: center;
+}
+.artAssembly .friend {
+  width: 26px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .artAssembly .friend {
+    animation: assemble 1.25s var(--settle) infinite backwards;
+  }
+  .artAssembly .friend:nth-child(2) {
+    animation-delay: 0.12s;
+  }
+  .artAssembly .friend:nth-child(3) {
+    animation-delay: 0.24s;
+  }
+}
