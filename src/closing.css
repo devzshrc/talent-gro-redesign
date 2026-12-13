@@ -35,7 +35,7 @@
   aspect-ratio: 1;
   display: grid;
   place-items: center;
-  background: var(--surface);
+  background: white;
   border: 1px solid var(--line);
   border-radius: 26%;
   box-shadow:
@@ -62,8 +62,8 @@ main .end {
 .initiativeArt,
 main .end {
   background:
-    radial-gradient(var(--rule) 0.8px, transparent 1px) center/16px 16px,
-    var(--panel);
+    radial-gradient(#dfdfe5 0.8px, transparent 1px) center/16px 16px,
+    #f7f7f9;
 }
 .initiativeArt {
   align-self: stretch;
@@ -79,7 +79,7 @@ main .end {
   flex-wrap: wrap;
 }
 .initiativeTags span {
-  background: var(--surface);
+  background: white;
   padding: 6px 10px;
   border-radius: 20px;
   border: 1px solid var(--line);
@@ -101,15 +101,15 @@ main .end {
 }
 .initiativeList strong {
   display: block;
-  color: var(--ink);
+  color: #18191c;
   font-size: 20px;
   letter-spacing: -0.035em;
   margin-bottom: 6px;
   font-weight: 600;
 }
 .initiativeList button[aria-pressed="true"] {
-  border-left-color: var(--strong-rule);
-  background: var(--panel);
+  border-left-color: #aaaab6;
+  background: #fafafa;
 }
 .initiativeList button > svg:last-child {
   align-self: center;
@@ -127,7 +127,7 @@ main .metrics > div {
   padding: 12px 8%;
 }
 main .metrics > div + div {
-  border-left: 1px dashed var(--rule);
+  border-left: 1px dashed #d4d4da;
 }
 main .metrics .friend {
   width: 28px;
@@ -170,8 +170,8 @@ main.org .questions {
   bottom: calc(100% + 3px);
   width: 21px;
   height: 19px;
-  background: var(--ink);
-  color: var(--inverse);
+  background: #19191c;
+  color: white;
   border-radius: 9px 9px 9px 2px;
   font:
     normal 12px DM,
@@ -215,8 +215,8 @@ main.org .questions {
   opacity: 0;
 }
 .faqTopics button[aria-pressed="true"] {
-  background: var(--soft);
-  color: var(--ink);
+  background: #f3f3f5;
+  color: #18191c;
 }
 .faqTopics button[aria-pressed="true"] svg {
   opacity: 1;
@@ -234,12 +234,12 @@ main.org .questions {
   width: 30px;
   height: 30px;
   padding: 6px;
-  background: var(--soft);
+  background: #f6f6f8;
   border-radius: 50%;
 }
 .answers details[open] summary svg {
-  background: var(--ink);
-  color: var(--inverse);
+  background: #19191c;
+  color: white;
 }
 .faqReply {
   display: flex;
@@ -254,7 +254,7 @@ main.org .questions {
 }
 .faqReply p {
   padding: 14px 18px;
-  background: var(--soft);
+  background: #f6f6f8;
   border-radius: 3px 16px 16px;
   margin: 0;
   font-size: 16px;
@@ -278,8 +278,8 @@ main .end {
   text-align: left;
   padding: 0;
   background-image:
-    linear-gradient(95deg, var(--panel) 45%, transparent 75%),
-    radial-gradient(var(--rule) 0.9px, transparent 1px);
+    linear-gradient(95deg, #f7f7f9 45%, transparent 75%),
+    radial-gradient(#dddde5 0.9px, transparent 1px);
   background-size:
     auto,
     16px 16px;
@@ -297,7 +297,7 @@ main .end .routeArt {
   .initiativeList button:hover,
   .faqTopics button:hover,
   .answers details:not([open]) summary:hover svg {
-    background: var(--panel);
+    background: #f8f8fa;
   }
   .routeArt:hover .friend,
   main .end:has(.btn:hover) .friend {
@@ -365,8 +365,8 @@ main .end .routeArt {
   }
   main .end {
     background-image:
-      linear-gradient(var(--panel) 48%, transparent),
-      radial-gradient(var(--rule) 0.9px, transparent 1px);
+      linear-gradient(#f7f7f9 48%, transparent),
+      radial-gradient(#dddde5 0.9px, transparent 1px);
   }
   #government .row {
     align-items: start;
@@ -390,7 +390,7 @@ main .end .routeArt {
 .storyTrack span {
   height: 3px;
   flex: 1;
-  background: var(--selected);
+  background: #eeeef1;
   border-radius: 4px;
   transition: background-color 0.2s;
 }
@@ -437,10 +437,10 @@ main .end .routeArt {
   min-width: 106px;
   padding: 9px 10px;
   border-radius: 9px;
-  background: var(--soft);
+  background: #f6f6f8;
 }
 .foldTitle button:hover {
-  background: var(--selected);
+  background: #ededf1;
 }
 .pressCount {
   min-width: 8ch;

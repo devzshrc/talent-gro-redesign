@@ -1,4 +1,3 @@
-import { ThemeSwitch, useTheme } from "./Theme";
 import { MorphLabel } from "./MorphLabel";
 import { DirectoryPage, entries, institutions } from "./Directory";
 import NumberFlow from "@number-flow/react";
@@ -6,7 +5,6 @@ import { trackEdge } from "./Character";
 import { Ink, Missing, Skyline } from "./Details";
 import { pages } from "./articles";
 import { individualArt, organizationArt, partnership, accents } from "./ink";
-import { useSmoothScroll } from "./lib/useSmoothScroll";
 import { audienceDuration, useParadePace } from "./lib/useParadePace";
 import { PlaybackIcon } from "./PlaybackIcon";
 import { useHeroReveal } from "./lib/useHeroReveal";
@@ -219,7 +217,6 @@ function Header({ navigate }: { navigate?: (org: boolean) => void }) {
         <a href="/blog">Blog</a>
       </nav>
       <div className="actions">
-        <ThemeSwitch />
         <a className="btn light" href={url(9)}>
           Book a Call
         </a>
@@ -278,12 +275,12 @@ function Report() {
             key={r}
             points={skills.map((_, i) => point(i, r)).join(" ")}
             fill="none"
-            stroke="var(--rule)"
+            stroke="#e0e1eb"
           />
         ))}
         {points.map(([x, y], i) => (
           <g key={i}>
-            <path stroke="var(--rule)" d={"M100 90L" + point(i, 80)} />
+            <path stroke="#e0e1eb" d={"M100 90L" + point(i, 80)} />
             <polygon
               points={["100,90", points[i], points[(i + 1) % 6]].join(" ")}
               fill="#8040ff"
@@ -712,7 +709,7 @@ function RouteArt({
       <svg viewBox="0 0 400 200" fill="none">
         <path
           d="M-10 148 H68 C125 148 106 55 162 55 S201 146 256 146 S284 70 350 70 H410"
-          stroke="var(--strong-rule)"
+          stroke="#c6c6cf"
           strokeWidth="1.5"
           strokeDasharray="4 5"
         />
@@ -1764,12 +1761,11 @@ function ProgramFinder() {
   );
 }
 function Organization() {
-  const theme = useTheme();
   return (
     <>
       <BorderBeam
         size="md"
-        theme={theme}
+        theme="light"
         colorVariant="colorful"
         strength={0.7}
         duration={7}
@@ -1871,7 +1867,6 @@ export function App() {
 }
 function Landing() {
   const [organization, setOrganization] = useState(isOrganization);
-  useSmoothScroll(organization);
   const main = usePageMotion(organization);
   useEffect(() => {
     const sync = () => setOrganization(isOrganization());

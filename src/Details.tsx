@@ -1,4 +1,3 @@
-import { ThemeSwitch } from "./Theme";
 import { MorphLabel } from "./MorphLabel";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Check } from "lucide-react";
@@ -38,7 +37,6 @@ export function Missing() {
         <img src={logo} alt="" />
         TalentGro
       </a>
-      <ThemeSwitch />
       <div className="lostSign" aria-label="404">
         <svg viewBox="0 0 320 120" aria-hidden="true">
           <path d="M52 12L9 80 99 77M74 33L72 109M265 11L220 79 311 77M288 32L286 109" />

@@ -11,7 +11,7 @@
   font-size: 14px;
   line-height: 1.5;
   letter-spacing: -0.01em;
-  background: var(--surface);
+  background: white;
   color: var(--muted);
   box-shadow: 0 8px 32px #16162612;
   border: 1px solid var(--line);
@@ -22,7 +22,7 @@
 }
 .peek b {
   display: block;
-  color: var(--ink);
+  color: #17181b;
   margin-bottom: 5px;
 }
 @media (hover: hover) {

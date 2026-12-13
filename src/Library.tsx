@@ -1,4 +1,3 @@
-import { ThemeSwitch } from "./Theme";
 import { MorphLabel } from "./MorphLabel";
 import { Progress, NextStep, Ink } from "./Details";
 import { useEffect, useState, useRef } from "react";
@@ -179,8 +178,8 @@ export function Library() {
   }
   return (
     <div className="library">
-      <div className="docBar">
-        <Progress />
+      <div className={page.group === "Blog" ? "docBar blogBar" : "docBar"}>
+        {page.group !== "Blog" && <Progress />}
         <a href={home} className="brand">
           <img src={logo} alt="" />
           TalentGro
@@ -201,7 +200,6 @@ export function Library() {
           <ArrowLeft size={15} />
           Back to TalentGro
         </a>
-        <ThemeSwitch />
         <button
           aria-label="Open library"
           onClick={() => drawer.current?.showModal()}
