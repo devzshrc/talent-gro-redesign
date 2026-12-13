@@ -1,3 +1,4 @@
+import { MorphLabel } from "./MorphLabel";
 import { Progress, NextStep, Ink } from "./Details";
 import { useEffect, useState, useRef } from "react";
 import {
@@ -230,7 +231,9 @@ export function Library() {
               }
             >
               {copied === "page" ? <Check size={15} /> : <Copy size={15} />}{" "}
-              {copied === "page" ? "Copied" : "Copy page"}
+              <MorphLabel>
+                {copied === "page" ? "Copied" : "Copy page"}
+              </MorphLabel>
             </button>
           </div>
           <div role="status" className="docStatus">

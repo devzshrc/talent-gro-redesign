@@ -1,3 +1,4 @@
+import { MorphLabel } from "./MorphLabel";
 import { PlaybackIcon } from "./PlaybackIcon";
 import { useEffect, useRef, useState } from "react";
 import {
@@ -251,16 +252,16 @@ export function Showcase({ organization }: { organization: boolean }) {
               ) : (
                 <LoaderCircle className="spin" size={15} color="#9452ff" />
               )}
-              {data.status[+ready]}
+              <MorphLabel phrase>{data.status[+ready]!}</MorphLabel>
             </div>
           </div>
         </div>
         <div className="scene">
           {caption(2)}
           <div className="sceneArt" aria-hidden="true">
-            <div key={tag} className="skillPill">
+            <div className="skillPill">
               <Tag size={19} color={["#149957", "#e39c10", "#4169db"][tag]} />
-              {data.tags[tag]}
+              <MorphLabel phrase>{data.tags[tag]!}</MorphLabel>
             </div>
           </div>
         </div>

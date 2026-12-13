@@ -402,3 +402,52 @@ main .end .routeArt {
     transition: none;
   }
 }
+.faqContext,
+.foldTitle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.faqContext {
+  font-size: 14px;
+  font-weight: 650;
+  padding: 16px 0;
+  border-bottom: 1px dashed var(--line);
+}
+.faqContext > span:last-child,
+.pressCount {
+  font-variant-numeric: tabular-nums;
+}
+.faqContext > span:last-child {
+  color: var(--muted);
+  font-weight: 500;
+  font-size: 13px;
+}
+.foldTitle {
+  margin-bottom: 16px;
+}
+.directory .foldTitle h2 {
+  margin: 0;
+}
+.foldTitle button {
+  font-size: 14px;
+  font-weight: 600;
+  min-width: 106px;
+  padding: 9px 10px;
+  border-radius: 9px;
+  background: #f6f6f8;
+}
+.foldTitle button:hover {
+  background: #ededf1;
+}
+.pressCount {
+  min-width: 8ch;
+  text-align: center;
+}
+.docMeta button,
+.tour {
+  min-width: 108px;
+  justify-content: center;
+}

@@ -1,3 +1,4 @@
+import { MorphLabel } from "./MorphLabel";
 import { DirectoryPage, entries, institutions } from "./Directory";
 import NumberFlow from "@number-flow/react";
 import { trackEdge } from "./Character";
@@ -431,7 +432,7 @@ function Preview() {
             }}
           >
             <PlaybackIcon playing={playing} replay={restart} />
-            {control}
+            <MorphLabel>{control}</MorphLabel>
           </button>
         </div>
         <div
@@ -781,6 +782,8 @@ function Questions() {
     ? org.tabs
     : ["Career Counselling", "Courses & Skilling", "Internships"];
   const [tab, set] = useState(0);
+  const [opened, show] = useState<number | null>(null);
+  const rows = (organization ? org.faq : faq)[tab]!;
   return (
     <section id="faq" className="questions" aria-labelledby="faq-title">
       <div>
@@ -800,21 +803,43 @@ function Questions() {
         <h2 id="faq-title">Frequently Asked Questions</h2>
         <div className="faqTopics" role="group" aria-label="FAQ topics">
           {categories.map((name, i) => (
-            <button key={name} aria-pressed={tab === i} onClick={() => set(i)}>
+            <button
+              key={name}
+              aria-pressed={tab === i}
+              onClick={() => {
+                if (tab !== i) {
+                  show(null);
+                  set(i);
+                }
+              }}
+            >
               <span style={{ backgroundColor: colors[i] }} /> {name}
               <ArrowRight size={16} />
             </button>
           ))}
         </div>
       </div>
-      <div
-        className="answers"
-        key={tab}
-        role="group"
-        aria-label={categories[tab]}
-      >
-        {(organization ? org.faq : faq)[tab]!.map(([q, a]) => (
-          <details key={q} name="faq">
+      <div className="answers" role="group" aria-label={categories[tab]}>
+        <div className="faqContext" role="status">
+          <MorphLabel phrase>{categories[tab]!}</MorphLabel>
+          <MorphLabel>
+            {opened === null
+              ? rows.length + " questions"
+              : "Question " + (opened + 1) + " of " + rows.length}
+          </MorphLabel>
+        </div>
+        {rows.map(([q, a], i) => (
+          <details
+            key={tab + ":" + i}
+            name="faq"
+            onToggle={(event) => {
+              const node = event.currentTarget;
+              if (!node.isConnected) return;
+              show((current) =>
+                node.open ? i : current === i ? null : current,
+              );
+            }}
+          >
             <summary>
               {q}
               <Plus />
@@ -1569,7 +1594,9 @@ function Planner({
           }}
         >
           <PlaybackIcon playing={running} replay={finished} />
-          {running ? "Pause" : finished ? "Replay" : "Play"}
+          <MorphLabel>
+            {running ? "Pause" : finished ? "Replay" : "Play"}
+          </MorphLabel>
         </button>
         <span className="planStatus" aria-live="polite">
           {finished ? (

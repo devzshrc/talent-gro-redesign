@@ -1498,7 +1498,8 @@ header nav > div:last-of-type .dropdown {
   header nav {
     justify-self: center;
     width: min(100%, 592px);
-    justify-content: space-between;
+    justify-content: flex-end;
+    gap: clamp(18px, 1.85vw, 26px);
   }
 }
 @media (prefers-reduced-motion: no-preference) {
@@ -2631,7 +2632,9 @@ body:has(.storyReader[open]) {
   }
 }
 @media (min-width: 1121px) {
-  .navSlot:nth-child(2) > a {
-    justify-self: center;
+  /* Hidden audience labels must not set the visible link widths. */
+  .navSlot > [inert] {
+    position: absolute;
+    inset-inline-start: 0;
   }
 }

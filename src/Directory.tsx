@@ -1,3 +1,4 @@
+import { MorphLabel } from "./MorphLabel";
 import { useEffect, useRef, useState } from "react";
 import {
   ArrowRight,
@@ -186,7 +187,9 @@ function Media({ path }: { path: string }) {
           <button aria-label="Previous photo" onClick={() => step(-1)}>
             ←
           </button>
-          {index + 1} / {photos.length}
+          <span className="pressCount" aria-live="polite">
+            <MorphLabel>{index + 1 + " / " + photos.length}</MorphLabel>
+          </span>
           <button aria-label="Next photo" onClick={() => step(1)}>
             →
           </button>
@@ -273,11 +276,31 @@ function Links({ paths }: { paths: string[] }) {
   );
 }
 function Fold({ title, rows }: { title: string; rows: string[][] }) {
+  const [open, setOpen] = useState<Set<number>>(() => new Set());
+  const all = open.size === rows.length;
   return (
     <div className="localPart answers">
-      <h2>{title}</h2>
-      {rows.map(([q, a]) => (
-        <details key={q}>
+      <div className="foldTitle">
+        <h2>{title}</h2>
+        <button onClick={() => setOpen(all ? new Set() : new Set(rows.keys()))}>
+          <MorphLabel>{all ? "Collapse all" : "Expand all"}</MorphLabel>
+        </button>
+      </div>
+      {rows.map(([q, a], i) => (
+        <details
+          key={q}
+          open={open.has(i)}
+          onToggle={(event) => {
+            const expanded = event.currentTarget.open;
+            setOpen((current) => {
+              if (current.has(i) === expanded) return current;
+              const next = new Set(current);
+              if (expanded) next.add(i);
+              else next.delete(i);
+              return next;
+            });
+          }}
+        >
           <summary>
             {q}
             <Plus size={18} />

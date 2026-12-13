@@ -1,3 +1,4 @@
+import { MorphLabel } from "./MorphLabel";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Check } from "lucide-react";
 import { Friend } from "./Friend";
@@ -104,13 +105,8 @@ export function NextStep({ page }: { page: Page }) {
           ))}
         </select>
         <button className="btn" disabled={!value || done}>
-          {done ? (
-            <>
-              <Check size={16} /> Saved
-            </>
-          ) : (
-            "Save step"
-          )}
+          {done && <Check size={16} />}
+          <MorphLabel>{done ? "Saved" : "Save step"}</MorphLabel>
         </button>
       </div>
       <small role="status">
