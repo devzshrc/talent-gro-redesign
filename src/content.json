@@ -3,82 +3,82 @@
     [
       "Assessments",
       "Understand your strengths, skills and career direction.",
-      "https://test.talentg.io/assessments"
+      "/assessments"
     ],
     [
       "Career Counselling",
       "Get personalised guidance for your next step.",
-      "https://test.talentg.io/career-counselling"
+      "/career-counselling"
     ],
     [
       "Skill Development",
       "Build practical skills for today's workplace.",
-      "https://test.talentg.io/courses"
+      "/courses"
     ],
     [
       "Internships",
       "Industry projects with mentor support.",
-      "https://test.talentg.io/internship"
+      "/internship"
     ],
     [
       "TalentGro Student Program",
       "Lead TalentGro at your college and earn rewards.",
-      "https://test.talentg.io/internship/campus-partner"
+      "/internship/campus-partner"
     ],
     [
       "Assessments",
       "Benchmark leadership, technical & domain competencies",
-      "https://test.talentg.io/assessments"
+      "/assessments"
     ],
     [
       "Career Counselling",
       "Mid-career transition & growth mentorship",
-      "https://test.talentg.io/career-counselling?for=professionals"
+      "/career-counselling?for=professionals"
     ],
     [
       "Career Development",
       "Upskilling and executive career advancement paths",
-      "https://test.talentg.io/courses"
+      "/courses"
     ],
     [
       "Join as Mentor",
       "Guide aspiring talent and share industry expertise",
-      "https://test.talentg.io/join-as-mentor"
+      "/join-as-mentor"
     ],
     [
       "Growth Stories",
       "Real student and professional success stories & reviews",
-      "https://test.talentg.io/growth-stories"
+      "/growth-stories"
     ],
     [
       "TalentGro Blog",
       "In-depth career insights, industry trends & guides",
-      "https://test.talentg.io/blog"
+      "/blog"
     ],
     [
       "About Us",
       "Our story, mission and institutional credibility",
-      "https://test.talentg.io/about-us"
+      "/about-us"
     ],
     [
       "TG Collaborations",
       "Strategic academic, institutional and industry alliances",
-      "https://test.talentg.io/collaborations"
+      "/collaborations"
     ],
     [
       "News & Media",
       "Press releases, features and company announcements",
-      "https://test.talentg.io/news"
+      "/news"
     ],
     [
       "Gallery",
       "Moments from workshops, campus sessions and events",
-      "https://test.talentg.io/gallery"
+      "/gallery"
     ],
     [
       "Contact Us",
       "Reach our student, parent & advisory support team",
-      "https://test.talentg.io/contact-us"
+      "/contact-us"
     ]
   ],
   "links": [
@@ -89,117 +89,117 @@
     ["", "https://www.youtube.com/@TalentGroGlobal"],
     ["", "https://x.com/talentgroglobal"],
     ["", "https://www.facebook.com/GlobalTalentGro"],
-    ["", "https://test.talentg.io/"],
-    ["Explore Solutions", "https://test.talentg.io/#our-solutions"],
-    ["Book a Call", "https://test.talentg.io/contact-us"],
-    ["Explore", "https://test.talentg.io/assessments"],
-    ["Explore", "https://test.talentg.io/career-counselling"],
-    ["Explore", "https://test.talentg.io/courses"],
-    ["Talk to Us", "https://test.talentg.io/contact-us"],
-    ["Build Your Resume", "https://test.talentg.io/portfolio"],
-    ["Explore", "https://test.talentg.io/internship"],
-    ["Request a Callback", "https://test.talentg.io/contact-us"],
+    ["", "/"],
+    ["Explore Solutions", "/#our-solutions"],
+    ["Book a Call", "/contact-us"],
+    ["Explore", "/assessments"],
+    ["Explore", "/career-counselling"],
+    ["Explore", "/courses"],
+    ["Talk to Us", "/contact-us"],
+    ["Build Your Resume", "/portfolio"],
+    ["Explore", "/internship"],
+    ["Request a Callback", "/contact-us"],
     ["Let's Get Started", "https://app.talentg.io/"],
-    ["", "https://test.talentg.io/"],
-    ["Career Counselling", "https://test.talentg.io/career-counselling"],
-    ["Courses", "https://test.talentg.io/courses"],
-    ["Internships", "https://test.talentg.io/internship"],
-    ["Strength Finder", "https://test.talentg.io/strength-finder"],
-    ["Student Guidance", "https://test.talentg.io/students"],
-    ["Free Career Tools", "https://test.talentg.io/tools"],
+    ["", "/"],
+    ["Career Counselling", "/career-counselling"],
+    ["Courses", "/courses"],
+    ["Internships", "/internship"],
+    ["Strength Finder", "/strength-finder"],
+    ["Student Guidance", "/students"],
+    ["Free Career Tools", "/tools"],
     [
       "Career Counselling",
-      "https://test.talentg.io/career-counselling?for=professionals"
+      "/career-counselling?for=professionals"
     ],
-    ["Courses & Pricing", "https://test.talentg.io/pricing"],
-    ["Join as a Mentor", "https://test.talentg.io/join-as-mentor"],
-    ["Blog", "https://test.talentg.io/blog"],
-    ["Reviews", "https://test.talentg.io/reviews"],
-    ["Growth Stories", "https://test.talentg.io/growth-stories"],
-    ["Alumni Network", "https://test.talentg.io/alumni-network"],
-    ["Podcast", "https://test.talentg.io/podcast"],
-    ["News & Media", "https://test.talentg.io/news"],
-    ["About Us", "https://test.talentg.io/about-us"],
-    ["Collaborations", "https://test.talentg.io/collaborations"],
-    ["Verified Credentials", "https://test.talentg.io/verified-credentials"],
-    ["Contact Us", "https://test.talentg.io/contact-us"],
-    ["For Organizations", "https://test.talentg.io/organizations"],
-    ["For Schools", "https://test.talentg.io/schools"],
+    ["Courses & Pricing", "/pricing"],
+    ["Join as a Mentor", "/join-as-mentor"],
+    ["Blog", "/blog"],
+    ["Reviews", "/reviews"],
+    ["Growth Stories", "/growth-stories"],
+    ["Alumni Network", "/alumni-network"],
+    ["Podcast", "/podcast"],
+    ["News & Media", "/news"],
+    ["About Us", "/about-us"],
+    ["Collaborations", "/collaborations"],
+    ["Verified Credentials", "/verified-credentials"],
+    ["Contact Us", "/contact-us"],
+    ["For Organizations", "/organizations"],
+    ["For Schools", "/schools"],
     [
       "Career Counselling in Dehradun",
-      "https://test.talentg.io/career-counselling-in-dehradun"
+      "/career-counselling-in-dehradun"
     ],
     [
       "Career Counselling in Noida",
-      "https://test.talentg.io/career-counselling-in-noida"
+      "/career-counselling-in-noida"
     ],
     [
       "Career Counselling in Chandigarh",
-      "https://test.talentg.io/career-counselling-in-chandigarh"
+      "/career-counselling-in-chandigarh"
     ],
     [
       "Career Counselling in Jalandhar",
-      "https://test.talentg.io/career-counselling-in-jalandhar"
+      "/career-counselling-in-jalandhar"
     ],
     [
       "Career Counselling in Mohali",
-      "https://test.talentg.io/career-counselling-in-mohali"
+      "/career-counselling-in-mohali"
     ],
     [
       "Career Counselling in Faridabad",
-      "https://test.talentg.io/career-counselling-in-faridabad"
+      "/career-counselling-in-faridabad"
     ],
     [
       "Career Counselling in Panchkula",
-      "https://test.talentg.io/career-counselling-in-panchkula"
+      "/career-counselling-in-panchkula"
     ],
     [
       "Career Counselling in Zirakpur",
-      "https://test.talentg.io/career-counselling-in-zirakpur"
+      "/career-counselling-in-zirakpur"
     ],
     [
       "Career Counselling in Amritsar",
-      "https://test.talentg.io/career-counselling-in-amritsar"
+      "/career-counselling-in-amritsar"
     ],
     [
       "Career Counselling in Ambala",
-      "https://test.talentg.io/career-counselling-in-ambala"
+      "/career-counselling-in-ambala"
     ],
     [
       "Career Counselling in Gurugram",
-      "https://test.talentg.io/career-counselling-in-gurugram"
+      "/career-counselling-in-gurugram"
     ],
     [
       "Career Counselling in Hyderabad",
-      "https://test.talentg.io/career-counselling-in-hyderabad"
+      "/career-counselling-in-hyderabad"
     ],
     [
       "Career Counselling in Delhi",
-      "https://test.talentg.io/career-counselling-in-delhi"
+      "/career-counselling-in-delhi"
     ],
     [
       "Career Counselling in Kharar",
-      "https://test.talentg.io/career-counselling-in-kharar"
+      "/career-counselling-in-kharar"
     ],
     [
       "Career Counselling in Dera Bassi",
-      "https://test.talentg.io/career-counselling-in-dera-bassi"
+      "/career-counselling-in-dera-bassi"
     ],
-    ["Privacy Policy", "https://test.talentg.io/privacy-policy"],
-    ["Cookie Policy", "https://test.talentg.io/cookie-policy"],
-    ["Terms & Conditions", "https://test.talentg.io/terms-and-conditions"],
-    ["Refund Policy", "https://test.talentg.io/refund-policy"],
-    ["Shipping and Delivery", "https://test.talentg.io/shipping-policy"],
-    ["Complaints", "https://test.talentg.io/complaints-and-grievances"],
-    ["Trust Centre", "https://test.talentg.io/trust-centre"],
-    ["Children's Privacy", "https://test.talentg.io/childrens-privacy"],
-    ["AI Use", "https://test.talentg.io/ai-use-and-transparency"],
-    ["Acceptable Use", "https://test.talentg.io/acceptable-use-policy"],
-    ["Disclaimer", "https://test.talentg.io/disclaimer"],
-    ["Accessibility", "https://test.talentg.io/accessibility-statement"],
-    ["Data Processing Terms", "https://test.talentg.io/data-processing-terms"],
-    ["Contact Us", "https://test.talentg.io/contact-us"],
-    ["Cookie Policy", "https://test.talentg.io/cookie-policy"]
+    ["Privacy Policy", "/privacy-policy"],
+    ["Cookie Policy", "/cookie-policy"],
+    ["Terms & Conditions", "/terms-and-conditions"],
+    ["Refund Policy", "/refund-policy"],
+    ["Shipping and Delivery", "/shipping-policy"],
+    ["Complaints", "/complaints-and-grievances"],
+    ["Trust Centre", "/trust-centre"],
+    ["Children's Privacy", "/childrens-privacy"],
+    ["AI Use", "/ai-use-and-transparency"],
+    ["Acceptable Use", "/acceptable-use-policy"],
+    ["Disclaimer", "/disclaimer"],
+    ["Accessibility", "/accessibility-statement"],
+    ["Data Processing Terms", "/data-processing-terms"],
+    ["Contact Us", "/contact-us"],
+    ["Cookie Policy", "/cookie-policy"]
   ],
   "faq": [
     [

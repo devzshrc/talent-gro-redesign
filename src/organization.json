@@ -84,80 +84,80 @@
       "Schools",
       "Digital Holistic Progress Cards, skill mapping and career guidance.",
       "Explore",
-      "https://test.talentg.io/schools"
+      "/schools"
     ],
     [
       "Colleges",
       "Skill courses, internships and campus placement drives.",
       "Explore",
-      "https://test.talentg.io/colleges"
+      "/colleges"
     ],
     [
       "Universities",
       "NEP 2020 vocational credits, new courses and MoUs.",
       "Explore",
-      "https://test.talentg.io/universities"
+      "/universities"
     ],
     [
       "Leadership Programs",
       "Coaching that helps managers lead teams and make better decisions.",
       "Learn More",
-      "https://test.talentg.io/corporates"
+      "/corporates"
     ],
     [
       "AI Training for Teams",
       "Hands-on AI tools that help your team work faster every day.",
       "Learn More",
-      "https://test.talentg.io/corporates"
+      "/corporates"
     ],
     [
       "Custom Training",
       "Skill programs built around your business goals and daily work.",
       "Learn More",
-      "https://test.talentg.io/corporates"
+      "/corporates"
     ],
     [
       "Hiring & Assessment",
       "AI skill tests and access to pre-screened candidates.",
       "Learn More",
-      "https://test.talentg.io/corporates"
+      "/corporates"
     ],
     [
       "Educational Services",
       "Assessments, skill courses and AI literacy for state institutions.",
       "Explore",
-      "https://test.talentg.io/government"
+      "/government"
     ],
     [
       "Manpower & Recruitment",
       "Screened contract staff and technical teams, placed quickly.",
       "Explore",
-      "https://test.talentg.io/government"
+      "/government"
     ],
     [
       "Awareness Campaigns",
       "Student-led drives on youth welfare, mental health and local issues.",
       "Explore",
-      "https://test.talentg.io/government"
+      "/government"
     ]
   ],
   "footer": [
-    ["For Schools", "https://test.talentg.io/schools"],
-    ["For Colleges", "https://test.talentg.io/colleges"],
-    ["For Universities", "https://test.talentg.io/universities"],
-    ["Corporate Training", "https://test.talentg.io/corporates"],
-    ["Government", "https://test.talentg.io/government"],
-    ["Collaborations", "https://test.talentg.io/collaborations"],
+    ["For Schools", "/schools"],
+    ["For Colleges", "/colleges"],
+    ["For Universities", "/universities"],
+    ["Corporate Training", "/corporates"],
+    ["Government", "/government"],
+    ["Collaborations", "/collaborations"],
     ["All Solutions", "/organizations#education-solutions"],
-    ["Blog", "https://test.talentg.io/blog"],
-    ["Podcast", "https://test.talentg.io/podcast"],
-    ["News & Media", "https://test.talentg.io/news"],
-    ["Growth Stories", "https://test.talentg.io/growth-stories"],
-    ["Gallery", "https://test.talentg.io/gallery"],
-    ["About Us", "https://test.talentg.io/about-us"],
-    ["Verified Credentials", "https://test.talentg.io/verified-credentials"],
-    ["Contact Us", "https://test.talentg.io/contact-us"],
-    ["Join as a Mentor", "https://test.talentg.io/join-as-mentor"],
+    ["Blog", "/blog"],
+    ["Podcast", "/podcast"],
+    ["News & Media", "/news"],
+    ["Growth Stories", "/growth-stories"],
+    ["Gallery", "/gallery"],
+    ["About Us", "/about-us"],
+    ["Verified Credentials", "/verified-credentials"],
+    ["Contact Us", "/contact-us"],
+    ["Join as a Mentor", "/join-as-mentor"],
     ["For Individuals", "/"]
   ]
 }

@@ -1,0 +1,361 @@
+.directory {
+  border-top: 1px dashed var(--line);
+  overflow-wrap: anywhere;
+}
+.localHero {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  align-items: center;
+  gap: 6%;
+  padding: clamp(44px, 6vw, 96px) 4%;
+  background: radial-gradient(ellipse 32% 64% at 79% 50%, #f6f5ff, transparent);
+  font-size: 14px;
+  color: var(--muted);
+  border-bottom: 1px dashed var(--line);
+}
+.localHero > div > svg {
+  vertical-align: middle;
+  margin: 0 5px;
+}
+.localHero h1 {
+  color: #18191c;
+  text-wrap: balance;
+  font-size: clamp(38px, 4.2vw, 68px);
+}
+.localHero p {
+  font-size: clamp(17px, 1.4vw, 21px);
+  max-width: 56ch;
+}
+.localHero .actions {
+  margin-top: 26px;
+  flex-wrap: wrap;
+}
+.localSketch {
+  position: relative;
+  width: 100%;
+  height: clamp(170px, 20vw, 295px);
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+.directory #content {
+  padding: clamp(30px, 4vw, 64px) 4%;
+  max-width: 1390px;
+  margin: auto;
+}
+.directory h2 {
+  font-size: clamp(28px, 2.6vw, 42px);
+  margin-bottom: 24px;
+  line-height: 1.15;
+}
+.directory h3 {
+  font-size: clamp(20px, 1.65vw, 26px);
+  margin: 16px 0 8px;
+}
+.directory :is(.localPart, .recordGrid article) p {
+  font-size: 17px;
+  max-width: 76ch;
+  margin: 8px 0;
+  line-height: 1.65;
+  white-space: pre-line;
+}
+.localPart {
+  scroll-margin-top: 32px;
+}
+.localPart + .localPart,
+.recordGrid + .localPart,
+.localMedia + .localPart,
+.courseList + .localPart,
+.localLinks,
+.enquire + .recordGrid {
+  margin-top: 48px;
+  border-top: 1px dashed var(--line);
+  padding-top: 48px;
+}
+.directory .bullet {
+  position: relative;
+  padding-left: 20px;
+}
+.bullet:before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #9063f9;
+  position: absolute;
+  left: 0;
+  top: 0.68em;
+}
+.localPart .friend,
+.recordGrid .friend,
+.enquire .friend {
+  width: 32px;
+}
+.featureList,
+.recordGrid,
+.courseList,
+.photoWall {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+.featureList,
+.courseList,
+.photoWall {
+  margin-top: 24px;
+}
+.featureList {
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+}
+.featureList > div,
+.courseList > a,
+.recordGrid > article,
+.enquire {
+  padding: clamp(18px, 2vw, 32px);
+  border-radius: 14px;
+  border: 1px solid var(--line);
+}
+.courseList a {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.courseList .localSketch {
+  height: 174px;
+  width: 100%;
+  padding: 14px;
+  object-fit: contain;
+  background: #f7f7f9;
+  background-blend-mode: multiply;
+  border-radius: 10px;
+}
+.courseList b,
+.localLinks a,
+.episodeList button,
+.directorySearch,
+.localFilters,
+.localLinks {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.courseList b {
+  margin-top: auto;
+  padding-top: 20px;
+}
+.localLinks,
+.localFilters {
+  flex-wrap: wrap;
+}
+.localFilters {
+  margin-top: 18px;
+}
+.localFilters :is(a, button),
+.localLinks a {
+  font-size: 15px;
+  padding: 10px 15px;
+  border-radius: 9px;
+  border: 1px solid var(--line);
+}
+.localFilters [aria-pressed="true"],
+.localFilters [aria-current="page"] {
+  background: #18191c;
+  color: white;
+}
+.directory
+  :is(
+    .courseList a,
+    .localFilters button,
+    .localFilters a,
+    .localLinks a,
+    .pageIndex a
+  ):hover {
+  box-shadow: 0 3px 12px #24194a0d;
+  border-color: #bdbacb;
+}
+.directorySearch {
+  width: 100%;
+  max-width: 450px;
+  background: #fafafa;
+  border: 1px solid var(--line);
+  padding: 14px;
+  border-radius: 10px;
+  margin-bottom: 22px;
+}
+.directorySearch input {
+  width: 100%;
+  min-width: 0;
+  border: none;
+  background: transparent;
+  font: inherit;
+}
+.policyLayout {
+  display: grid;
+  grid-template-columns: 26% minmax(0, 1fr);
+  gap: 7%;
+}
+.pageIndex {
+  display: grid;
+  align-self: start;
+  position: sticky;
+  top: 26px;
+  max-height: 88vh;
+  overflow: auto;
+  gap: 2px;
+  padding-right: 12px;
+}
+.pageIndex b,
+.pageIndex a {
+  padding: 9px 12px;
+}
+.pageIndex a {
+  font-size: 14px;
+  color: #585860;
+  border-radius: 8px;
+}
+.pageIndex a:hover {
+  background: #f6f6f8;
+}
+.localPart:target h2 {
+  color: #6344b5;
+}
+.directory .localPart.answers {
+  width: 100%;
+  margin-inline: 0;
+}
+.directory .answers p {
+  padding-bottom: 18px;
+}
+.photoWall {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.photoWall img,
+.pressView img {
+  width: 100%;
+  display: block;
+  object-fit: cover;
+  aspect-ratio: 4/3;
+  border-radius: 10px;
+}
+.pressView {
+  margin: auto;
+  padding: 16px;
+  width: min(960px, 95vw);
+  max-height: 95dvh;
+  border: none;
+  border-radius: 14px;
+}
+.pressView img {
+  object-fit: contain;
+  height: 72dvh;
+}
+.pressView div {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  padding-top: 12px;
+}
+.pressView button {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  background: #f7f7f9;
+  border-radius: 8px;
+}
+.episodeList button {
+  width: 100%;
+  padding: 24px 8px;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+  font-size: 18px;
+}
+.episodeList iframe {
+  width: 100%;
+  aspect-ratio: 16/9;
+  border: none;
+}
+.enquire {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 16px;
+  background: #f8f8fa;
+}
+.enquire h2 {
+  margin: 0;
+}
+.enquire :is(label, textarea, button, p) {
+  grid-column: 1/-1;
+}
+.enquire textarea {
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 15px;
+  min-height: 120px;
+  font: inherit;
+  resize: vertical;
+}
+.enquire button {
+  justify-self: start;
+}
+.directory .enquire a,
+.directory .recordGrid a {
+  color: #5a40c0;
+}
+@media (max-width: 960px) {
+  .recordGrid,
+  .courseList,
+  .photoWall {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 720px) {
+  .localHero,
+  .policyLayout,
+  .recordGrid,
+  .courseList {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+  }
+  .localHero {
+    background: white;
+    padding: 30px 2%;
+  }
+  .localHero .localSketch {
+    grid-row: 1;
+    height: 132px;
+  }
+  .directory #content {
+    padding-inline: 2%;
+  }
+  .pageIndex {
+    position: static;
+    max-height: 200px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    margin-bottom: 18px;
+  }
+  .localHero .btn {
+    font-size: 14px;
+    padding: 0 12px;
+  }
+  .photoWall {
+    gap: 9px;
+  }
+}
+
+.localSketch .inkScene {
+  display: grid;
+  position: absolute;
+  inset: 0;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  place-items: center;
+  mix-blend-mode: multiply;
+}
+.courseList .inkScene {
+  inset: 14px;
+}
+.enquire {
+  scroll-margin: 28px;
+}

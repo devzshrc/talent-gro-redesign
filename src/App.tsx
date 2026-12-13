@@ -1,3 +1,4 @@
+import { DirectoryPage, entries, institutions } from "./Directory";
 import NumberFlow from "@number-flow/react";
 import { trackEdge } from "./Character";
 import { Ink, Missing, Skyline } from "./Details";
@@ -60,8 +61,6 @@ import org from "./organization.json";
 const Audience = createContext(false);
 const isOrganization = () =>
   location.pathname.replace(/\/$/, "") === "/organizations";
-const resourceUrl = (href?: string) =>
-  href === "https://test.talentg.io/blog" ? "/blog" : href;
 const url = (i: number) => links[i]![1]!;
 const icons = [
   ClipboardCheck,
@@ -82,13 +81,13 @@ const labels = [
 const destinations = [10, 12, 15, 11, 14, 38];
 function Brand() {
   return (
-    <a href="#" className="brand">
+    <a href="/" className="brand">
       <img src={logo} alt="" />
       TalentGro
     </a>
   );
 }
-function Header({ navigate }: { navigate: (org: boolean) => void }) {
+function Header({ navigate }: { navigate?: (org: boolean) => void }) {
   const organization = useContext(Audience);
   const groups = [
     ["Students", "Education"],
@@ -101,6 +100,7 @@ function Header({ navigate }: { navigate: (org: boolean) => void }) {
     next: boolean,
   ) {
     if (
+      !navigate ||
       event.button !== 0 ||
       event.ctrlKey ||
       event.metaKey ||
@@ -172,7 +172,11 @@ function Header({ navigate }: { navigate: (org: boolean) => void }) {
                 <a
                   key={name}
                   inert={inactive}
-                  href={i === 1 ? "#companies" : "#government"}
+                  href={
+                    i === 1
+                      ? "/organizations#companies"
+                      : "/organizations#government"
+                  }
                   onClick={() => {
                     toggle(false);
                     set(-1);
@@ -200,7 +204,7 @@ function Header({ navigate }: { navigate: (org: boolean) => void }) {
                       .map(([name, desc, , href]) => [name, desc, href])
                   : menu.slice([0, 5, 9, 11][i], [5, 9, 11, 16][i])
                 ).map(([title, body, href]) => (
-                  <a key={title} href={resourceUrl(href)}>
+                  <a key={title} href={href}>
                     {title}
                     <small>{body}</small>
                   </a>
@@ -500,7 +504,7 @@ function Preview() {
           <Report />
         </div>
       </div>
-      <a className="float" href={url(17)} onFocus={() => play(false)}>
+      <a className="float" href="/assessments" onFocus={() => play(false)}>
         <div>
           <Compass size={17} /> Career Finder <small>Sample</small>
           <ArrowUpRight size={16} />
@@ -829,7 +833,7 @@ function Links({ start, end }: { start: number; end: number }) {
   return (
     <>
       {links.slice(start, end).map(([name, href]) => (
-        <a key={href} href={resourceUrl(href)}>
+        <a key={href} href={href}>
           {name}
         </a>
       ))}
@@ -959,7 +963,7 @@ function Footer() {
                 org.footer
                   .slice([0, 3, 7, 12][i], [3, 7, 12, 17][i])
                   .map(([label, href]) => (
-                    <a key={label} href={resourceUrl(href)}>
+                    <a key={label} href={href}>
                       {label}
                     </a>
                   ))
@@ -1811,6 +1815,19 @@ function Organization() {
 }
 export function App() {
   const path = location.pathname.replace(/\/$/, "");
+  const professional =
+    path === "/career-counselling" &&
+    new URLSearchParams(location.search).get("for") === "professionals";
+  const route = professional ? path + "?for=professionals" : path;
+  const entry = entries.find((p) => p.path === route);
+  if (entry)
+    return (
+      <Audience.Provider value={institutions.includes(path)}>
+        <Header />
+        <DirectoryPage entry={entry} />
+        <Footer />
+      </Audience.Provider>
+    );
   if (
     !["", "/organizations", "/docs", "/blog"].includes(path) &&
     !pages.some((page) => page.path === path)
@@ -1883,7 +1900,7 @@ function Landing() {
                   Take the AI-powered Career Finder and get your personalised
                   roadmap in under 10 minutes.
                 </p>
-                <a className="btn" href={url(17)}>
+                <a className="btn" href="/assessments">
                   Let's Get Started
                 </a>
               </div>

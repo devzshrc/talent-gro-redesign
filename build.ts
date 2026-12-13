@@ -1,3 +1,6 @@
+import { menu, links } from "./src/content.json";
+import org from "./src/organization.json";
+import directory from "./src/directory.json";
 import { pages } from "./src/articles";
 import tailwind from "bun-plugin-tailwind";
 import { rm } from "node:fs/promises";
@@ -36,14 +39,40 @@ const routes = [
   { file: "docs/index.html", title: "TalentGro Docs" },
   { file: "blog/index.html", title: "TalentGro Blog" },
   { file: "404.html", title: "Page not found | TalentGro" },
-  ...pages.map((page) => ({
-    file: page.path.slice(1) + "/index.html",
-    title: page.title + " | TalentGro",
-  })),
+  ...[...pages, ...directory.filter((p) => !p.path.includes("?"))].map(
+    (page) => ({
+      file: page.path.slice(1) + "/index.html",
+      title: page.title + " | TalentGro",
+    }),
+  ),
 ];
+// Prevent broken local links or a return to the staging website.
+const documents = new Set(["index.html", ...routes.map((r) => r.file)]);
+const destinations = [
+  ...links.map((x) => x[1]),
+  ...menu.map((x) => x[2]),
+  ...org.footer.map((x) => x[1]),
+  ...org.programs.map((x) => x[3]),
+  ...directory.flatMap((p) => Object.values(p.links)),
+];
+for (const href of destinations) {
+  if (!href) continue;
+  const url = new URL(href, "https://local.invalid");
+  if (url.hostname === "test.talentg.io") throw Error("Staging link: " + href);
+  if (
+    url.hostname === "local.invalid" &&
+    !documents.has(path.join(url.pathname.slice(1), "index.html"))
+  )
+    throw Error("Missing page: " + href);
+}
 for (const { file, title } of routes) {
   await Bun.write(
     path.join(outdir, file),
-    html.replace(/<title>.*?<\/title>/, "<title>" + title + "</title>"),
+    html.replace(
+      /<title>.*?<\/title>/,
+      "<title>" +
+        title.replaceAll("&", "&amp;").replaceAll("<", "&lt;") +
+        "</title>",
+    ),
   );
 }
