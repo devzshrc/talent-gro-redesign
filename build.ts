@@ -14,7 +14,7 @@ const result = await Bun.build({
   plugins: [tailwind],
   minify: true,
   target: "browser",
-  sourcemap: "linked",
+  publicPath: "/",
   define: {
     "process.env.NODE_ENV": JSON.stringify("production"),
   },
@@ -26,34 +26,24 @@ for (const output of result.outputs) {
   );
 }
 
-// Serve direct visits to the organization page on static hosts.
+// Use the same root-relative assets for direct links and the custom error page.
 const html = await Bun.file(path.join(outdir, "index.html")).text();
-await Bun.write(
-  path.join(outdir, "organizations/index.html"),
-  html
-    .replaceAll('href="./', 'href="../')
-    .replaceAll('src="./', 'src="../')
-    .replace(
-      /<title>.*?<\/title>/,
-      "<title>TalentGro Global | Organization Programs</title>",
-    ),
-);
-
-// Keep article URLs available on static hosts, including direct section links.
-for (const page of [
-  ...pages,
-  { path: "/docs", title: "TalentGro Docs" },
-  { path: "/blog", title: "TalentGro Blog" },
-]) {
-  const base = "../".repeat(page.path.split("/").length - 1);
+const routes = [
+  {
+    file: "organizations/index.html",
+    title: "TalentGro Global | Organization Programs",
+  },
+  { file: "docs/index.html", title: "TalentGro Docs" },
+  { file: "blog/index.html", title: "TalentGro Blog" },
+  { file: "404.html", title: "Page not found | TalentGro" },
+  ...pages.map((page) => ({
+    file: page.path.slice(1) + "/index.html",
+    title: page.title + " | TalentGro",
+  })),
+];
+for (const { file, title } of routes) {
   await Bun.write(
-    path.join(outdir, page.path.slice(1), "index.html"),
-    html
-      .replaceAll('href="./', 'href="' + base)
-      .replaceAll('src="./', 'src="' + base)
-      .replace(
-        /<title>.*?<\/title>/,
-        "<title>" + page.title + " | TalentGro</title>",
-      ),
+    path.join(outdir, file),
+    html.replace(/<title>.*?<\/title>/, "<title>" + title + "</title>"),
   );
 }
