@@ -1,0 +1,553 @@
+@font-face {
+  font-family: Bricolage;
+  src: url("../../node_modules/@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-standard-normal.woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+.tg3 {
+  --signal: #ef4807;
+  --wash: #ffdeb6;
+  --accent-solid: #cf3903;
+  --accent-mark: var(--signal);
+  --pad: 0px;
+  --display: Bricolage, Geist, sans-serif;
+}
+.tg3[data-org="true"] {
+  --signal: #1266dc;
+  --wash: #c0dfff;
+  --accent-solid: #1257bd;
+  --accent-mark: var(--signal);
+  --accent: #144fa7;
+}
+.tg3[data-org="true"] .tg-logo img {
+  filter: hue-rotate(200deg);
+}
+.tg3 .tg-bar {
+  gap: clamp(14px, 2vw, 30px);
+}
+.tg-bar .audienceBar {
+  background: none;
+  border: none;
+  margin-right: auto;
+}
+.tg-bar .tg-logo {
+  margin-right: 0;
+}
+.tg-bar .audienceSwitch {
+  background: var(--paper);
+}
+#edition .tg-bar .audienceSwitch,
+#edition .tg-bar .audienceSwitch:before {
+  border-radius: 30px;
+}
+.tg-bar .audienceSwitch a {
+  padding-inline: 14px;
+}
+.tg-bar .audienceSwitch a[aria-current] {
+  color: var(--accent);
+}
+.tg3 .tg-copy h1,
+.tg3 h2,
+.tg3 .localHero h1 {
+  font-family: var(--display);
+  font-weight: 660;
+  letter-spacing: -0.055em;
+  line-height: 0.98;
+  font-variation-settings: "opsz" 64;
+}
+.tg3 .tg-copy h1 em {
+  font-style: normal;
+  color: var(--accent-solid);
+}
+.tg3 .tg-copy p {
+  margin: 18px auto;
+  color: #40453e;
+}
+.tg-copy a,
+.tg-bar .tg-action {
+  background: var(--accent-solid);
+  color: white;
+  padding: 12px 20px;
+  border-radius: 9px;
+  gap: 12px;
+  box-shadow:
+    inset 0 1px 0 #ffffff38,
+    0 3px 5px #49301e13;
+}
+.tg-copy a:hover,
+.tg-bar .tg-action:hover {
+  background: var(--accent);
+  text-decoration: none;
+  transform: translateY(-2px);
+}
+.tg-copy {
+  padding-top: clamp(20px, 4svh, 65px);
+}
+.tg3 .tg-picks [aria-current],
+.tg3 .tg-steps [aria-pressed="true"] {
+  background: var(--accent-solid);
+  border-color: var(--accent-solid);
+}
+.tg-sheet {
+  background-color: var(--paper);
+}
+.tg-stories {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(56px, 8vw, 112px);
+  margin-top: clamp(56px, 8vw, 112px);
+}
+.tg-choice,
+.tg-voices {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6%;
+  align-items: center;
+}
+.tg-choice .tg-steps {
+  margin: 0;
+}
+.tg-result {
+  padding: clamp(24px, 4vw, 58px);
+  background: var(--paper);
+  border-radius: 4px;
+  box-shadow:
+    0 6px 0 -2px #d8d4c6,
+    0 12px 0 -4px #ebe8df;
+}
+.tg-result h3,
+.tg-voices blockquote {
+  font: 540 clamp(23px, 2.25vw, 36px)/1.22 var(--display);
+  letter-spacing: -0.035em;
+  margin: 0;
+}
+.tg-voices {
+  grid-template-columns: 1fr 2.3fr;
+}
+.tg-voices cite {
+  display: block;
+  font: 500 15px/1.5 Geist;
+  letter-spacing: -0.01em;
+  margin-top: 22px;
+  color: var(--accent);
+}
+.tg-controls {
+  display: flex;
+  gap: 10px;
+  margin: 25px 0;
+}
+.tg-controls button {
+  border: 1px solid var(--rule);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+}
+.tg-controls button:hover {
+  background: var(--paper);
+}
+.tg-stories a {
+  color: var(--accent);
+  font-weight: 550;
+}
+.tg-institutions {
+  display: grid !important;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 2vw !important;
+  margin: 36px 0;
+}
+.tg-institutions img {
+  width: 100%;
+  height: 75px;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+.tg-articles,
+.tg-plan ol,
+.tg-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  padding: 0;
+}
+.tg-stats {
+  grid-template-columns: repeat(4, 1fr);
+  margin-top: 48px;
+}
+.tg-stats strong {
+  display: block;
+  font: 640 46px var(--display);
+  color: var(--accent);
+}
+.tg-articles a,
+.tg-plan li {
+  display: grid;
+  align-content: start;
+  gap: 16px;
+  border-top: 1px solid var(--rule);
+  padding: 24px 0;
+  color: var(--ink);
+  font: 560 clamp(21px, 2vw, 32px)/1.15 var(--display);
+  letter-spacing: -0.035em;
+}
+.tg-plan ol {
+  counter-reset: stage;
+}
+.tg-plan li:before {
+  counter-increment: stage;
+  content: "0" counter(stage);
+  color: var(--accent);
+  font: 550 17px Geist;
+}
+.tg-articles .tg-object {
+  width: 94px;
+  transition: transform 0.35s;
+}
+.tg-articles a:hover .tg-object {
+  transform: rotate(-8deg) translateY(-5px);
+}
+.tg-faq details {
+  border-top: 1px solid var(--rule);
+  padding: 20px 0;
+}
+.tg-faq summary {
+  display: flex;
+  justify-content: space-between;
+  gap: 18px;
+  cursor: pointer;
+  font-size: clamp(17px, 1.5vw, 23px);
+}
+.tg-faq summary svg {
+  flex: none;
+  transition: transform 0.25s;
+}
+.tg-faq details[open] svg.lucide-plus {
+  transform: rotate(45deg);
+}
+.tg-faq p {
+  max-width: 70ch;
+}
+.tg-end p {
+  max-width: 58ch;
+  margin: 0 0 28px;
+}
+.tg-end {
+  background: #35251f;
+}
+.tg3[data-org="true"] .tg-end {
+  background: #142e4c;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .tg-result > div,
+  .tg-voices blockquote,
+  .tg-copy h1 {
+    animation: tg-enter 0.46s ease-out;
+  }
+  @supports (animation-timeline: view()) {
+    .tg-stories > div,
+    .tg-stories .campusScenes a {
+      animation: unveil linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 28%;
+    }
+  }
+}
+@media (max-width: 1060px) {
+  .tg-bar .audienceSwitch a {
+    padding-inline: 9px;
+  }
+  .tg-links {
+    gap: 16px;
+  }
+}
+@media (max-width: 900px) {
+  .tg-bar {
+    flex-wrap: wrap;
+    height: auto;
+    min-height: 72px;
+    padding: 14px 0;
+    row-gap: 4px !important;
+  }
+  .tg-bar .tg-logo {
+    margin-right: auto;
+  }
+  .tg-bar .audienceBar {
+    order: 5;
+    width: 100%;
+    padding-bottom: 0;
+  }
+  .tg-copy {
+    padding-top: 28px;
+  }
+
+  .tg-institutions {
+    grid-template-columns: repeat(5, 1fr);
+  }
+  .tg-institutions img {
+    height: 54px;
+  }
+}
+@media (max-width: 680px) {
+  .tg3 .tg-copy h1,
+  .tg3[data-org="true"] .tg-copy h1 {
+    font-size: clamp(30px, 10vw, 56px);
+  }
+  .tg-copy {
+    padding-top: 19px;
+  }
+  .tg3 .tg-copy p {
+    margin: 16px auto;
+    font-size: 16px;
+  }
+
+  .tg-choice,
+  .tg-voices,
+  .tg-articles,
+  .tg-plan ol {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .tg-stats {
+    grid-template-columns: 1fr 1fr;
+  }
+  .tg-bar .tg-action {
+    padding: 9px 12px;
+  }
+  .tg-articles a {
+    grid-template-columns: 62px 1fr auto;
+    align-items: center;
+    padding: 14px 0;
+  }
+  .tg-articles .tg-object {
+    width: 60px;
+  }
+  .tg-stories .campusScenes {
+    grid-template-columns: 1fr;
+  }
+  .tg-voices {
+    gap: 15px;
+  }
+  .tg-controls {
+    margin: 16px 0;
+  }
+}
+.tg3 .tg-copy h1 {
+  letter-spacing: -0.04em;
+  font-weight: 620;
+}
+.tg3 .tg-poster {
+  position: relative;
+  isolation: isolate;
+  background: radial-gradient(ellipse at 50% 50%, #fffdf7, var(--paper));
+  border-radius: 5px;
+}
+.tg-engraving {
+  position: absolute;
+  width: 96%;
+  height: 96%;
+  color: color-mix(in srgb, var(--accent) 55%, #837660);
+  inset: 2%;
+  z-index: -1;
+}
+.tg3 .tg-poster .tg-object {
+  width: 39%;
+  margin-top: 17%;
+}
+.tg3 .tg-poster[data-scene="paper"] .tg-object {
+  margin-left: 27%;
+  transform: rotate(14deg);
+}
+.tg3 .tg-poster[data-scene="compass"] .tg-object {
+  margin-top: 5%;
+  width: 35%;
+}
+.tg3 .tg-poster[data-scene="learn"] .tg-object {
+  margin-top: 8%;
+}
+.tg3 .tg-poster[data-scene="talk"] .tg-object {
+  width: 32%;
+}
+.tg3 .tg-login {
+  border: 0;
+  margin: 0;
+  padding: 0;
+}
+@media (min-width: 901px) {
+  .tg-grid .tg-poster {
+    position: sticky;
+    top: 36px;
+  }
+}
+@media (max-width: 680px) {
+  .tg3 .tg-poster {
+    aspect-ratio: 1.55;
+  }
+  .tg3 .tg-poster .tg-object {
+    max-width: 28%;
+    margin-top: 12%;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .tg-etch {
+    animation: develop 0.6s ease-out;
+  }
+  @keyframes develop {
+    from {
+      opacity: 0;
+      translate: 0 9px;
+    }
+  }
+}
+.tg-bar .tg-action,
+.tg-links summary {
+  white-space: nowrap;
+}
+.tg3 .campusScenes a {
+  display: grid;
+}
+.tg3 .tg-programs a {
+  display: grid;
+  grid-template-columns: 72px 1fr 1.45fr 24px;
+  gap: 3%;
+  padding: 22px 0;
+  border-top: 1px solid var(--rule);
+  color: var(--ink);
+  text-decoration: none !important;
+}
+.tg-programs strong {
+  font: 560 clamp(20px, 2vw, 29px)/1.13 var(--display);
+  letter-spacing: -0.035em;
+}
+.tg-programs span {
+  color: #51564e;
+}
+.tg-programs a:hover strong {
+  color: var(--accent);
+}
+.tg-programs .tg-object {
+  transition: transform 0.35s;
+}
+.tg-programs a:hover .tg-object {
+  transform: rotate(-7deg);
+}
+@media (max-width: 680px) {
+  .tg3 .tg-programs a {
+    grid-template-columns: 52px 1fr 20px;
+    gap: 10px;
+  }
+  .tg-programs a span {
+    grid-row: 2;
+    grid-column: 2/-1;
+  }
+}
+
+/* The scene follows normal scroll. Only the distant layers move relative to it. */
+.tg3 {
+  --plate: #ece5d8;
+  --foliage: #838e79;
+  --engraver: #534c40;
+}
+.tg3[data-org="true"] {
+  --plate: #e0e8e8;
+  --foliage: #718885;
+  --engraver: #2a4655;
+}
+.tg3 .tg-hero {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: auto;
+  min-height: 0;
+  gap: clamp(32px, 5svh, 70px);
+}
+.tg3 .tg-copy {
+  padding-top: clamp(38px, 6svh, 98px);
+}
+.tg3 .tg-copy h1 {
+  font-weight: 560;
+  letter-spacing: -0.047em;
+  line-height: 1.01;
+}
+.tg3 .tg-copy h1 em {
+  font-family: Georgia, "Times New Roman", serif;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.057em;
+}
+.tg3 .tg-copy p {
+  margin: 22px auto;
+}
+.tg-campus {
+  width: max(100%, 900px);
+  align-self: center;
+  flex: none;
+  color: var(--engraver);
+  mask-image: linear-gradient(#000 71%, transparent 100%);
+  overflow: visible;
+}
+.tg3 .tg-guide {
+  padding-top: clamp(28px, 5vw, 78px);
+}
+.tg3 .tg-poster {
+  background: linear-gradient(140deg, #faf8f0, var(--plate));
+  border: 1px solid #62503218;
+  border-radius: 2px;
+}
+.tg3 .tg-object {
+  color: var(--engraver);
+  filter: none;
+}
+.tg-print [stroke] {
+  stroke: currentColor;
+  stroke-width: 0.9;
+}
+.tg3 .tg-engraving {
+  color: var(--engraver);
+  stroke-width: 1.1;
+}
+.tg-poster .tg-object {
+  transition: transform 0.55s cubic-bezier(0.2, 0.65, 0.24, 1);
+}
+.tg3 .tg-poster:hover .tg-object {
+  transform: translateY(-3px);
+}
+.tg3 .tg-poster[data-scene="paper"]:hover .tg-object {
+  transform: translateY(-3px) rotate(14deg);
+}
+@media (max-width: 680px) {
+  .tg3 .tg-hero {
+    gap: 48px;
+  }
+  .tg3 .tg-copy {
+    padding-top: 36px;
+  }
+  .tg3 .tg-campus {
+    width: 850px;
+  }
+  .tg3 .tg-copy h1 {
+    font-size: clamp(31px, 10.5vw, 58px);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .tg-swifts {
+    animation: soar 18s ease-in-out infinite alternate;
+  }
+  @keyframes soar {
+    to {
+      transform: translate(48px, -16px);
+    }
+  }
+  @supports (animation-timeline: view()) {
+    @keyframes unveil {
+      from {
+        opacity: 0.7;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  }
+}

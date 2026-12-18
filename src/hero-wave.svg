@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 660" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="sky" x2=".18" y2="1">
+      <stop stop-color="#fcfcfd"/>
+      <stop offset=".36" stop-color="#f6faff"/>
+      <stop offset=".75" stop-color="#b6d2ff"/>
+      <stop offset="1" stop-color="#1d6fe0"/>
+    </linearGradient>
+    <linearGradient id="crest" x1=".35" y1="0" x2=".5" y2="1">
+      <stop stop-color="#93c2ff"/>
+      <stop offset=".4" stop-color="#1d6fe0"/>
+      <stop offset=".75" stop-color="#1d6fe0"/>
+      <stop offset="1" stop-color="#1558b6"/>
+    </linearGradient>
+    <linearGradient id="glow">
+      <stop stop-color="#80b3ff"/>
+      <stop offset=".53" stop-color="#3985ec"/>
+      <stop offset=".78" stop-color="#1d6fe0"/>
+    </linearGradient>
+    <filter id="mist" x="-30%" y="-60%" width="160%" height="220%">
+      <feGaussianBlur stdDeviation="46"/>
+    </filter>
+    <filter id="soft" x="-20%" y="-40%" width="140%" height="180%">
+      <feGaussianBlur stdDeviation="23"/>
+    </filter>
+  </defs>
+  <path fill="url(#sky)" d="M0 0H1440V660H0Z"/>
+  <g filter="url(#mist)">
+    <path fill="#fff" d="M-100-100H1590V38C1030 80 944 367 316 457 69 407 50 174-100 152Z"/>
+    <path fill="url(#crest)" d="M-140 405Q120 514 330 517C478 335 1202 323 1560 98V785H-140Z"/>
+  </g>
+  <path filter="url(#soft)" fill="url(#glow)" d="M222 789Q354 632 439 630C503 455 823 487 998 450Q1350 358 1560 387V780Z"/>
+</svg>

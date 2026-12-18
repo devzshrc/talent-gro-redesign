@@ -1,3 +1,5 @@
+import { AudienceSwitch } from "./AudienceSwitch";
+import { SiteLink, siteBase } from "./SiteLink";
 import { MorphLabel } from "./MorphLabel";
 import { Progress, NextStep, Ink } from "./Details";
 import { useEffect, useState, useRef } from "react";
@@ -21,7 +23,7 @@ const sketches = [
   individualArt[0],
   individualArt[4],
   organizationArt[5],
-  organizationArt[6],
+  organizationArt[3],
   reading,
   writing,
 ];
@@ -35,15 +37,15 @@ export function ReadingShelf({ organization = false }) {
         <h2>
           Guides &amp; <Ink>blog</Ink>
         </h2>
-        <a href={organization ? "/docs/skill-programs" : "/docs"}>
+        <SiteLink href={organization ? "/docs/skill-programs" : "/docs"}>
           Browse all <ArrowRight size={16} />
-        </a>
+        </SiteLink>
       </div>
       <div>
         {picks.map((i) => {
           const page = pages[i]!;
           return (
-            <a key={page.path} href={page.path}>
+            <SiteLink key={page.path} href={page.path}>
               <span className="peek" aria-hidden="true">
                 <b>{page.title}</b>
                 {page.intro}
@@ -59,7 +61,7 @@ export function ReadingShelf({ organization = false }) {
                 {page.title}
               </span>
               <ArrowRight size={18} />
-            </a>
+            </SiteLink>
           );
         })}
       </div>
@@ -112,14 +114,14 @@ function Index({ current }: { current: Page }) {
             <div key={group}>
               <b>{group}</b>
               {items.map((page) => (
-                <a
+                <SiteLink
                   key={page.path}
                   href={page.path}
                   aria-current={current === page ? "page" : undefined}
                 >
                   <Friend id={page.color} />
                   {page.title}
-                </a>
+                </SiteLink>
               ))}
             </div>
           )
@@ -129,7 +131,7 @@ function Index({ current }: { current: Page }) {
   );
 }
 export function Library() {
-  const path = location.pathname.replace(/\/$/, "");
+  const path = location.pathname.slice(siteBase().length).replace(/\/$/, "");
   const page =
     pages.find((p) => p.path === path) ?? pages[path === "/blog" ? 4 : 0]!;
   const next = pages[(pages.indexOf(page) + 1) % pages.length]!;
@@ -177,29 +179,31 @@ export function Library() {
     }
   }
   return (
+    <>
+    <AudienceSwitch organization={home === "/organizations"} />
     <div className="library">
       <div className={page.group === "Blog" ? "docBar blogBar" : "docBar"}>
         {page.group !== "Blog" && <Progress />}
-        <a href={home} className="brand">
+        <SiteLink href={home} className="brand">
           <img src={logo} alt="" />
           TalentGro
-        </a>
-        <a
+        </SiteLink>
+        <SiteLink
           href="/docs"
           aria-current={page.group !== "Blog" ? "page" : undefined}
         >
           Docs
-        </a>
-        <a
+        </SiteLink>
+        <SiteLink
           href="/blog"
           aria-current={page.group === "Blog" ? "page" : undefined}
         >
           Blog
-        </a>
-        <a className="docBack" href={home}>
+        </SiteLink>
+        <SiteLink className="docBack" href={home}>
           <ArrowLeft size={15} />
           Back to TalentGro
-        </a>
+        </SiteLink>
         <button
           aria-label="Open library"
           onClick={() => drawer.current?.showModal()}
@@ -211,9 +215,9 @@ export function Library() {
         <Index current={page} />
         <article className="docBody">
           <div className="docMeta">
-            <a href={page.group === "Blog" ? "/blog" : "/docs"}>
+            <SiteLink href={page.group === "Blog" ? "/blog" : "/docs"}>
               {page.group === "Blog" ? "Blog" : "Docs"}
-            </a>{" "}
+            </SiteLink>{" "}
             / {page.group === "Blog" ? "Insights" : page.group}
             <button
               onClick={() =>
@@ -224,7 +228,7 @@ export function Library() {
                     ...page.steps.map(
                       ([heading, , body]) => heading + "\n" + body,
                     ),
-                    page.example,
+                    page.source,
                   ].join("\n\n"),
                   "page",
                 )
@@ -247,7 +251,7 @@ export function Library() {
           <p>{page.intro}</p>
           <div className="docPath">
             {page.steps.map(([heading, label], i) => (
-              <a
+              <SiteLink
                 aria-current={active === i ? "step" : undefined}
                 key={heading}
                 href={"#" + anchor(heading)}
@@ -256,7 +260,7 @@ export function Library() {
                   <Friend id={(page.color + i) % 6} />
                 </span>
                 {label}
-              </a>
+              </SiteLink>
             ))}
           </div>
           {page.steps.map(([heading, , body]) => (
@@ -293,29 +297,29 @@ export function Library() {
               alt=""
             />
             <div>
-              <b>Example</b>
-              <p>{page.example}</p>
+              <b>TalentGro Blog</b>
+              <p><a className="guideSource" href={page.source}>Read the full article <ArrowRight size={15} /></a></p>
             </div>
           </div>
           <NextStep page={page} />
-          <a className="docNext" href={next.path}>
+          <SiteLink className="docNext" href={next.path}>
             <span>
               <small>Next article</small>
               {next.title}
             </span>
             <ArrowRight />
-          </a>
+          </SiteLink>
         </article>
         <div className="docOutline">
           <b>On this page</b>
           {page.steps.map(([heading], i) => (
-            <a
+            <SiteLink
               key={heading}
               href={"#" + anchor(heading)}
               aria-current={i === active ? "location" : undefined}
             >
               {heading}
-            </a>
+            </SiteLink>
           ))}
         </div>
       </div>
@@ -329,5 +333,6 @@ export function Library() {
         <Index current={page} />
       </dialog>
     </div>
+    </>
   );
 }

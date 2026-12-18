@@ -1,0 +1,221 @@
+:is(.featuredServices, .serviceIndex) a[data-pressed] h3 {
+  color: var(--accent-text);
+}
+/* The link owns the interaction. Nested SVG groups keep their drawing transforms. */
+@media (prefers-reduced-motion: no-preference) {
+  :is(.featuredServices, .moreServices, .serviceIndex) a {
+    --art-on: 0;
+    --art-ease: cubic-bezier(0.2, 0.76, 0.25, 1);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    :is(.featuredServices, .moreServices, .serviceIndex) a:hover {
+      --art-on: 1;
+    }
+  }
+  :is(.featuredServices, .moreServices, .serviceIndex)
+    a:is(:focus-visible, :active, [data-pressed]) {
+    --art-on: 1;
+  }
+  :is(.featuredServices, .moreServices, .serviceIndex)
+    a
+    .lucide-arrow-up-right {
+    transition:
+      translate 200ms var(--art-ease),
+      color 150ms;
+    translate: calc(2px * var(--art-on)) calc(-2px * var(--art-on));
+  }
+  :is(.featuredServices, .serviceIndex)
+    a:is(:active, [data-pressed])
+    :is(.solutionArt, .m-mini, .indexRow .programArt) {
+    scale: 0.985;
+    transition-duration: 90ms;
+  }
+  .featuredServices .solutionArt,
+  .serviceIndex .m-mini,
+  .indexRow .programArt {
+    transition: scale 210ms var(--art-ease);
+  }
+
+  .serviceIllustration [class^="art"] {
+    transition:
+      translate 0.34s var(--art-ease),
+      rotate 0.45s var(--art-ease),
+      scale 0.4s var(--art-ease),
+      stroke-dashoffset 0.52s var(--art-ease);
+    translate: calc(var(--dx, 0px) * var(--art-on))
+      calc(var(--dy, 0px) * var(--art-on));
+    rotate: calc(var(--turn, 0deg) * var(--art-on));
+  }
+  .artBadge {
+    transform-origin: 100px 18px;
+    --turn: 6deg;
+  }
+  .artNeedle {
+    --turn: 42deg;
+    --art-ease: cubic-bezier(0.21, 1.5, 0.36, 1);
+  }
+  .artMinute {
+    transform-box: fill-box;
+    transform-origin: bottom;
+    --turn: 65deg;
+  }
+  .artPencil {
+    --dx: -9px;
+    --dy: 5px;
+  }
+  .artSheet {
+    --dy: -7px;
+  }
+  .artFlight {
+    --dx: 10px;
+    --dy: -7px;
+  }
+  .artLens {
+    --dx: -19px;
+    --dy: -9px;
+  }
+  .artPin {
+    --dy: -5px;
+  }
+  .artBookmark {
+    --dy: 6px;
+  }
+  .artPointer {
+    transform-origin: 82px 80px;
+    --turn: 12deg;
+  }
+  .artGripper {
+    transform-origin: 144px 34px;
+    --turn: -10deg;
+  }
+  .artTassel {
+    transform-origin: 120px 70px;
+    --turn: -8deg;
+  }
+  .artFlag {
+    transform-box: fill-box;
+    transform-origin: left;
+    scale: calc(1 - 0.14 * var(--art-on)) 1;
+  }
+  .artPlayhead {
+    --dx: 22px;
+  }
+  .artPlayback {
+    transform-box: fill-box;
+    transform-origin: left;
+    scale: calc(1 + 0.468 * var(--art-on)) 1;
+  }
+  .artGauge {
+    transform-origin: 120px 95px;
+    --turn: 16deg;
+  }
+  .artForward {
+    --dx: 6px;
+  }
+  .artLink {
+    --dx: -9px;
+    --dy: 4px;
+  }
+  .artSand {
+    stroke-dashoffset: calc(-32px * var(--art-on));
+  }
+  .artRadar {
+    scale: calc(0.91 + 0.09 * var(--art-on));
+  }
+  .artModule {
+    --dy: -5px;
+  }
+  .serviceIllustration g:nth-child(3n) > .artModule {
+    transition-delay: 45ms;
+  }
+  .serviceIllustration g:nth-child(3n + 1) > .artModule {
+    transition-delay: 90ms;
+  }
+  .artProgress {
+    stroke-dashoffset: calc(-28px * var(--art-on));
+  }
+  .artCursor {
+    --dx: 33px;
+  }
+  .artTimeline {
+    transform-box: fill-box;
+    transform-origin: left;
+    scale: calc(1 + 0.15 * var(--art-on)) 1;
+  }
+  .artColumn {
+    transform-box: fill-box;
+    transform-origin: bottom;
+    scale: 1 calc(1 + 0.16 * var(--art-on));
+  }
+  .artRoute {
+    stroke-dashoffset: calc(-20px * var(--art-on));
+  }
+
+  /* Only play brief gestures on deliberate pointer or keyboard entry. */
+  :is(.featuredServices, .moreServices, .serviceIndex)
+    a:is(:hover, :focus-visible)
+    .serviceIllustration
+    :is(.artReply, .artDot, .artVoice, .artPulse, .artTrace, .artScanner) {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: var(--gesture-name, markPulse) var(--gesture-time, 0.42s)
+      ease-in-out var(--gesture-delay, 0s);
+  }
+  .artVoice {
+    --gesture-name: soundWave;
+    --gesture-time: 0.55s;
+  }
+  .artReply {
+    --gesture-name: replyDot;
+  }
+  .artTrace {
+    --gesture-name: inkTrace;
+    --gesture-time: 0.54s;
+  }
+  .artScanner {
+    --gesture-name: scanSheet;
+    --gesture-time: 0.7s;
+  }
+  :is(.artReply, .artVoice, .artDot):nth-child(3n + 2) {
+    --gesture-delay: 0.07s;
+  }
+  :is(.artReply, .artVoice, .artDot):nth-child(3n) {
+    --gesture-delay: 0.14s;
+  }
+}
+@keyframes replyDot {
+  45% {
+    translate: 0 -5px;
+  }
+}
+@keyframes markPulse {
+  48% {
+    scale: 1.22;
+  }
+}
+@keyframes soundWave {
+  30% {
+    scale: 1 0.5;
+  }
+  64% {
+    scale: 1 1.2;
+  }
+}
+@keyframes scanSheet {
+  30% {
+    translate: 0 -35px;
+  }
+  73% {
+    translate: 0 31px;
+  }
+}
+@keyframes inkTrace {
+  from {
+    stroke-dasharray: 1 1;
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dasharray: 1 1;
+    stroke-dashoffset: 0;
+  }
+}

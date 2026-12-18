@@ -1,0 +1,543 @@
+.rooftop {
+  position: relative;
+  isolation: isolate;
+  margin-top: clamp(96px, 10vw, 170px);
+  width: clamp(690px, 100%, 2000px);
+  align-self: center;
+}
+.rooftop .tg-campus {
+  position: absolute;
+  bottom: 65%;
+  left: 0;
+  width: 100%;
+  mask-image: none;
+  z-index: -1;
+  overflow: visible;
+}
+.rooftop-cast {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  margin: auto;
+  width: 80%;
+}
+.rooftop-cast > div {
+  width: 12%;
+  position: relative;
+  transform-origin: bottom;
+  --plate: #ffc576;
+  --signal: #e95323;
+  --paint: #995326;
+}
+.rooftop-cast > div:nth-child(4) {
+  width: 15.5%;
+}
+.rooftop-cast > div:after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -2%;
+  height: 11%;
+  z-index: -1;
+  background: radial-gradient(ellipse, #2f241f50, transparent 68%);
+}
+.rooftop-cast [data-object="3"],
+.rooftop-cast [data-object="7"] {
+  --plate: #3479df;
+  --signal: #ffc049;
+  --paint: #174993;
+}
+.rooftop-cast [data-object="2"] {
+  --plate: #eca831;
+  --paint: #22614c;
+}
+.rooftop-cast [data-object="0"] {
+  --signal: #7ebd95;
+}
+.rooftop-cast [data-object="0"] circle {
+  fill: #2764af;
+}
+.rooftop-cast [data-object="1"] {
+  --signal: #ffb719;
+}
+.rooftop-cast [data-object="4"] {
+  --plate: #df4318;
+  --paint: #116354;
+}
+.rooftop-cast [data-object="5"] {
+  --plate: #ea6227;
+  --paint: #9e3a1f;
+}
+.rooftop-cast [data-object="6"] {
+  --signal: #f5ad22;
+  --plate: #649358;
+  --paint: #246344;
+}
+.rooftop-cast [data-object="8"] {
+  --signal: #2265c7;
+}
+.rooftop .tg-print {
+  --etch: var(--paint) !important;
+  stroke: #4d3a2c;
+  stroke-width: 0.65;
+}
+.rooftop .tg-print [stroke] {
+  stroke: revert-layer;
+}
+.rooftop .tg-print [stroke="#ffb484"] {
+  stroke: #ffb484;
+  stroke-width: 6;
+}
+.rooftop .tg-print [stroke="#8ac8fa"] {
+  stroke: #96bffa;
+  stroke-width: 2;
+}
+.rooftop .tg-object {
+  filter: drop-shadow(2px 3px 2px #392c182b);
+  transform-origin: bottom;
+  transition: transform 0.45s cubic-bezier(0.18, 0.87, 0.29, 1.3);
+}
+.rooftop .pupil {
+  transform: translateX(var(--look, 0));
+  transition: transform 0.24s;
+}
+.terrace {
+  display: block;
+  width: 100%;
+  mask-image: linear-gradient(#000b, transparent 98%);
+  margin-top: -0.3%;
+}
+.tg3 .tg-hero {
+  gap: 0;
+}
+.tg3 .tg-guide {
+  padding-top: 30px;
+}
+.tg3 .tg-item button,
+.tg3 .tg-sheet h3 {
+  font-family: var(--display);
+  font-weight: 560;
+}
+.tg3 .tg-item button[aria-expanded="true"] {
+  color: var(--accent);
+}
+.tg3 .tg-item small {
+  font-size: 13px;
+  font-weight: 600;
+}
+.tg3 .tg-item button {
+  padding-block: 23px;
+}
+.tg3 .tg-guide h2 {
+  max-width: 23ch;
+  text-wrap: balance;
+}
+.tg3 .tg-sheet {
+  border-radius: 16px;
+  background-size: 36px 36px;
+  border: 1px solid var(--rule);
+}
+.tg3 .tg-paper {
+  transform: rotate(-2deg);
+  padding: clamp(20px, 3vw, 42px);
+  border-radius: 5px;
+  box-shadow:
+    0 0 0 1px #0001,
+    5px 6px #fffcf0,
+    6px 7px #0002,
+    0 16px 40px #3d38271f;
+}
+.tg3 .tg-voices {
+  border-block: 1px solid var(--rule);
+  padding-block: 60px;
+}
+.tg3 .tg-voices blockquote {
+  font:
+    italic clamp(26px, 2.6vw, 42px)/1.22 Georgia,
+    serif;
+  letter-spacing: -0.035em;
+}
+.tg3 .tg-articles a {
+  background: linear-gradient(145deg, var(--paper), #f2eee4);
+  padding: clamp(18px, 2.6vw, 46px);
+  border: 1px solid #34281d12;
+  border-radius: 9px;
+  align-content: space-between;
+}
+.tg3 .tg-articles a:nth-child(2) {
+  background: #e6ebdf;
+}
+.tg3 .tg-articles a:nth-child(3) {
+  background: #eee8de;
+}
+.tg3 .tg-faq summary {
+  font-family: var(--display);
+  font-weight: 540;
+}
+.tg3 .tg-faq details[open] summary {
+  color: var(--accent);
+}
+.tg3 .tg-end h2 {
+  max-width: 24ch;
+  margin-inline: 0;
+}
+.tg3 .tg-end {
+  position: relative;
+  overflow: hidden;
+}
+.tg3 .tg-end:before {
+  content: "";
+  position: absolute;
+  inset: 0 0 0 60%;
+  background: repeating-radial-gradient(
+    ellipse at 100% 110%,
+    transparent 0 18px,
+    #ffffff26 19px,
+    transparent 20px
+  );
+  pointer-events: none;
+  mask-image: linear-gradient(90deg, transparent, #000);
+}
+@media (min-width: 901px) {
+  .tg3 .tg-faq {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    column-gap: 7%;
+  }
+  .tg3 .tg-faq details {
+    grid-column: 2;
+  }
+  .tg3 .tg-faq h2 {
+    grid-row: 1/3;
+    margin: 0;
+  }
+  .tg3 .tg-grid .tg-poster {
+    top: 48px;
+  }
+}
+@media (max-width: 680px) {
+  .rooftop {
+    margin-top: 112px;
+  }
+  .rooftop .aerostat {translate:clamp(0px,calc(310px - 54vw),160px) 0}
+  .rooftop .paper-flight {translate:clamp(-355px,calc(88vw - 664px),0px) 0}
+  .rooftop .tg-campus {
+    bottom: 65%;
+  }
+  .tg3 .tg-sheet {
+    gap: 35px;
+  }
+  .tg3 .tg-voices {
+    padding-block: 36px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .rooftop-eyes {
+    transform-origin: center;
+    transform-box: fill-box;
+    animation: glance 7s infinite;
+    animation-delay: calc(var(--order) * -1.7s);
+  }
+  @keyframes glance {
+    0%,
+    92%,
+    96%,
+    100% {
+      transform: scaleY(1);
+    }
+    94% {
+      transform: scaleY(0.05);
+    }
+  }
+  .rooftop-cast > div {
+    animation: land 0.55s cubic-bezier(0.25, 0.8, 0.3, 1) backwards;
+    animation-delay: calc(var(--order) * 45ms);
+  }
+  @keyframes land {
+    from {
+      opacity: 0;
+      translate: 0 12px;
+    }
+  }
+  .rooftop .bob {
+    animation: bob 6s ease-in-out infinite alternate;
+  }
+  @keyframes bob {
+    to {
+      translate: 8px -10px;
+    }
+  }
+  .rooftop .tg-drift {
+    animation: drift 25s ease-in-out infinite alternate;
+  }
+  @keyframes drift {
+    to {
+      translate: 64px 0;
+    }
+  }
+  @media (hover: hover) {
+    .rooftop-cast > div:hover .tg-object {
+      transform: translateY(-7%) rotate(-4deg);
+    }
+    .rooftop-cast > div:nth-child(even):hover .tg-object {
+      transform: translateY(-7%) rotate(4deg);
+    }
+  }
+
+}
+.tg-walk .tg-steps button span {
+  font-variant-numeric: tabular-nums;
+  opacity: 0.7;
+  margin-right: 6px;
+}
+.tg-bar .tg-login summary {
+  padding: 0;
+  font: inherit;
+}
+.tg3 .tg-walk .tg-steps button {
+  border-radius: 32px;
+}
+.tg3 .tg-kicker {
+  color: var(--accent);
+}
+.tg3 .tg-kicker:before {
+  height: 1px;
+  width: 24px;
+  background: currentColor;
+}
+.tg3 .tg-voices cite {
+  color: var(--accent);
+}
+.tg3 .tg-articles .tg-object {
+  margin-bottom: 22px;
+}
+.tg3 .tg-sheet .tg-paper {
+  color: #393a34;
+}
+.tg3 .tg-sheet .tg-paper strong {
+  font-family: var(--display);
+  font-weight: 650;
+}
+@media (max-width: 680px) {
+  .tg3 .tg-articles .tg-object {
+    margin: 0;
+  }
+}
+
+/* Bound the artwork independently of the intrinsic SVG viewBox. */
+.tg3 .tg-guide .tg-programs {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  column-gap:clamp(16px,3vw,42px);
+  padding-block:26px;
+  border-block:1px solid var(--rule);
+}
+.tg3 .tg-programs .tg-kicker,.tg3 .tg-guide .tg-programs h2{grid-column:1/-1}
+.tg3 .tg-guide .tg-programs h2{font-size:clamp(28px,2.6vw,38px);margin:8px 0 20px}
+.tg3 .tg-guide .tg-programs a {
+  display:grid;grid-template-columns:42px minmax(0,1fr) 18px;
+  align-items:center;align-content:start;gap:6px 10px;
+  border:0;padding:6px 0;color:var(--ink);
+}
+.tg3 .tg-programs a svg.tg-object{width:40px;height:40px;max-width:100%;flex:none}
+.tg3 .tg-programs a strong{font:600 18px/1.18 var(--display);letter-spacing:-.025em}
+.tg3 .tg-programs a span{grid-row:2;grid-column:2/-1;font:430 14px/1.48 Geist;color:#53564e}
+.tg3 .tg-programs a svg:last-child{grid-area:1/3;width:17px;color:var(--accent)}
+.tg3 .tg-stories:has(.tg-programs){row-gap:clamp(44px,5.4vw,76px)}
+@media(max-width:980px){
+.tg3 .tg-guide .tg-programs{grid-template-columns:1fr;padding:18px 0}
+.tg3 .tg-guide .tg-programs a{padding:12px 0;border-top:1px solid var(--rule)}
+.tg3 .tg-guide .tg-programs h2{margin-bottom:14px}
+.tg3 .tg-programs a svg.tg-object{grid-row:1/3}
+}
+.tg3 .tg-bottom {gap:12px 22px}
+.tg3 .tg-bottom a {padding-block:6px}
+@media(max-width:780px){.tg3 .tg-bottom a:first-child{flex-basis:100%}}
+
+/* A hinged roof and upright paper figures share one vanishing point. */
+.rooftop {
+
+  --pitch:calc(29deg + 60deg * var(--descent));
+  --tile:#f8edda;
+  --grout:#b797703d;
+  container-type:inline-size;
+}
+[data-org=true] .rooftop {--tile:#edf2f8;--grout:#486a9036}
+.roof-plane {position:relative;perspective:62cqw;perspective-origin:50% 100%}
+.roof-tiles,.rooftop-cast {
+  transform-origin:center bottom;
+  transform:rotateX(var(--pitch));
+}
+.roof-tiles {
+  position:absolute;inset:auto -18% 0;
+  height:16cqw;
+  background:
+    linear-gradient(0deg,transparent 78%,#fff5),
+    linear-gradient(var(--grout) 1px,transparent 1px) 50% 100% / 5cqw 3cqw,
+    linear-gradient(90deg,var(--grout) 1px,transparent 1px) 50% 100% / 5cqw 3cqw,
+    var(--tile);
+  border-top:2px solid var(--grout);
+}
+.rooftop-cast {
+  position:relative;
+  transform-style:preserve-3d;
+  width:min(89%, 91vw);
+  z-index:1;
+}
+.rooftop-cast>div {
+  transform:translateY(calc(-.33cqw * var(--setback))) rotateX(calc(-1 * var(--pitch))) scale(calc(1.03 + .08 * var(--descent)));
+}
+.rooftop-cast>div:after {
+  transform:scaleY(calc(1.6 - var(--descent)));
+}
+.rooftop .tg-ridge {transform:translateY(calc(-14% * var(--descent)))}
+.rooftop .tg-town {transform:translateY(calc(-4% * var(--descent)))}
+.rooftop .tg-campus {transform-origin:50% 100%;transform:scale(calc(1.05 + .04 * var(--descent)))}
+.rooftop .terrace {position:relative;transform-origin:50% 0;transform:perspective(85cqw) rotateX(calc(-61deg + 61deg * var(--descent)))}
+@media(prefers-reduced-motion:no-preference) {
+  .tg-track::after {content:"";display:block;height:clamp(300px,65svh,740px)}
+  .tg-track .tg-hero {position:sticky;top:var(--pin-top,0);--descent:0}
+  .tg-track .tg-copy {transform:translateY(calc(-2svh * var(--descent))) scale(calc(1 - .16 * var(--descent)))}
+  .rooftop {transform-origin:50% 40%;transform:translateY(calc(-5% * var(--descent)))}
+  .roof-tiles,.rooftop .terrace {scale:calc(1 + .42 * var(--descent))}
+  .roof-plane {min-height:12cqw;display:flex;align-items:flex-end}
+  .rooftop .tg-campus {bottom:66%}
+  .rooftop .tg-town {clip-path:inset(0) view-box}
+  .rooftop .terrace {width:112%;margin-inline:-6%}
+  @media(max-width:680px) {
+    .tg-track::after {height:clamp(260px,48svh,440px)}
+    .tg-track .tg-copy {transform:scale(calc(1 - .1 * var(--descent)))}
+    .rooftop {transform:none;margin-top:clamp(112px,19svh,190px)}
+    .roof-tiles,.rooftop .terrace {scale:calc(1 + .31 * var(--descent))}
+  }
+}
+@media(prefers-reduced-motion:reduce) {
+  .rooftop {--descent:1}
+}
+@media(max-width:680px) {
+  .rooftop-cast{width:94vw}
+  .rooftop-cast>div{transform:translateY(calc(-.26cqw * var(--setback))) rotateX(calc(-1 * var(--pitch))) scale(1.02)}
+  .rooftop .roof-tiles{height:13cqw}
+}
+
+@media(prefers-reduced-motion:reduce){.rooftop .pupil {transform:none}}
+
+
+.tg3 .tg-item button {gap:14px;text-align:left;text-wrap:balance}
+.tg3 .tg-item button svg {flex:none}
+.tg3 .tg-item a {display:inline-flex;align-items:center;min-height:44px;gap:8px}
+.tg3 .tg-picks a,.tg3 .tg-walk .tg-steps button {min-height:44px}
+@media(prefers-reduced-motion:no-preference) {
+  .tg3 .tg-item a svg {transition:transform .2s ease-out}
+  .tg3 .tg-item a:is(:hover,:focus-visible) svg {transform:translateX(4px)}
+  .tg3 .tg-grid .tg-engraving {animation:plateIn .32s ease-out}
+  @keyframes plateIn {from{opacity:.2;translate:0 5px}}
+}
+
+@media(prefers-reduced-motion:no-preference){
+  .tg-poster .tg-needle {animation:orientPrint .68s cubic-bezier(.2,1.35,.35,1)}
+  .tg-poster .printPlane {animation:planeArrive .5s ease-out}
+  .tg-poster .printCheck {animation:stampCheck .35s .12s ease-out backwards}
+  .tg-poster .printHand,.tg-poster .printRays {animation:turnPrint .58s ease-out}
+  @keyframes orientPrint {from{transform:rotate(-42deg)}to{transform:rotate(28deg)}}
+  @keyframes planeArrive {from{translate:-32px 16px;opacity:0}}
+  @keyframes stampCheck {from{stroke-dasharray:0 1}to{stroke-dasharray:1 1}}
+  @keyframes turnPrint {from{rotate:-60deg}}
+}
+
+/* Keep the header, page sections and footer on one reading grid. */
+.tg3 {
+  --reading-width:min(90%,1240px);
+  --section-gap:clamp(48px,6vw,88px);
+  letter-spacing:-.012em;
+}
+.tg3 .tg-bound {width:var(--reading-width)}
+.tg3 .tg-guide {
+  width:100%;
+  padding-inline:calc((100% - var(--reading-width)) / 2);
+  padding-bottom:var(--section-gap);
+}
+.tg3 .tg-copy h1, .tg3 .localHero h1 {
+  letter-spacing:-.032em;
+  line-height:1.06;
+}
+.tg3 .tg-copy h1 em {letter-spacing:-.042em}
+.tg3 h2 {
+  font-size:clamp(32px,3.75vw,56px);
+  font-weight:610;
+  letter-spacing:-.029em;
+  line-height:1.11;
+  margin:14px 0 24px;
+  text-wrap:balance;
+}
+.tg3 .tg-guide :is(h3,.tg-item button,.tg-articles a,.tg-plan li,.tg-faq summary) {
+  letter-spacing:-.018em;
+  line-height:1.23;
+}
+.tg3 .tg-guide p,.tg3 .tg-end p {line-height:1.58;text-wrap:pretty}
+.tg3 .tg-item small {font-size:14px}
+.tg3 .tg-fold > div > div {padding-bottom:16px}
+.tg3 .tg-fold p {margin:7px 0;max-width:55ch}
+.tg3 .tg-item button {padding-block:19px}
+.tg3 .tg-walk {padding-top:var(--section-gap)}
+.tg3 .tg-stories {margin-top:var(--section-gap);row-gap:var(--section-gap)}
+.tg3 .tg-walk .tg-steps {margin-bottom:22px}
+.tg3 .tg-walk .tg-steps button {display:flex;align-items:center;gap:8px;text-align:left}
+.tg3 .tg-walk .tg-steps button span {margin:0;opacity:1;font-variant-numeric:tabular-nums}
+.tg3 .tg-sheet .tg-paper {transform:none;line-height:1.5;letter-spacing:0}
+.tg3 .tg-paper > div:has(span) {
+  display:grid;grid-template-columns:minmax(0, 2fr) minmax(0, 3fr);
+  gap:16px;align-items:baseline;
+}
+.tg3 .tg-paper b {max-width:none}
+.tg3 .tg-paper span {color:#454940}
+.tg3 .tg-programs a span {font-size:15px;line-height:1.5;letter-spacing:0}
+.tg3 .tg-programs a strong {line-height:1.25}
+#edition .tg3 .tg-guide .campusGallery {
+  width:100%;max-width:none;margin:0;padding:0;border:none;
+}
+.tg3 .campusHeading h2 {margin:0}
+.tg3 .campusHeading a {min-height:44px}
+.tg3 .tg-voices blockquote {line-height:1.32;letter-spacing:-.018em}
+.tg3 .tg-articles a {grid-template-rows:auto 1fr auto;align-items:start}
+.tg3 .tg-articles .tg-object {margin-bottom:4px}
+.tg3 .tg-faq {align-items:start}
+.tg3 .tg-faq summary {align-items:center;line-height:1.45}
+.tg3 .tg-faq details {padding:0}
+.tg3 .tg-faq summary {padding-block:19px}
+.tg3 .tg-faq details[open] {padding-bottom:18px}
+.tg3 .tg-faq details p {margin-top:0}
+.tg3 .tg-end .tg-bound {position:relative}
+.tg3 .tg-end::before {opacity:.56}
+.tg3 .tg-end h2 {margin:0 0 16px}
+.tg3 .tg-end p {color:#f7f4ee;max-width:54ch;margin-bottom:24px}
+.tg3 .tg-end .tg-action {min-height:44px}
+.tg3 .tg-end .tg-action:hover {background:#fff;color:#222720}
+.tg3 .tg-bottom a:is(:hover,:focus-visible) {color:white;text-decoration:underline;text-underline-offset:4px}
+.tg3 .tg-bottom {margin-top:44px;gap:4px 22px}
+.tg3 .tg-bottom a {display:inline-flex;align-items:center;min-height:40px}
+@media(max-width:900px){
+  .tg3 .tg-sheet {grid-template-columns:minmax(0,1fr);gap:26px}
+  .tg3 .tg-walk .tg-steps {display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tg3 .tg-walk .tg-steps button {border-radius:12px;line-height:1.35}
+  .tg3 .tg-walk .tg-steps button:last-child:nth-child(odd) {grid-column:1/-1}
+  .tg3 .tg-choice .tg-steps {display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tg3 .tg-choice .tg-steps button {line-height:1.35;padding-inline:8px}
+}
+@media(max-width:680px){
+  .tg3 .tg-guide h2 {margin:10px 0 20px}
+  .tg3 .tg-picks {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:22px;gap:6px}
+  .tg3 .tg-picks:has(a:nth-child(4)) {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tg3 .tg-picks a {justify-content:center;text-align:center;padding:9px 3px;line-height:1.3}
+  .tg3 .tg-walk .tg-steps {grid-template-columns:1fr;gap:5px;margin-bottom:16px}
+  .tg3 .tg-walk .tg-steps button {font-size:15px;padding:10px 14px;gap:14px}
+  .tg3 .tg-sheet .tg-paper {padding:16px}
+  .tg3 .tg-paper > div:has(span) {grid-template-columns:1fr;gap:2px}
+  .tg3 .tg-articles a {grid-template-rows:auto;grid-template-columns:48px 1fr auto;align-items:center;padding:15px;gap:12px;font-size:19px}
+  .tg3 .tg-articles .tg-object {width:48px;margin:0}
+  .tg3 .tg-bottom {display:grid;grid-template-columns:1fr 1fr;gap:0 14px;margin-top:32px;padding-top:16px}
+  .tg3 .tg-bottom a:first-child {grid-column:1/-1;font-size:16px}
+  .tg3 .tg-bottom a {min-height:44px}
+  .tg3 .tg-end {padding:40px 0 24px}
+}
+.tg3 .tg-item button,.tg3 .tg-faq summary {padding-right:6px}
+.tg3 .tg-item button svg,.tg3 .tg-faq summary svg {width:20px;height:20px}

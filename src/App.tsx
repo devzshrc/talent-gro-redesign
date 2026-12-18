@@ -1,14 +1,20 @@
+import { learners } from "./learnerStories";
+import { pressFeedback } from "./lib/pressFeedback";
+import {AudienceSwitch} from "./AudienceSwitch";
+import { accessLabel } from "./discovery";
+import {useServiceGuide} from "./ServiceGuide";
+import { ServiceIllustration, SolutionScene } from "./SolutionScenes";
 import { MorphLabel } from "./MorphLabel";
-import { DirectoryPage, entries, institutions } from "./Directory";
-import NumberFlow from "@number-flow/react";
+import { audienceForService } from "./serviceBrief";
+import { DirectoryPage, entries, institutions, cities } from "./Directory";
+import { ServiceComparison } from "./StoryExamples";
 import { trackEdge } from "./Character";
 import { Ink, Missing, Skyline } from "./Details";
 import { pages } from "./articles";
-import { individualArt, organizationArt, partnership, accents } from "./ink";
-import { audienceDuration, useParadePace } from "./lib/useParadePace";
-import { PlaybackIcon } from "./PlaybackIcon";
-import { useHeroReveal } from "./lib/useHeroReveal";
-import { BorderBeam } from "border-beam";
+import { InitiativeDrawing } from "./OrganizationArt";
+
+
+
 import { Friend, colors } from "./Friend";
 import { Showcase } from "./Showcase";
 import { TextMorph } from "torph/react";
@@ -25,7 +31,6 @@ import { createContext, useContext, useState, useEffect, useRef } from "react";
 import {
   Maximize2,
   Trophy,
-  RotateCcw,
   ArrowRight,
   ArrowUpRight,
   ChevronDown,
@@ -37,82 +42,56 @@ import {
   ClipboardCheck,
   BookOpen,
   BriefcaseBusiness,
-  MessagesSquare,
-  FileText,
   Users,
-  PanelLeft,
-  Compass,
   School,
   GraduationCap,
   Landmark,
   Megaphone,
   BrainCircuit,
 } from "lucide-react";
-import { menu, links, faq, solutions, stories } from "./content.json";
+import { links, stories } from "./content.json";
 import { photos } from "./photos";
 import logo from "./logo.svg";
 import "./index.css";
+import { DiscoveryMenu, Login } from "./DiscoveryMenu";
+import {
+  people,
+  services,
+  searchable,
+  audiences,
+  enquiryFor,
+  homeFor,
+  aboutService,
+  remember,
+  current,
+  platforms,
+  type Person,
+} from "./discovery";
+import { DirectionPicker } from "./DirectionPicker";
 import "./closing.css";
 import { usePageMotion } from "./Journey";
 import "./journey.css";
 import { Library, ReadingShelf } from "./Library";
 
+import { Horizon } from "./Horizon";
+import "./site.css";
 import org from "./organization.json";
+const audienceDuration = 400;
+const Profile = createContext<Person>(people[1]);
 const Audience = createContext(false);
 const isOrganization = () =>
   location.pathname.replace(/\/$/, "") === "/organizations";
 const url = (i: number) => links[i]![1]!;
-const icons = [
-  ClipboardCheck,
-  BookOpen,
-  BriefcaseBusiness,
-  MessagesSquare,
-  FileText,
-  Users,
-];
-const labels = [
-  "Assessments",
-  "LMS & Courses",
-  "Internships",
-  "Career Counselling",
-  "ATS Resume Builder",
-  "Recruitment Portal",
-];
-const destinations = [10, 12, 15, 11, 14, 38];
 function Brand() {
   return (
-    <a href="/" className="brand">
+    <a href={useContext(Audience) ? "/organizations" : "/"} className="brand">
       <img src={logo} alt="" />
       TalentGro
     </a>
   );
 }
-function Header({ navigate }: { navigate?: (org: boolean) => void }) {
+function Header({ contact, audience, onSwitch }: { contact?: string; audience?: Person; onSwitch?: (next: Person) => void }) {
   const organization = useContext(Audience);
-  const groups = [
-    ["Students", "Education"],
-    ["Working Professionals", "Corporate"],
-    ["Resources", "Government"],
-    ["About Us"],
-  ];
-  function switchPage(
-    event: React.MouseEvent<HTMLAnchorElement>,
-    next: boolean,
-  ) {
-    if (
-      !navigate ||
-      event.button !== 0 ||
-      event.ctrlKey ||
-      event.metaKey ||
-      event.shiftKey ||
-      event.altKey
-    )
-      return;
-    event.preventDefault();
-    toggle(false);
-    set(-1);
-    if (next !== organization) navigate(next);
-  }
   useEffect(() => {
     toggle(false);
     set(-1);
@@ -127,6 +106,15 @@ function Header({ navigate }: { navigate?: (org: boolean) => void }) {
           ? e.key === "Escape"
           : !ref.current?.contains(e.target as Node)
       ) {
+        if (e instanceof KeyboardEvent) {
+          const trigger = ref.current?.querySelector<HTMLButtonElement>('nav button[aria-expanded="true"], .loginMenu button[aria-expanded="true"]');
+          if (trigger) {
+            set(-1);
+            trigger.focus();
+            return;
+          }
+          ref.current?.querySelector<HTMLButtonElement>('.mobile[aria-expanded="true"]')?.focus();
+        }
         set(-1);
         toggle(false);
       }
@@ -139,95 +127,44 @@ function Header({ navigate }: { navigate?: (org: boolean) => void }) {
     };
   }, []);
   return (
-    <header ref={ref}>
+    <header ref={ref} onBlur={(event) => {
+      if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) {
+        set(-1);
+        toggle(false);
+      }
+    }}>
       <Brand />
-      <div
-        className="audience"
-        style={{ transitionDuration: audienceDuration + "ms" }}
-        role="group"
-        aria-label="Audience"
-      >
-        <a
-          href="/"
-          onClick={(e) => switchPage(e, false)}
-          aria-current={!organization ? "page" : undefined}
-        >
-          Individuals
-        </a>
-        <a
-          href="/organizations"
-          onClick={(e) => switchPage(e, true)}
-          aria-current={organization ? "page" : undefined}
-        >
-          Organization
-        </a>
-      </div>
-      <nav className={mobile ? "show" : ""}>
-        {groups.map((variants, i) => (
-          <div key={variants[0]} className="navSlot">
-            {variants.map((name, j) => {
-              const inactive =
-                variants.length > 1 && organization !== (j === 1);
-              return j === 1 && (i === 1 || i === 2) ? (
-                <a
-                  key={name}
-                  inert={inactive}
-                  href={
-                    i === 1
-                      ? "/organizations#companies"
-                      : "/organizations#government"
-                  }
-                  onClick={() => {
-                    toggle(false);
-                    set(-1);
-                  }}
-                >
-                  {name}
-                </a>
-              ) : (
-                <button
-                  key={name}
-                  inert={inactive}
-                  aria-expanded={!inactive && i === active}
-                  onClick={() => set(i === active ? -1 : i)}
-                >
-                  {name}
-                  <ChevronDown size={14} />
-                </button>
-              );
-            })}
-            {active === i && (
-              <div className="dropdown">
-                {(organization && i === 0
-                  ? org.programs
-                      .slice(0, 3)
-                      .map(([name, desc, , href]) => [name, desc, href])
-                  : menu.slice([0, 5, 9, 11][i], [5, 9, 11, 16][i])
-                ).map(([title, body, href]) => (
-                  <a key={title} href={href}>
-                    {title}
-                    <small>{body}</small>
-                  </a>
-                ))}
-              </div>
-            )}
-          </div>
-        ))}
-        <a href="/docs">Docs</a>
-        <a href="/blog">Blog</a>
-      </nav>
+      <AudienceSwitch organization={organization} onSwitch={onSwitch} />
+      <DiscoveryMenu
+        key={String(organization)}
+        selected={audience}
+        contact={contact ?? "/contact-us#enquiry"}
+        organization={organization}
+        mobile={mobile}
+        active={active}
+        set={set}
+        close={() => {
+          toggle(false);
+          set(-1);
+        }}
+      />
       <div className="actions">
-        <a className="btn light" href={url(9)}>
-          Book a Call
-        </a>
-        <a className="btn" href={url(17)}>
-          {mobile ? "Login/Register" : "Login"}
-        </a>
+        <Login
+          active={active}
+          set={(i) => {
+            toggle(false);
+            set(i);
+          }}
+        />
+        <a className="btn contactNav" href={contact ?? "/contact-us#enquiry"}>Contact us</a>
         <button
           className="mobile"
           aria-label="Toggle menu"
           aria-expanded={mobile}
-          onClick={() => toggle(!mobile)}
+          onClick={() => {
+            set(-1);
+            toggle(!mobile);
+          }}
         >
           {mobile ? <X /> : <Menu />}
         </button>
@@ -235,360 +172,19 @@ function Header({ navigate }: { navigate?: (org: boolean) => void }) {
     </header>
   );
 }
-const skills = [
-  "Communication",
-  "Leadership",
-  "Digital Marketing",
-  "Research",
-  "Teamwork",
-  "Planning",
-];
-function Report() {
-  const [scores, update] = useState([83, 94, 63, 82, 70, 50]);
-  const [active, focus] = useState<number | null>(null);
-  const point = (i: number, r: number) => [
-    100 + Math.sin((i * Math.PI) / 3) * r,
-    90 - Math.cos((i * Math.PI) / 3) * r,
-  ];
-  const points = scores.map((value, i) => point(i, value * 0.8));
-  return (
-    <div className="report">
-      <b>Your strengths</b>
-      <small>Adjust the sample scores</small>
-      <svg
-        viewBox="0 0 200 180"
-        aria-hidden="true"
-        onPointerMove={(e) => {
-          const el = e.currentTarget,
-            rect = el.getBoundingClientRect();
-          el.style.transform =
-            "perspective(500px) rotateX(" +
-            (18 - (36 * (e.clientY - rect.top)) / rect.height) +
-            "deg) rotateY(" +
-            ((36 * (e.clientX - rect.left)) / rect.width - 18) +
-            "deg)";
-        }}
-        onPointerLeave={(e) => (e.currentTarget.style.transform = "")}
-      >
-        {[80, 60, 40, 20].map((r) => (
-          <polygon
-            key={r}
-            points={skills.map((_, i) => point(i, r)).join(" ")}
-            fill="none"
-            stroke="#e0e1eb"
-          />
-        ))}
-        {points.map(([x, y], i) => (
-          <g key={i}>
-            <path stroke="#e0e1eb" d={"M100 90L" + point(i, 80)} />
-            <polygon
-              points={["100,90", points[i], points[(i + 1) % 6]].join(" ")}
-              fill="#8040ff"
-              opacity={active === i ? 0.37 : 0.1 + i * 0.027}
-            />
-          </g>
-        ))}
-        <polygon
-          points={points.join(" ")}
-          fill="none"
-          stroke="#8952f8"
-          strokeWidth="1.8"
-        />
-        {points.map(([x, y], i) => (
-          <circle
-            key={i}
-            cx={x}
-            cy={y}
-            r={active === i ? 6 : 3.8}
-            fill="#8952f8"
-            stroke="white"
-          />
-        ))}
-      </svg>
-      {skills.map((skill, i) => (
-        <label
-          key={skill}
-          onPointerEnter={() => focus(i)}
-          onPointerLeave={() => focus(null)}
-        >
-          {skill}
-          <output>
-            <NumberFlow value={scores[i]!} />
-          </output>
-          <input
-            aria-label={skill}
-            type="range"
-            min="0"
-            max="100"
-            value={scores[i]}
-            onFocus={() => focus(i)}
-            onBlur={() => focus(null)}
-            onChange={(e) =>
-              update(
-                scores.map((v, j) => (i === j ? Number(e.target.value) : v)),
-              )
-            }
-          />
-        </label>
-      ))}
-    </div>
-  );
-}
-const journey = ["Discover", "Plan", "Learn", "Apply"];
-const questions = [
-  "What am I good at?",
-  "How can I build my skills?",
-  "Where can I get experience?",
-  "Which path suits me?",
-  "How do I show my work?",
-  "How do I find talent?",
-];
-const trend =
-  "M5 90L22 79 36 82 52 63 64 67 78 54 92 72 106 70 122 50 142 44 151 32 167 39 181 59 193 57 208 41 219 42 232 24 248 35 260 28 270 30 290 12";
-// The chart is a polyline with increasing x values. Interpolate the pointer
-// directly instead of asking the SVG renderer to measure the path on every move.
-const trendPoints = Array.from(trend.matchAll(/(\d+) (\d+)/g), (match) => ({
-  x: Number(match[1]),
-  y: Number(match[2]),
-}));
-function trendOffset(x: number) {
-  const end = trendPoints.at(-1)!;
-  const right = trendPoints.findIndex((point) => point.x >= x);
-  if (right < 0) return "translate(0 0)";
-  const a = trendPoints[Math.max(0, right - 1)]!,
-    b = trendPoints[right]!;
-  const t = right === 0 ? 0 : (x - a.x) / (b.x - a.x);
-  return `translate(${a.x + t * (b.x - a.x) - end.x} ${a.y + t * (b.y - a.y) - end.y})`;
-}
-const steps = [0, 3, 1, 2];
-function Preview() {
-  const stage = useHeroReveal("individuals");
-  const [playing, play] = useState(
-    () => !matchMedia("(prefers-reduced-motion: reduce)").matches,
-  );
-  const [reading, hold] = useState(false);
-  const [visible, show] = useState(false);
-  useEffect(() => {
-    const el = stage.current!;
-    const motion = matchMedia("(prefers-reduced-motion: reduce)");
-    function stop() {
-      if (motion.matches) play(false);
-    }
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        const seen = !!entry?.isIntersecting;
-        show(seen);
-        if (seen) el.classList.add("seen");
-      },
-      { threshold: 0.25 },
-    );
-    observer.observe(el);
-    motion.addEventListener("change", stop);
-    return () => {
-      observer.disconnect();
-      motion.removeEventListener("change", stop);
-    };
-  }, []);
-
-  const [choice, select] = useState(0);
-  const idx = destinations[choice]!;
-  const step = steps.indexOf(choice);
-  useEffect(() => {
-    if (!playing || !visible || reading) return;
-    const timer = setTimeout(() => {
-      if (document.hidden) {
-        play(false);
-        return;
-      }
-      if (step < steps.length - 1) select(steps[step + 1]!);
-      if (step >= steps.length - 2) play(false);
-    }, 4700);
-    return () => clearTimeout(timer);
-  }, [playing, visible, step, reading]);
-  function pick(id: number) {
-    play(false);
-    select(id);
-  }
-  const restart = step < 0 || step === 3;
-  const control = playing
-    ? "Pause tour"
-    : restart
-      ? "Replay tour"
-      : "Play tour";
-
-  return (
-    <div className="stage" ref={stage} data-visible={visible}>
-      <div className="window">
-        <div className="bar">
-          <i />
-          <i />
-          <i />
-          <button
-            className="tour"
-            onClick={() => {
-              if (restart) select(0);
-              play(!playing);
-            }}
-          >
-            <PlaybackIcon playing={playing} replay={restart} />
-            <MorphLabel>{control}</MorphLabel>
-          </button>
-        </div>
-        <div
-          className="workspace"
-          onPointerDown={() => play(false)}
-          onFocus={() => play(false)}
-        >
-          <aside>
-            <b>
-              <PanelLeft size={16} />
-              TalentGro
-            </b>
-            {labels.map((name, i) => {
-              const I = icons[i]!;
-              return (
-                <button
-                  key={name}
-                  aria-pressed={choice === i}
-                  onClick={() => pick(i)}
-                >
-                  <I size={16} color={colors[i]} />
-                  {name}
-                </button>
-              );
-            })}
-          </aside>
-          <div
-            className="canvas"
-            onPointerEnter={(e) => hold(e.pointerType === "mouse")}
-            onPointerLeave={() => hold(false)}
-          >
-            <div
-              className="intro"
-              key={choice}
-              aria-live={playing ? "off" : "polite"}
-            >
-              <div className="prompt">
-                <Friend id={choice} />
-                <span>{questions[choice]}</span>
-              </div>
-              <h3>{choice === 5 ? labels[5] : solutions[(idx - 10) * 2]}</h3>
-              <p>
-                {choice === 5
-                  ? "For Organizations"
-                  : solutions[(idx - 10) * 2 + 1]}
-              </p>
-              <a className="btn" href={url(idx)}>
-                Explore <ArrowUpRight size={15} />
-              </a>
-            </div>
-            <div className="journey">
-              <div
-                className="routeLine"
-                style={{ transform: "scaleX(" + Math.max(0, step / 3) + ")" }}
-              />
-              {steps.map((id, i) => (
-                <button
-                  key={id}
-                  aria-pressed={choice === id}
-                  onClick={() => pick(id)}
-                >
-                  <span>
-                    <Friend id={id} />
-                  </span>
-                  {journey[i]}
-                </button>
-              ))}
-            </div>
-          </div>
-          <Report />
-        </div>
-      </div>
-      <a className="float" href="/assessments" onFocus={() => play(false)}>
-        <div>
-          <Compass size={17} /> Career Finder <small>Sample</small>
-          <ArrowUpRight size={16} />
-        </div>
-        <svg
-          viewBox="0 0 300 110"
-          aria-hidden="true"
-          onPointerMove={(e) => {
-            const svg = e.currentTarget;
-            const dot = svg.querySelector<SVGGElement>(".marker")!;
-            const rect = svg.getBoundingClientRect(),
-              scale = Math.min(rect.width / 300, rect.height / 110);
-            const x = (e.clientX - rect.left - rect.width / 2) / scale + 150;
-            dot.setAttribute("transform", trendOffset(x));
-          }}
-          onPointerLeave={(e) =>
-            e.currentTarget
-              .querySelector(".marker")
-              ?.removeAttribute("transform")
-          }
-        >
-          <defs>
-            <linearGradient id="fade" x2="0" y2="1">
-              <stop stopColor="#168aff" stopOpacity=".22" />
-              <stop offset="1" stopColor="#168aff" stopOpacity="0" />
-            </linearGradient>
-          </defs>
-          <path d={trend + " V108H5Z"} fill="url(#fade)" />
-          <path
-            className="trend"
-            pathLength="1"
-            d={trend}
-            fill="none"
-            stroke="#1889ff"
-            strokeWidth="2"
-            strokeLinejoin="round"
-          />
-          <g className="marker">
-            <circle
-              className="pulse"
-              cx="290"
-              cy="12"
-              r="9"
-              fill="#1889ff"
-              opacity=".2"
-            />
-            <circle
-              cx="290"
-              cy="12"
-              r="5"
-              fill="#1889ff"
-              stroke="white"
-              strokeWidth="2"
-            />
-          </g>
-        </svg>
-      </a>
-    </div>
-  );
-}
-const learners = [
-  { id: 3, icon: 0, start: "From live" },
-  { id: 1, icon: 2, start: "During this internship", end: " Here's what" },
-  { id: 2, icon: 1, start: "I am very" },
-  { id: 4, icon: 3, start: "Mrs Indu" },
-  { id: 5, icon: 4, start: "I'm proud", end: " 🚀" },
-  { id: 0, icon: 5 },
-  { id: 6, icon: 6 },
-].map(({ id, icon, start, end }) => {
-  const full = stories[id * 3 + 1]!;
-  const first = start ? full.indexOf(start) : 0;
-  const last = end ? full.indexOf(end) : full.length;
-  return {
-    name: stories[id * 3 + 2]!,
-    program: stories[id * 3]!,
-    full,
-    quote: first >= 0 && last > first ? full.slice(first, last) : full,
-    icon,
-  };
-});
 function LearnerStories() {
+  const profile = useContext(Profile);
   const [index, select] = useState(0);
+  const ordered =
+    "story" in profile
+      ? [...learners].sort(
+          (a, b) =>
+            Number(b.program === stories[profile.story * 3]) -
+            Number(a.program === stories[profile.story * 3]),
+        )
+      : learners;
   const reader = useRef<HTMLDialogElement>(null);
-  const { name, program, quote, full, icon } = learners[index]!;
+  const { name, program, quote, full, icon } = ordered[index]!;
   function step(delta: number) {
     select((i) => (i + delta + learners.length) % learners.length);
   }
@@ -596,7 +192,7 @@ function LearnerStories() {
     <section id="learner-stories" aria-label="Learner Stories">
       <div className="row">
         <h2>
-          Learner <Ink>Stories</Ink>
+          Learner <Ink>stories</Ink>
         </h2>
         <div className="actions">
           <span className="storyNumber">
@@ -621,7 +217,7 @@ function LearnerStories() {
       </div>
       <div className="voices">
         <div className="roster" role="group" aria-label="Choose a learner">
-          {learners.map((person, i) => (
+          {ordered.map((person, i) => (
             <button
               key={person.name}
               aria-pressed={index === i}
@@ -644,7 +240,7 @@ function LearnerStories() {
             </blockquote>
           </div>
           <div className="storyTrack" aria-hidden="true">
-            {learners.map((person, i) => (
+            {ordered.map((person, i) => (
               <span
                 key={person.name}
                 style={{
@@ -709,7 +305,7 @@ function RouteArt({
       <svg viewBox="0 0 400 200" fill="none">
         <path
           d="M-10 148 H68 C125 148 106 55 162 55 S201 146 256 146 S284 70 350 70 H410"
-          stroke="#c6c6cf"
+          stroke="var(--line)"
           strokeWidth="1.5"
           strokeDasharray="4 5"
         />
@@ -727,11 +323,11 @@ function RouteArt({
 }
 function Government() {
   const [selected, select] = useState(0);
-  const programs = org.programs.slice(7);
+  const programs = org.programs.slice(6);
   const steps = [
-    ["Assessments", "Skill courses", "AI literacy"],
-    ["Screening", "Selection", "Placement"],
-    ["Youth welfare", "Mental health", "Local issues"],
+    ["Schools", "Colleges", "Teachers"],
+    
+    ["Institution", "Students", "Training"],
   ];
   return (
     <section id="government">
@@ -739,13 +335,16 @@ function Government() {
         <h2>
           For <Ink>Government</Ink> Bodies
         </h2>
-        <a className="btn" href={programs[selected]![3]}>
-          Explore Initiatives <ArrowUpRight size={17} />
+        <a
+          className="btn"
+          href={aboutService(people[6], services(people[6])[selected]!.href)}
+        >
+          {services(people[6])[selected]!.action} <ArrowUpRight size={17} />
         </a>
       </div>
       <div className="initiatives">
         <div className="initiativeArt">
-          <RouteArt id={selected + 1} Icon={programIcons[selected + 7]!} />
+          <InitiativeDrawing index={selected + 7} />
           <div key={selected} className="initiativeTags">
             {steps[selected]!.map((step) => (
               <span key={step}>{step}</span>
@@ -777,12 +376,33 @@ function Government() {
 }
 function Questions() {
   const organization = useContext(Audience);
+  const person = useContext(Profile);
   const categories = organization
     ? org.tabs
-    : ["Career Counselling", "Courses & Skilling", "Internships"];
-  const [tab, set] = useState(0);
+    : [
+        "Career guidance",
+        "Courses & skills",
+        person.id === "professional"
+          ? "Jobs & portfolios"
+          : person.id === "school"
+            ? "Study & portfolios"
+            : "Internships",
+      ];
+  const [tab, set] = useState(
+    organization ? audiences(true).indexOf(person) : 0,
+  );
   const [opened, show] = useState<number | null>(null);
-  const rows = (organization ? org.faq : faq)[tab]!;
+  const topics = organization
+    ? org.faq
+    : services(person).reduce<string[][][]>(
+        (groups, s) => {
+          const group = [0, 1].includes(s.art) ? 0 : s.art === 2 ? 1 : 2;
+          groups[group]!.push([s.goal, s.details]);
+          return groups;
+        },
+        [[], [], []],
+      );
+  const rows = topics[tab]!;
   return (
     <section id="faq" className="questions" aria-labelledby="faq-title">
       <div>
@@ -799,7 +419,7 @@ function Questions() {
             </span>
           ))}
         </div>
-        <h2 id="faq-title">Frequently Asked Questions</h2>
+        <h2 id="faq-title">Frequently asked questions</h2>
         <div className="faqTopics" role="group" aria-label="FAQ topics">
           {categories.map((name, i) => (
             <button
@@ -845,7 +465,9 @@ function Questions() {
             </summary>
             <div className="faqReply">
               <Friend id={tab} />
-              <p>{a}</p>
+              <p>{a}{organization && q?.includes("student data") && (
+                <> <a className="privacyLink" href="/privacy-policy">Read the privacy policy</a></>
+              )}</p>
             </div>
           </details>
         ))}
@@ -969,15 +591,20 @@ function Footer() {
             ]
         ).map((name, i) => (
           <FooterGroup key={name} title={name} id={"footer-" + i}>
+            {i === 2 &&
+              platforms.map(([title, , href]) => (
+                <a key={href} href={href}>
+                  {title} login
+                </a>
+              ))}
             {i === 2 && (
               <a href={organization ? "/docs/skill-programs" : "/docs"}>Docs</a>
             )}
             {i === 3 && (
               <p>
                 {organization
-                  ? "Skilling, internships and NEP 2020 programmes for schools, colleges, corporates and governments."
-                  : "TalentGro Global: every student, the right career. AI-Powered Career Counselling & Skilling Platform."}{" "}
-                DPIIT Recognised Startup.
+                  ? "Faculty development for educators. Vocational training and internships for colleges and universities."
+                  : "TalentGro Global is a career counselling and skilling platform for students, institutions and working professionals."}
               </p>
             )}
             {organization ? (
@@ -992,6 +619,11 @@ function Footer() {
                     </a>
                   ))
               )
+            ) : i === 4 ? (
+              <>
+                {cities.map(city => <a href={city.path} key={city.path}>{city.title}</a>)}
+                <a href="https://talentg.io/career-counselling-online-india">Online counselling across India</a>
+              </>
             ) : (
               <Links
                 start={[19, 25, 28, 34, 40, 55][i]!}
@@ -999,10 +631,7 @@ function Footer() {
               />
             )}
             {name === "Legal & Privacy" && (
-              <p>
-                ISO 9001:2015 Certified Organization · ISO/IEC 27001:2022
-                Certified Organization
-              </p>
+              <a href="/verified-credentials">Company registrations and certificates</a>
             )}
           </FooterGroup>
         ))}
@@ -1023,168 +652,16 @@ function Footer() {
     </footer>
   );
 }
-function Parade() {
-  const row = useRef<HTMLButtonElement>(null);
-  const running = useRef<Animation[]>([]);
-  const [paused, setPaused] = useState(false);
-  const [visible, setVisible] = useState(true);
-  useEffect(() => {
-    const observer = new IntersectionObserver(([entry]) =>
-      setVisible(!!entry?.isIntersecting),
-    );
-    observer.observe(row.current!);
-    return () => observer.disconnect();
-  }, []);
-  function run() {
-    const el = row.current;
-    if (!el || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    running.current.forEach((animation) => animation.cancel());
-    running.current = Array.from(el.children, (node, i) => {
-      // Each character travels one lap. Wrap only beyond the clipped edges.
-      const frames = Array.from({ length: 121 }, (_, frame) => {
-        const phase = frame / 120;
-        const center = Math.sin(Math.PI * phase);
-        // A shared pace with a different gait for each mascot.
-        const stride = Math.sin(phase * Math.PI * 12 + (i * Math.PI) / 3);
-        const lift = Math.abs(stride) * [3, 2, 2, 3, 4, 2][i]!;
-        const tilt = stride * [6, 10, 5, 8, 7, 9][i]!;
-        return {
-          transform: `translate(${(0.5 - phase) * 180}px, ${-lift}px) rotate(${tilt}deg) scale(${0.55 + 0.45 * center * center})`,
-          opacity: Math.min(1, center * 4),
-        };
-      });
-      return node.animate(frames, {
-        duration: 6000,
-        iterations: Infinity,
-        delay: -500 - i * 1000,
-        easing: "linear",
-        fill: "both",
-      });
-    });
-  }
-  useEffect(() => {
-    const motion = matchMedia("(prefers-reduced-motion: reduce)");
-    const stop = () => {
-      running.current.forEach((animation) => animation.cancel());
-      running.current = [];
-    };
-    const sync = () => {
-      row.current!.disabled = motion.matches;
-      setPaused(false);
-      stop();
-      run();
-    };
-    sync();
-    motion.addEventListener("change", sync);
-    return () => {
-      stop();
-      motion.removeEventListener("change", sync);
-    };
-  }, []);
-  const organization = useContext(Audience);
-  useParadePace(running, organization, paused, visible);
-  return (
-    <button
-      type="button"
-      className="parade"
-      ref={row}
-      aria-label={paused ? "Resume mascot parade" : "Pause mascot parade"}
-      onClick={() => setPaused((value) => !value)}
-      onPointerMove={(e) => {
-        if (e.pointerType !== "mouse") return;
-        const faces = Array.from(
-          e.currentTarget.querySelectorAll<SVGGElement>(".eyes"),
-          (face) => ({
-            face,
-            rect: face.ownerSVGElement!.getBoundingClientRect(),
-          }),
-        );
-        for (const { face, rect } of faces) {
-          face.style.transform =
-            "translateX(" +
-            Math.max(
-              -2,
-              Math.min(2, (e.clientX - rect.left - rect.width / 2) / 8),
-            ) +
-            "px)";
-        }
-      }}
-      onPointerLeave={(e) =>
-        e.currentTarget
-          .querySelectorAll<SVGGElement>(".eyes")
-          .forEach((face) => (face.style.transform = ""))
-      }
-    >
-      {[4, 3, 2, 1, 0, 5].map((i) => (
-        <span key={i}>
-          <Friend id={i} />
-        </span>
-      ))}
-    </button>
-  );
-}
-function SolutionArt({ src }: { src: string }) {
-  const [pending, wait] = useState(true);
-  const part =
-    src === individualArt[0]
-      ? "scope"
-      : src === individualArt[5]
-        ? "plane"
-        : src === organizationArt[0]
-          ? "flag"
-          : src === organizationArt[3]
-            ? "summit"
-            : undefined;
-  return (
-    <div className="solutionArt" data-part={part}>
-      {pending && (
-        <span aria-hidden="true" className="artAssembly">
-          <Friend id={0} />
-          <Friend id={1} />
-          <Friend id={2} />
-        </span>
-      )}
-      <span className="inkScene">
-        <img
-          onLoad={() => wait(false)}
-          onError={() => wait(false)}
-          src={src}
-          alt=""
-          loading="lazy"
-          decoding="async"
-        />
-        <img
-          src={src}
-          alt=""
-          loading="lazy"
-          decoding="async"
-          style={{ clipPath: accents.get(src) }}
-        />
-      </span>
-    </div>
-  );
-}
 function Partners() {
   return (
     <section className="partners" aria-label="Featured institutions">
-      <div className="logoCloud">
-        <div className="logos">
-          <div className="logoTrack">
-            {[false, true].map((copy) => (
-              <div className="logoGroup" key={String(copy)} aria-hidden={copy}>
-                {photos.slice(0, 20).map((photo) => (
-                  <img
-                    key={photo.src}
-                    src={photo.src}
-                    alt={photo.alt}
-                    loading="lazy"
-                    decoding="async"
-                  />
-                ))}
-              </div>
-            ))}
-          </div>
-        </div>
+      <p className="experienceNote">
+        <a href="/collaborations">Meet the <strong>institutions</strong> that work with TalentGro <ArrowUpRight size={14} aria-hidden="true" /></a>
+      </p>
+      <div className="institutionLogos">
+        {photos.slice(0, 6).map((photo) => (
+          <img key={photo.src} src={photo.src} alt={photo.alt} decoding="async" />
+        ))}
       </div>
     </section>
   );
@@ -1197,7 +674,7 @@ function Collaborations() {
   const touch = useRef(0);
   const photo = album[index]!;
   const caption = photo.alt
-    .replace("TalentGro MoU signing ceremony with ", "")
+    .replace("TalentGro MoU signing ceremony with ", "Agreement signing · ")
     .replace(/^TalentGro /, "");
   function pick(n: number) {
     const next = (n + album.length) % album.length;
@@ -1251,34 +728,28 @@ function Collaborations() {
       onKeyDown={(e) => {
         if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
           e.preventDefault();
-          pick(index + (e.key === "ArrowRight" ? 1 : -1));
+          const next = (index + (e.key === "ArrowRight" ? 1 : -1) + album.length) % album.length;
+          pick(next);
+          if (strip.current?.contains(e.target as Node))
+            (strip.current.children[next] as HTMLButtonElement)?.focus({preventScroll: true});
         }
       }}
     >
       <div className="albumIntro">
-        <img
-          className="partnerSketch"
-          alt=""
-          src={partnership}
-          loading="lazy"
-        />
-        <h2>Industry Collaborations &amp; MOUs</h2>
-        <a className="btn" href={url(16)}>
-          Request a Callback <ArrowUpRight size={16} />
+        <h2>How we work with colleges</h2>
+        <div className="campusEvidence">
+          <h3>From training to internships</h3>
+          <p>Colleges work with TalentGro to choose skills for placement training. Students then apply those skills on projects with mentors.</p>
+          <a href="/universities?audience=campus">Compare vocational subjects <ArrowRight size={15}/></a>
+          <a href="/internship?audience=campus">Plan group internships <ArrowRight size={15}/></a>
+        </div>
+        <a className="btn" href={enquiryFor(people[4], "Institutional collaboration")}>
+          Ask about collaboration <ArrowUpRight size={16} />
         </a>
       </div>
       <div className="albumStage" {...swipe}>
-        {[2, 1].map((n) => (
-          <div className="print" aria-hidden="true" key={n}>
-            <img
-              src={album[(index + n) % album.length]!.src}
-              alt=""
-              loading="lazy"
-            />
-          </div>
-        ))}
         <button
-          className="print cover"
+          className="cover"
           aria-label={"Enlarge " + photo.alt}
           onClick={() => dialog.current?.showModal()}
         >
@@ -1299,12 +770,13 @@ function Collaborations() {
       </div>
       <div className="albumBrowse">
         {controls()}
-        <div className="film" ref={strip}>
+        <div className="film" role="group" aria-label="Collaboration photos" ref={strip}>
           {album.map((pic, i) => (
             <button
               key={pic.src}
               aria-label={pic.alt}
               aria-pressed={i === index}
+              tabIndex={i === index ? 0 : -1}
               onClick={() => pick(i)}
             >
               <img
@@ -1358,437 +830,184 @@ const programIcons = [
 const sectors = [
   {
     id: "education-solutions",
-    heading: "For Schools, Colleges and Universities",
+    heading: "School and campus programs",
     start: 0,
     end: 3,
   },
   {
     id: "companies",
-    heading: "For Companies",
+    heading: "Corporate training",
     start: 3,
-    end: 7,
-    action: "Explore Programs",
+    end: 6,
+    action: "Explore corporate training",
   },
 ];
-const activities = [
-  ["Skill mapping", "Career guidance", "Progress cards"],
-  ["Skill courses", "Internships", "Placement drives"],
-  ["Course design", "Vocational credits", "Industry MoUs"],
-  ["AI training", "Leadership coaching", "Team workshops"],
-  ["Skill assessments", "Shortlisting", "Interviews"],
-  ["Student outreach", "Campus events", "Impact review"],
-];
-function useSchedule(selected: number) {
-  const [weeks, setWeeks] = useState(8);
-  const [week, seek] = useState(0);
-  const [running, play] = useState(false);
-  const finished = week === weeks;
-  function jump(next: number) {
-    play(false);
-    seek(next);
-  }
-  useEffect(() => {
-    if (!running) return;
-    const timer = setTimeout(() => {
-      seek(week + 1);
-      if (week + 1 >= weeks) play(false);
-    }, 1100);
-    return () => clearTimeout(timer);
-  }, [running, week, weeks]);
-  useEffect(() => {
-    jump(0);
-  }, [selected]);
-  return { weeks, setWeeks, week, running, play, finished, jump };
-}
-function Participation({
-  schedule,
-  selected,
-}: {
-  schedule: ReturnType<typeof useSchedule>;
-  selected: number;
-}) {
-  const { week, weeks, jump } = schedule;
-  const [preview, peek] = useState<number | null>(null);
-  const rates = Array.from({ length: weeks }, (_, i) =>
-    Math.round(
-      52 +
-        (36 * i) / (weeks - 1) +
-        [0, 9, 3, 12, -3, 8, 2, 6, 1, 7, 0, 4][(i + selected) % 12]!,
-    ),
-  );
-  const current = Math.min(preview ?? (week || weeks), weeks);
-  return (
-    <div className="float participation">
-      <div>
-        <Users size={16} />
-        Participation<small>Sample</small>
-      </div>
-      <div className="attendance">
-        <output>
-          Week {current}
-          <strong>
-            <NumberFlow value={rates[current - 1]!} />%
-          </strong>
-        </output>
-        <div className="bars" onPointerLeave={() => peek(null)}>
-          {rates.map((rate, i) => (
-            <button
-              key={i}
-              aria-label={"Week " + (i + 1) + ", " + rate + "% participation"}
-              aria-pressed={week === i + 1}
-              data-active={current === i + 1}
-              onPointerEnter={(e) => {
-                if (e.pointerType === "mouse") peek(i + 1);
-              }}
-              onFocus={() => peek(i + 1)}
-              onBlur={() => peek(null)}
-              onClick={() => {
-                peek(null);
-                jump(i + 1);
-              }}
-            >
-              <span style={{ transform: "scaleY(" + rate / 100 + ")" }} />
-            </button>
-          ))}
-        </div>
-      </div>
-    </div>
-  );
-}
-function Planner({
-  selected,
-  schedule,
-}: {
-  selected: number;
-  schedule: ReturnType<typeof useSchedule>;
-}) {
-  const [enabled, setEnabled] = useState([true, true, true]);
-  const { weeks, setWeeks, week, running, play, finished, jump } = schedule;
-  const names = activities[selected]!;
-  const chosen = names.filter((_, i) => enabled[i]);
-
-  return (
-    <div className="plan">
-      <div className="planTop">
-        <b>Sample program</b>
-        <div aria-label="Program duration" role="group">
-          {[4, 8, 12].map((n) => (
-            <button
-              key={n}
-              aria-pressed={weeks === n}
-              aria-label={n + " weeks"}
-              onClick={() => {
-                jump(0);
-                setWeeks(n);
-              }}
-            >
-              {n}w
-            </button>
-          ))}
-        </div>
-      </div>
-      <div className="timeline">
-        <div className="ticks">
-          {Array.from({ length: weeks }, (_, i) => (
-            <button
-              key={i}
-              aria-label={"Week " + (i + 1)}
-              aria-pressed={week === i + 1}
-              onClick={() => jump(i + 1)}
-            >
-              {i + 1}
-            </button>
-          ))}
-        </div>
-        {names.map((name, i) => {
-          const slot = chosen.indexOf(name),
-            start = Math.floor((slot * weeks) / chosen.length),
-            end = Math.floor(((slot + 1) * weeks) / chosen.length);
-          const current = slot >= 0 && week > start && week <= end;
-          const progress =
-            week === 0
-              ? 1
-              : Math.min(1, Math.max(0, (week - start) / (end - start)));
-          const position = (start + progress * (end - start)) / weeks;
-          return (
-            <div className="phase" data-current={current} key={i}>
-              <button
-                aria-pressed={enabled[i]}
-                disabled={enabled[i] && chosen.length === 1}
-                onClick={() => {
-                  jump(0);
-                  setEnabled(enabled.map((v, j) => (i === j ? !v : v)));
-                }}
-              >
-                <span>{enabled[i] && <Check size={12} />}</span>
-                {name}
-                {slot >= 0 && (
-                  <small>
-                    {end === start + 1
-                      ? "Week " + end
-                      : "Weeks " + (start + 1) + "–" + end}
-                  </small>
-                )}
-              </button>
-              <div
-                className="track"
-                style={{ backgroundSize: 100 / weeks + "% 100%" }}
-              >
-                <div className="segment" style={{ color: colors[i] }}>
-                  <div
-                    className="scheduleRange"
-                    style={{
-                      clipPath:
-                        slot < 0
-                          ? "inset(0 100% 0 0 round 6px)"
-                          : `inset(0 ${(100 * (weeks - end)) / weeks}% 0 ${(100 * start) / weeks}% round 6px)`,
-                    }}
-                  >
-                    <div
-                      className="elapsed"
-                      style={{ transform: `scaleX(${Math.max(0, position)})` }}
-                    />
-                  </div>
-                  {slot >= 0 && (
-                    <div
-                      className="runnerLane"
-                      style={{
-                        transform: `translateX(calc(${position * 100}% + ${12 - progress * 24}px))`,
-                      }}
-                    >
-                      <button
-                        className="runner"
-                        aria-label={"Preview " + name}
-                        onClick={() => jump(start + 1)}
-                      >
-                        <Friend id={i} />
-                        {finished && current && (
-                          <span className="burst" aria-hidden="true">
-                            {colors.slice(0, 6).map((color, index) => (
-                              <i
-                                key={color}
-                                style={{
-                                  backgroundColor: color,
-                                  rotate: index * 60 + "deg",
-                                }}
-                              />
-                            ))}
-                          </span>
-                        )}
-                      </button>
-                    </div>
-                  )}
-                </div>
-              </div>
-            </div>
-          );
-        })}
-      </div>
-      <div className="planBottom">
-        <button
-          className="playPlan"
-          onClick={() => {
-            if (!running && (week === 0 || finished)) jump(1);
-            play(!running);
-          }}
-        >
-          <PlaybackIcon playing={running} replay={finished} />
-          <MorphLabel>
-            {running ? "Pause" : finished ? "Replay" : "Play"}
-          </MorphLabel>
-        </button>
-        <span className="planStatus" aria-live="polite">
-          {finished ? (
-            <>
-              <Trophy size={15} color="#bb7400" />
-              Complete
-            </>
-          ) : week > 0 ? (
-            <TextMorph duration={300}>
-              {"Week " + week + " of " + weeks}
-            </TextMorph>
-          ) : (
-            <>
-              <TextMorph duration={300}>
-                {chosen.length +
-                  " " +
-                  (chosen.length === 1 ? "activity" : "activities") +
-                  " · " +
-                  weeks +
-                  " weeks"}
-              </TextMorph>
-            </>
-          )}
-        </span>
-        <button
-          onClick={() => {
-            jump(0);
-            setWeeks(8);
-            setEnabled([true, true, true]);
-          }}
-          disabled={!week && weeks === 8 && chosen.length === 3}
-        >
-          <RotateCcw size={13} />
-          Reset
-        </button>
-      </div>
-    </div>
-  );
-}
-function Hero() {
+function Hero({ pick }: { pick: (person: Person) => void }) {
+  const person = useContext(Profile);
   const organization = useContext(Audience);
-  const [compact, setCompact] = useState(() => innerWidth <= 680);
-  useEffect(() => {
-    const media = matchMedia("(max-width:680px)");
-    const sync = () => setCompact(media.matches);
-    sync();
-    media.addEventListener("change", sync);
-    return () => media.removeEventListener("change", sync);
-  }, []);
-  const heading = organization
-    ? compact
-      ? "Programs for Schools,\nColleges, Companies\nand Government"
-      : "Programs for Schools, Colleges,\nCompanies and Government"
-    : compact
-      ? "From Career Clarity\nto Real-World\nReadiness"
-      : "From Career Clarity to\nReal-World Readiness";
+  function explore(next: Person) {
+    pick(next);
+    requestAnimationFrame(() => {
+      const section = document.getElementById("our-solutions");
+      section?.focus({ preventScroll: true });
+      section?.scrollIntoView({ block: "start" });
+    });
+  }
   return (
     <div className="hero">
-      <Parade />
+      <Horizon organization={organization} />
       <h1>
-        <TextMorph duration={audienceDuration} ease="cubic-bezier(.2,0,0,1)">
-          {heading}
+        <TextMorph duration={audienceDuration} respectReducedMotion>
+          {organization ? "Help learners" : "Choose a career path."}
         </TextMorph>
+        <br />
+        <em><TextMorph duration={audienceDuration} respectReducedMotion>
+          {organization ? "build real skills." : "Build real skills."}
+        </TextMorph></em>
       </h1>
-      <div className="heroCopy">
-        <p hidden={organization}>
-          Know your strengths, choose the right path and build practical skills
-          for your next step.
-        </p>
-        <p hidden={!organization}>
-          Skilling, assessments, internships and NEP 2020 support. Pick your
-          organization below to see what fits.
-        </p>
-      </div>
-      <div className="actions">
-        <a
-          className="btn"
-          href={organization ? "#education-solutions" : "#our-solutions"}
-        >
-          Explore Solutions
-        </a>
-        <a className="btn light" href={url(9)}>
-          <TextMorph duration={audienceDuration}>
-            {organization ? "Partner With Us" : "Book a Call"}
-          </TextMorph>
-        </a>
-      </div>
+      <p className="heroIntro">
+        {organization
+          ? "Arrange teacher workshops for your school or college. Ask about campus training and internships."
+          : "Explore career guidance, courses and internships for your stage."}
+      </p>
+      <DirectionPicker selected={person} onSelect={explore} />
     </div>
   );
 }
 function ProgramFinder() {
-  const stage = useHeroReveal("organizations");
-  const [selected, choose] = useState(0);
-  const schedule = useSchedule(selected);
-  const options = [
-    "Schools",
-    "Colleges",
-    "Universities",
-    "Corporate Training",
-    "Campus Hiring",
-    "Awareness Campaigns",
-  ];
-  const index = [0, 1, 2, 3, 6, 9][selected]!;
-  const [, body, , href] = org.programs[index]!;
-  const Symbol = programIcons[index]!;
+  const person = useContext(Profile);
+  const [audience, select] = useState(person);
   return (
-    <div className="stage finder" ref={stage}>
-      <div className="window plannerFrame">
-        <div className="bar">
-          <i />
-          <i />
-          <i />
-          <b>Program planner</b>
-        </div>
-        <div className="workspace finderWindow">
-          <aside className="choices">
-            <b>
-              <PanelLeft size={16} />
-              TalentGro
-            </b>
-            {options.map((label, i) => {
-              const Icon = [
-                School,
-                GraduationCap,
-                Landmark,
-                BookOpen,
-                BriefcaseBusiness,
-                Megaphone,
-              ][i]!;
-              return (
-                <button
-                  key={label}
-                  aria-pressed={i === selected}
-                  onClick={() => choose(i)}
-                >
-                  <Icon size={16} color={colors[i]} />
-                  {label}
-                </button>
-              );
-            })}
-          </aside>
-          <div className="canvas">
-            <div className="intro" key={selected}>
-              <div className="prompt">
-                <Symbol size={36} color={colors[selected]} />
-              </div>
-              <h3>{options[selected]}</h3>
-              <p>
-                {selected === 3
-                  ? "Leadership coaching, AI training and workshops for your team."
-                  : body}
-              </p>
-              <a href={href} className="btn">
-                Explore <ArrowUpRight size={16} />
-              </a>
-            </div>
-          </div>
-          <Planner selected={selected} schedule={schedule} />
-        </div>
+    <div className="programChooser">
+      <div className="localFilters" role="group" aria-label="Organization type">
+        {audiences(true).map(p => (
+          <button key={p.id} aria-pressed={p.id === audience.id} onClick={() => select(p)}>{p.nav}</button>
+        ))}
       </div>
-      <Participation selected={selected} schedule={schedule} />
+      <ServiceComparison key={audience.id} person={audience} />
+      <a className="guideSource" href={homeFor(audience) + "#our-solutions"}>All options for {audience.nav.toLowerCase()} <ArrowRight size={15} /></a>
     </div>
   );
 }
-function Organization() {
+// Allow headings to wrap at normal spaces, including beside the ink underline.
+function MorphWords({ text }: { text: string }) {
+  return text.split(" ").map((word, index) => (
+    <span key={index}>{index > 0 && " "}<MorphLabel phrase>{word}</MorphLabel></span>
+  ));
+}
+
+function Options({ pick }: { pick: (person: Person) => void }) {
+  const person = useContext(Profile);
+  const organization = "planner" in person;
+  const {items,filters,goal,headline,summary}=useServiceGuide(person);
+  return (
+    <section id="our-solutions" tabIndex={-1} aria-labelledby="scopeTitle">
+      <div className="scopeHeading">
+        <h2 id="scopeTitle"><MorphWords text={headline} /></h2>
+        <label className="optionsAudience">
+          <select aria-label="Show services for" value={person.id} onChange={(event) => {
+            const next = people.find(p => p.id === event.target.value);
+            if (next) pick(next);
+          }}>
+            {audiences(organization).map(group => <option key={group.id} value={group.id}>{group.nav}</option>)}
+          </select>
+          <ChevronDown size={16} aria-hidden="true" />
+        </label>
+      </div>
+      <p className="guideSummary">{summary}</p>
+      {filters}
+      <div className="featuredServices">
+        {items.slice(0, goal==="All"?3:items.length).map((s) => (
+          <a {...pressFeedback} key={s.href} href={aboutService(person, s.href)} onClick={() => remember(person)}>
+            <SolutionScene href={s.href} />
+            <div>
+              <small data-live={s.status === "Available now"}>{accessLabel(person,s)}</small>
+              <h3>{s.name} <ArrowUpRight size={20} aria-hidden="true" /></h3>
+              <p>{s.goal}</p>
+            </div>
+          </a>
+        ))}
+      </div>
+      {goal==="All" && items.length > 3 && (
+        <div key={person.id} className="moreServices" role="group" aria-label="Other services">
+          <div>
+            {items.slice(3).map((s) => (
+              <a {...pressFeedback} key={s.href} href={aboutService(person, s.href)} onClick={() => remember(person)}>
+                <ServiceIllustration href={s.href} />
+                <span>{s.name}<small>{accessLabel(person,s)}</small></span>
+                <ArrowUpRight size={17} aria-hidden="true" />
+              </a>
+            ))}
+          </div>
+        </div>
+      )}
+      <div className="nextLinks">
+        <a href="#walkthrough">{person.exampleLink} <ArrowRight size={16} aria-hidden="true" /></a>
+        <a href={enquiryFor(person)}>{person.ask} <ArrowUpRight size={16} aria-hidden="true" /></a>
+      </div>
+    </section>
+  );
+}
+function ClosingMessage() {
+  const person = useContext(Profile);
+  return (
+    <div>
+      <h2>
+        <MorphWords text={person.closingStart} />{" "}<Ink><MorphLabel>{person.highlight}</MorphLabel></Ink>
+        {person.closingEnd === "?" ? "?" : <>{" "}<MorphWords text={person.closingEnd} /></>}
+      </h2>
+      <p>{person.closingCopy}</p>
+      <a
+        className="btn"
+        href={person.destination ? aboutService(person, person.destination) : enquiryFor(person)}
+        onClick={() => remember(person)}
+      >
+        <MorphLabel phrase>{person.goal}</MorphLabel>
+      </a>
+    </div>
+  );
+}
+function Organization({ pick }: { pick: (person: Person) => void }) {
+  const person = useContext(Profile);
   return (
     <>
-      <BorderBeam
-        size="md"
-        theme="light"
-        colorVariant="colorful"
-        strength={0.7}
-        duration={7}
-        glowSize={0.45}
-        style={{ display: "block", width: "100%" }}
-      >
-        <ProgramFinder />
-      </BorderBeam>
       <Partners />
+      <Options pick={pick} />
+      <Showcase profile={person.id} key={"walk-" + person.id} />
+      <div className="programIndex">
+        <details>
+          <summary>Compare programs by organization <Plus /></summary>
+          <ProgramFinder key={person.id} />
+        </details>
       {sectors.map(({ id, heading, start, end, action }) => (
-        <section id={id} key={id}>
-          <h2>{heading}</h2>
+        <details key={id}>
+          <summary>{heading} <Plus /></summary>
+          <section id={id}>
           <div className="grid">
             {org.programs
               .slice(start, end)
               .map(([name, desc, label, href], i) => {
                 return (
-                  <a onPointerEnter={trackEdge} href={href} key={name}>
-                    <SolutionArt src={organizationArt[start + i]!} />
+                  <a
+                    onPointerEnter={trackEdge}
+                    href={
+                      start === 3
+                        ? aboutService(people[5], services(people[5])[i]!.href)
+                        : aboutService(i === 0 ? people[3] : people[4], href!)
+                    }
+                    key={name}
+                  >
+                    <SolutionScene href={href!} />
                     <h3>{name}</h3>
                     <p>{desc}</p>
                     <b>
-                      {label}
+                      {start === 3
+                        ? services(people[5])[i]!.action
+                        : [
+                            "View school programs",
+                            "View college programs",
+                            "Compare subjects",
+                          ][i]}
                       <ArrowRight size={16} />
                     </b>
                   </a>
@@ -1796,21 +1015,25 @@ function Organization() {
               })}
           </div>
           {action && (
-            <a className="btn" href={org.programs[start]![3]}>
+            <a className="btn" href={start === 3 ? aboutService(people[5], "/corporates") : org.programs[start]![3]}>
               {action}
             </a>
           )}
-        </section>
+          </section>
+        </details>
       ))}
-      <Government />
-      <Showcase organization={true} />
+        <details>
+          <summary>Government enquiries <Plus /></summary>
+          <Government />
+        </details>
+      </div>
       <Collaborations />
       <div className="metrics">
         {[
-          ["50+", "MoUs Signed"],
-          ["200+", "Industry Collaborators"],
-          ["100%", "NEP 2020 Aligned"],
-          ["10,000+", "Learners Community"],
+          ["2023", "Year founded"],
+          ["14", "Internship fields"],
+          ["3", "Internship formats"],
+          ["3", "Learning platforms"],
         ].map(([amount, name], i) => (
           <div key={name}>
             <Friend id={i} />
@@ -1820,21 +1043,10 @@ function Organization() {
         ))}
       </div>
       <ReadingShelf organization />
-      <Questions />
+      <Questions key={"faq-" + person.id} />
       <section className="end">
-        <div>
-          <h2>
-            Bring <Ink>TalentGro</Ink> to Your Institution
-          </h2>
-          <p>
-            Book a free consultation for NEP 2020 programmes, internships,
-            faculty training or workforce upskilling.
-          </p>
-          <a className="btn" href={url(9)}>
-            Book a Call
-          </a>
-        </div>
-        <RouteArt finale id={2} Icon={Landmark} />{" "}
+        <ClosingMessage />
+        <InitiativeDrawing index={10} />{" "}
       </section>
     </>
   );
@@ -1843,14 +1055,22 @@ export function App() {
   const path = location.pathname.replace(/\/$/, "");
   const professional =
     path === "/career-counselling" &&
-    new URLSearchParams(location.search).get("for") === "professionals";
+    (new URLSearchParams(location.search).get("for") === "professionals" ||
+      current(false).id === "professional");
   const route = professional ? path + "?for=professionals" : path;
+  const explicit = people.find(
+    (p) => p.id === new URLSearchParams(location.search).get("audience"),
+  );
+  const requested = audienceForService(route, explicit ?? current(institutions.includes(path))) ?? explicit;
+  const service = requested && searchable(requested).find((s) => s.href === route);
   const entry = entries.find((p) => p.path === route);
   if (entry)
     return (
-      <Audience.Provider value={institutions.includes(path)}>
-        <Header />
-        <DirectoryPage entry={entry} />
+      <Audience.Provider
+        value={requested ? "planner" in requested : institutions.includes(path)}
+      >
+        <Header audience={requested} contact={path === "/contact-us" ? "#enquiry" : requested ? enquiryFor(requested, service?.name ?? entry.title) : undefined} />
+        <DirectoryPage entry={entry} audience={requested} />
         <Footer />
       </Audience.Provider>
     );
@@ -1867,74 +1087,76 @@ export function App() {
 }
 function Landing() {
   const [organization, setOrganization] = useState(isOrganization);
-  const main = usePageMotion(organization);
+  const [person, change] = useState(() => current(isOrganization()));
+  function pick(next: Person) {
+    const org = "planner" in next;
+    const destination = homeFor(next) + "#our-solutions";
+    if (organization !== org || location.hash !== "#our-solutions") history.pushState(null, "", destination);
+    else history.replaceState(null, "", destination);
+    remember(next);
+    setOrganization(org);
+    change(next);
+  }
+  const main = usePageMotion(organization, person.id);
   useEffect(() => {
-    const sync = () => setOrganization(isOrganization());
+    function revealSection() {
+      const section = document.getElementById(location.hash.slice(1));
+      if (!section) return;
+      const parent = section.closest("details");
+      if (parent) parent.open = true;
+      section.scrollIntoView({ behavior: "instant" });
+    }
+    revealSection();
+    window.addEventListener("hashchange", revealSection);
+    return () => window.removeEventListener("hashchange", revealSection);
+  }, []);
+  useEffect(() => {
+    if (new URLSearchParams(location.search).has("audience"))
+      remember(person);
+  }, [person]);
+  useEffect(() => {
+    const sync = () => {
+      const org = isOrganization();
+      setOrganization(org);
+      change(current(org));
+    };
     window.addEventListener("popstate", sync);
     return () => window.removeEventListener("popstate", sync);
   }, []);
   useEffect(() => {
-    document.title = organization
-      ? "TalentGro Global | Organization Programs"
-      : "TalentGro Global | From Career Clarity to Real-World Readiness";
-  }, [organization]);
-  function navigate(next: boolean) {
-    history.pushState(null, "", next ? "/organizations" : "/");
-    setOrganization(next);
-    window.scrollTo({ top: 0, behavior: "auto" });
-  }
+    document.title = new URLSearchParams(location.search).has("audience")
+      ? person.nav + " | TalentGro Global"
+      : "TalentGro Global | Career guidance and practical skills";
+  }, [person]);
   return (
-    <Audience.Provider value={organization}>
-      <Header navigate={navigate} />
-      <main ref={main} className={organization ? "org" : undefined}>
-        <Hero />
-        {organization ? (
-          <Organization />
-        ) : (
-          <>
-            <Preview />
-            <Partners />
-            <section id="our-solutions">
-              <h2>
-                Our <Ink>Solutions</Ink>
-              </h2>
-              <div className="grid">
-                {individualArt.map((src, i) => (
-                  <a onPointerEnter={trackEdge} key={i} href={url(10 + i)}>
-                    <SolutionArt src={src} />
-                    <h3>{solutions[i * 2]}</h3>
-                    <p>{solutions[i * 2 + 1]}</p>
-                    <b>
-                      {links[10 + i]![0]} <ArrowRight size={16} />
-                    </b>
-                  </a>
-                ))}
-              </div>
-            </section>
-            <Showcase organization={organization} />
-            <Collaborations />
-            <LearnerStories />
-            <ReadingShelf />
-            <Questions />
-            <section className="end">
-              <div>
-                <h2>
-                  Make Your Next <Ink>Career</Ink> Move!
-                </h2>
-                <p>
-                  Take the AI-powered Career Finder and get your personalised
-                  roadmap in under 10 minutes.
-                </p>
-                <a className="btn" href="/assessments">
-                  Let's Get Started
-                </a>
-              </div>
-              <RouteArt finale id={0} Icon={GraduationCap} />{" "}
-            </section>
-          </>
-        )}
-      </main>
-      <Footer key={String(organization)} />
-    </Audience.Provider>
+    <Profile.Provider value={person}>
+      <Audience.Provider value={organization}>
+        <Header onSwitch={next => {
+          setOrganization("planner" in next);
+          change(next);
+        }} audience={person} contact={new URLSearchParams(location.search).has("audience") || organization ? enquiryFor(person) : undefined} />
+        <main ref={main} className={organization ? "org" : undefined}>
+          <Hero pick={pick} />
+          {organization ? (
+            <Organization pick={pick} />
+          ) : (
+            <>
+              <Partners />
+              <Options pick={pick} />
+              <Showcase profile={person.id} key={"walk-" + person.id} />
+              <Collaborations />
+              <LearnerStories key={"stories-" + person.id} />
+              <ReadingShelf />
+              <Questions key={"faq-" + person.id} />
+              <section className="end">
+                <ClosingMessage />
+                <RouteArt finale id={0} Icon={GraduationCap} />{" "}
+              </section>
+            </>
+          )}
+        </main>
+        <Footer key={String(organization)} />
+      </Audience.Provider>
+    </Profile.Provider>
   );
 }

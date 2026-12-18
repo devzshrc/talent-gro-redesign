@@ -35,7 +35,7 @@
   aspect-ratio: 1;
   display: grid;
   place-items: center;
-  background: white;
+  background: var(--surface);
   border: 1px solid var(--line);
   border-radius: 26%;
   box-shadow:
@@ -62,8 +62,8 @@ main .end {
 .initiativeArt,
 main .end {
   background:
-    radial-gradient(#dfdfe5 0.8px, transparent 1px) center/16px 16px,
-    #f7f7f9;
+    radial-gradient(var(--line) 0.8px, transparent 1px) center/16px 16px,
+    var(--accent-soft);
 }
 .initiativeArt {
   align-self: stretch;
@@ -79,7 +79,7 @@ main .end {
   flex-wrap: wrap;
 }
 .initiativeTags span {
-  background: white;
+  background: var(--surface);
   padding: 6px 10px;
   border-radius: 20px;
   border: 1px solid var(--line);
@@ -101,15 +101,15 @@ main .end {
 }
 .initiativeList strong {
   display: block;
-  color: #18191c;
+  color: var(--text);
   font-size: 20px;
   letter-spacing: -0.035em;
   margin-bottom: 6px;
   font-weight: 600;
 }
 .initiativeList button[aria-pressed="true"] {
-  border-left-color: #aaaab6;
-  background: #fafafa;
+  border-left-color: var(--selection-outline);
+  background: var(--accent-soft);
 }
 .initiativeList button > svg:last-child {
   align-self: center;
@@ -127,7 +127,7 @@ main .metrics > div {
   padding: 12px 8%;
 }
 main .metrics > div + div {
-  border-left: 1px dashed #d4d4da;
+  border-left: 1px dashed var(--line);
 }
 main .metrics .friend {
   width: 28px;
@@ -170,11 +170,11 @@ main.org .questions {
   bottom: calc(100% + 3px);
   width: 21px;
   height: 19px;
-  background: #19191c;
-  color: white;
+  background: var(--accent-solid);
+  color: var(--accent-ink);
   border-radius: 9px 9px 9px 2px;
   font:
-    normal 12px DM,
+    normal 12px Inter,
     sans-serif;
 }
 .faqCrew i svg,
@@ -215,8 +215,8 @@ main.org .questions {
   opacity: 0;
 }
 .faqTopics button[aria-pressed="true"] {
-  background: #f3f3f5;
-  color: #18191c;
+  background: var(--accent-wash);
+  color: var(--accent-text);
 }
 .faqTopics button[aria-pressed="true"] svg {
   opacity: 1;
@@ -234,12 +234,12 @@ main.org .questions {
   width: 30px;
   height: 30px;
   padding: 6px;
-  background: #f6f6f8;
+  background: var(--surface-hover);
   border-radius: 50%;
 }
 .answers details[open] summary svg {
-  background: #19191c;
-  color: white;
+  background: var(--accent-solid);
+  color: var(--accent-ink);
 }
 .faqReply {
   display: flex;
@@ -254,7 +254,7 @@ main.org .questions {
 }
 .faqReply p {
   padding: 14px 18px;
-  background: #f6f6f8;
+  background: var(--surface-hover);
   border-radius: 3px 16px 16px;
   margin: 0;
   font-size: 16px;
@@ -278,8 +278,8 @@ main .end {
   text-align: left;
   padding: 0;
   background-image:
-    linear-gradient(95deg, #f7f7f9 45%, transparent 75%),
-    radial-gradient(#dddde5 0.9px, transparent 1px);
+    linear-gradient(95deg, var(--accent-soft) 45%, transparent 75%),
+    radial-gradient(var(--line) 0.9px, transparent 1px);
   background-size:
     auto,
     16px 16px;
@@ -297,7 +297,7 @@ main .end .routeArt {
   .initiativeList button:hover,
   .faqTopics button:hover,
   .answers details:not([open]) summary:hover svg {
-    background: #f8f8fa;
+    background: var(--accent-soft);
   }
   .routeArt:hover .friend,
   main .end:has(.btn:hover) .friend {
@@ -365,8 +365,8 @@ main .end .routeArt {
   }
   main .end {
     background-image:
-      linear-gradient(#f7f7f9 48%, transparent),
-      radial-gradient(#dddde5 0.9px, transparent 1px);
+      linear-gradient(var(--surface-subtle) 48%, transparent),
+      radial-gradient(var(--line) 0.9px, transparent 1px);
   }
   #government .row {
     align-items: start;
@@ -390,7 +390,7 @@ main .end .routeArt {
 .storyTrack span {
   height: 3px;
   flex: 1;
-  background: #eeeef1;
+  background: var(--surface-inset);
   border-radius: 4px;
   transition: background-color 0.2s;
 }
@@ -421,7 +421,7 @@ main .end .routeArt {
   font-variant-numeric: tabular-nums;
 }
 .faqContext > span:last-child {
-  color: var(--muted);
+  color: #394d63;
   font-weight: 500;
   font-size: 13px;
 }
@@ -437,10 +437,10 @@ main .end .routeArt {
   min-width: 106px;
   padding: 9px 10px;
   border-radius: 9px;
-  background: #f6f6f8;
+  background: var(--surface-hover);
 }
 .foldTitle button:hover {
-  background: #ededf1;
+  background: var(--surface-inset);
 }
 .pressCount {
   min-width: 8ch;
@@ -450,4 +450,33 @@ main .end .routeArt {
 .tour {
   min-width: 108px;
   justify-content: center;
+}
+
+.experienceNote {
+  margin: 0 auto 24px;
+  max-width: 64ch;
+  text-align: center;
+}
+.campusEvidence {
+  max-width: 44ch;
+  margin-bottom: 22px;
+}
+.campusEvidence p, .experienceNote {
+  font-size: 15px;
+}
+.campusEvidence p {
+  margin: 10px 0;
+  line-height: 1.6;
+  font-weight: 430;
+}
+.campusEvidence a {
+  display: block;
+  width: fit-content;
+  padding: 4px 0;
+  font-size: 14px;
+}
+.campusEvidence a, .experienceNote a, .privacyLink {
+  color: var(--link);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }

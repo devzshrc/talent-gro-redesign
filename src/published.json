@@ -1,0 +1,212 @@
+{
+  "/assessments": {
+    "name": "TG Career SPACE",
+    "source": "https://talentg.io/career-space",
+    "action": "Start assessment",
+    "goal": "Which subjects and careers fit me?",
+    "details": "Explore strengths, personality and career interests from Class 6 through working life. Aptitude covers Classes 6–12. The assessment costs ₹2,400 plus GST."
+  },
+  "/career-counselling": {
+    "name": "Career Counselling",
+    "source": "https://talentg.io/career-counselling",
+    "action": "Book counselling",
+    "goal": "What can I discuss with a counsellor?",
+    "details": "Discuss your reports in a 45-minute video call. The package includes TG Career SPACE for ₹5,500 plus GST. If you already have it, the call costs ₹3,100 plus GST."
+  },
+  "/study-abroad": {
+    "name": "Study Abroad",
+    "source": "https://talentg.io/study-abroad",
+    "action": "Request guidance",
+    "goal": "How do I choose a country and university?",
+    "details": "Get help with course selection, university shortlists and applications after Class 10, Class 12 or during college."
+  },
+  "/school-courses": {
+    "name": "Future Founders Program",
+    "source": "https://talentg.io/courses/future-founder",
+    "action": "View Future Founders",
+    "goal": "How can I develop a business idea?",
+    "details": "Students in Classes 6–12 can build a prototype and pitch their idea to mentors."
+  },
+  "/university-finder": {
+    "name": "College Finder",
+    "source": "https://talentg.io/college-finder",
+    "action": "Compare colleges",
+    "goal": "Which Indian colleges fit my plans?",
+    "details": "Compare fees, entrance exams, rankings and placements across Indian colleges for free."
+  },
+  "/internship": {
+    "name": "Internships",
+    "source": "https://talentg.io/internship",
+    "action": "Apply for an internship",
+    "goal": "How can I apply for an internship?",
+    "details": "Apply directly for online, hybrid or in-person work with a mentor. Check which formats your college accepts for credit."
+  },
+  "/college-courses": {
+    "name": "Courses",
+    "source": "https://talentg.io/courses",
+    "action": "Browse courses",
+    "goal": "Which skills can I learn alongside my degree?",
+    "details": "Explore live classes in AI, marketing, sales and communication. Compare course levels, hours and fees."
+  },
+  "/professional-courses": {
+    "name": "Courses",
+    "source": "https://talentg.io/courses",
+    "action": "Browse courses",
+    "goal": "Which skills can I use at work?",
+    "details": "Explore live courses in automation, digital marketing, sales and workplace communication."
+  },
+  "/resume-builder": {
+    "name": "Resume Builder",
+    "source": "https://talentg.io/resume-builder",
+    "action": "Build a résumé",
+    "goal": "How can I improve my résumé?",
+    "details": "Choose a design or upload a résumé. Check how it reads and download a free PDF."
+  },
+  "/courses/startup-launchpad": {
+    "name": "Launchpad for Startup",
+    "source": "https://talentg.io/programs/launchpad-for-startup",
+    "action": "View program",
+    "goal": "How do I develop a business idea?",
+    "details": "Research a customer problem, build a prototype and prepare an investor pitch."
+  },
+  "/holistic-progress-card": {
+    "name": "Holistic Progress Card",
+    "source": "https://talentg.io/schools",
+    "action": "View school plans",
+    "goal": "How can teachers record progress?",
+    "details": "The Basic and Excellence plans include Holistic Progress Cards for every class, with views for teachers, students and parents."
+  },
+  "/schools": {
+    "name": "Excellence Plan",
+    "source": "https://talentg.io/schools",
+    "action": "Request a quote",
+    "goal": "What does the Excellence Plan include?",
+    "details": "The Excellence Plan includes the Basic plan’s progress cards, AI tools and TG Career SPACE for students."
+  },
+  "/group-assessments": {
+    "name": "Student assessments",
+    "source": "https://talentg.io/schools",
+    "action": "Discuss assessments",
+    "goal": "How can we identify student strengths?",
+    "details": "Use career assessments and visual reports to guide conversations about study and career choices."
+  },
+  "/group-counselling": {
+    "name": "Career counselling",
+    "source": "https://talentg.io/schools",
+    "action": "Discuss guidance",
+    "goal": "How can students explore careers?",
+    "details": "Students can discuss career choices with a counsellor using their assessment reports."
+  },
+  "/faculty-development": {
+    "name": "Faculty Development Programs",
+    "source": "https://talentg.io/schools",
+    "action": "Discuss a workshop",
+    "goal": "What can educators practise?",
+    "details": "Work with TalentGro on teaching methods, digital literacy and AI tools for educators."
+  },
+  "/vocational-basket": {
+    "name": "Digital skills training",
+    "source": "https://talentg.io/schools",
+    "action": "View student programs",
+    "goal": "How can students learn digital skills?",
+    "details": "Schools can arrange sessions on digital literacy and AI tools."
+  },
+  "/colleges": {
+    "name": "Campus programs",
+    "source": "https://talentg.io/colleges-and-universities",
+    "action": "Plan a campus program",
+    "goal": "How can we support placements?",
+    "details": "Plan skills training, live internship projects and placement preparation with TalentGro."
+  },
+  "/universities": {
+    "name": "Skills training",
+    "source": "https://talentg.io/colleges-and-universities",
+    "action": "Discuss training",
+    "goal": "Which skills can students practise?",
+    "details": "Choose technical and communication training around student needs. Topics include AI tools, office automation and productivity."
+  },
+  "/alumni-network": {
+    "name": "Alumni Network",
+    "source": "https://talentg.io/alumni-network",
+    "action": "Browse alumni",
+    "goal": "Who has completed a TalentGro program?",
+    "details": "Browse profiles of learners who completed TalentGro internships or courses."
+  },
+  "/leadership-training": {
+    "name": "Leadership programs",
+    "source": "https://talentg.io/corporates",
+    "action": "Discuss leadership",
+    "goal": "How can we develop managers?",
+    "details": "Choose individual leadership coaching or team workshops on communication and conflict resolution."
+  },
+  "/staff-upskilling": {
+    "name": "Staff training",
+    "source": "https://talentg.io/corporates",
+    "action": "Discuss staff training",
+    "goal": "Which digital skills can teams learn?",
+    "details": "Explore AI readiness, digital skills and training tailored to your team."
+  },
+  "/corporates": {
+    "name": "Corporate training",
+    "source": "https://talentg.io/corporates",
+    "action": "Discuss a program",
+    "goal": "Can we design training for our business?",
+    "details": "Work with TalentGro to plan training around your organization’s needs."
+  },
+  "/government-teachers": {
+    "name": "Teacher training enquiry",
+    "source": "https://talentg.io/contact-us",
+    "action": "Contact TalentGro",
+    "goal": "Can our institution arrange a workshop?",
+    "details": "Ask TalentGro about faculty workshops for your public institution."
+  },
+  "/government-skilling": {
+    "name": "Student training enquiry",
+    "source": "https://talentg.io/contact-us",
+    "action": "Contact TalentGro",
+    "goal": "Can we request skills training?",
+    "details": "Share your institution’s needs and ask which student programs fit."
+  },
+  "/strength-finder": {
+    "name": "Strengths",
+    "source": "https://talentg.io/career-space",
+    "action": "Explore TG Career SPACE",
+    "goal": "What comes naturally to me?",
+    "details": "The strengths report explores what you do well and how your strengths work together."
+  },
+  "/personality-assessment": {
+    "name": "Personality",
+    "source": "https://talentg.io/career-space",
+    "action": "Explore TG Career SPACE",
+    "goal": "How do I work with people?",
+    "details": "Explore how you think, feel and work with others."
+  },
+  "/career-audit": {
+    "name": "Career interests",
+    "source": "https://talentg.io/career-space",
+    "action": "Explore TG Career SPACE",
+    "goal": "Which careers match my interests?",
+    "details": "Explore the work you enjoy and compare careers, streams and courses."
+  },
+  "/aptitude-assessment": {
+    "name": "Aptitude",
+    "source": "https://talentg.io/career-space",
+    "action": "View assessment details",
+    "goal": "What does aptitude cover?",
+    "details": "Explore reasoning with words, numbers and shapes. Available for Classes 6–12. College and professional aptitude assessments are coming soon."
+  },
+  "/courses/future-founder": {
+    "name": "Future Founders",
+    "source": "https://talentg.io/courses/future-founder",
+    "action": "View program",
+    "goal": "Can I pitch an idea at school?",
+    "details": "Develop a prototype and pitch it to a mentor panel."
+  },
+  "/career-counselling?for=professionals": {
+    "name": "Career Counselling",
+    "source": "https://talentg.io/career-counselling",
+    "action": "Book counselling",
+    "goal": "What can I discuss with a counsellor?",
+    "details": "Discuss your reports in a 45-minute video call. The package includes TG Career SPACE for ₹5,500 plus GST. If you already have it, the call costs ₹3,100 plus GST."
+  }
+}

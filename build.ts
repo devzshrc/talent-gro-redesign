@@ -39,12 +39,13 @@ const routes = [
   { file: "docs/index.html", title: "TalentGro Docs" },
   { file: "blog/index.html", title: "TalentGro Blog" },
   { file: "404.html", title: "Page not found | TalentGro" },
-  ...[...pages, ...directory.filter((p) => !p.path.includes("?"))].map(
-    (page) => ({
-      file: page.path.slice(1) + "/index.html",
-      title: page.title + " | TalentGro",
-    }),
-  ),
+  ...[
+    ...pages,
+    ...directory.filter((p) => !p.path.includes("?")),
+  ].map((page) => ({
+    file: page.path.slice(1) + "/index.html",
+    title: page.title + " | TalentGro",
+  })),
 ];
 // Prevent broken local links or a return to the staging website.
 const documents = new Set(["index.html", ...routes.map((r) => r.file)]);
@@ -75,4 +76,18 @@ for (const { file, title } of routes) {
         "</title>",
     ),
   );
+}
+
+// Keep direct links in their own edition.
+for (const edition of ["v2", "v3", "v4"]) {
+  const entry = path.join(outdir, edition + ".html");
+  const alternate = await Bun.file(entry).text();
+  await Bun.write(path.join(outdir, edition, "index.html"), alternate);
+  for (const { file, title } of routes) {
+    const page = alternate.replace(/<title>.*?<\/title>/, () =>
+      "<title>" + title.replaceAll("&", "&amp;").replaceAll("<", "&lt;") + "</title>"
+    );
+    await Bun.write(path.join(outdir, edition, file), page);
+  }
+  await rm(entry);
 }

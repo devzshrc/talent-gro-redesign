@@ -1,0 +1,124 @@
+/* TalentGro brand colours and their supporting tints. */
+:root {
+  --orange-50: #fff6f1;
+  --orange-100: #ffe5d9;
+  --orange-200: #ffc6ab;
+  --orange-300: #ff9467;
+  --orange-400: #ef4807;
+  --orange-500: #d53f05;
+  --orange-600: #b63604;
+  --orange-700: #962e05;
+  --ocean-50: #eff5ff;
+  --ocean-100: #dceaff;
+  --ocean-200: #b6d2ff;
+  --ocean-300: #80b3ff;
+  --ocean-400: #5093f4;
+  --ocean-500: #1d6fe0;
+  --ocean-600: #1558b6;
+  --ocean-700: #113f86;
+  --slate-0: #ffffff;
+  --slate-50: #f6f9fb;
+  --slate-100: #e6ecf0;
+  --slate-200: #d7dfe5;
+  --slate-500: #50646f;
+  --slate-700: #2b404d;
+  --slate-900: #09202c;
+  --green-50: #effaf4;
+  --green-700: #147044;
+
+  --surface: var(--slate-0);
+  --surface-subtle: var(--slate-50);
+  --surface-inset: var(--slate-100);
+  --line: var(--slate-200);
+  --text: var(--slate-900);
+  --text-secondary: var(--slate-700);
+  --muted: var(--slate-500);
+  --text-inverse: var(--slate-0);
+  /* Use the deeper orange under small white labels. */
+  --accent-solid: var(--orange-500);
+  --accent-hover: var(--orange-600);
+  --accent-border: var(--orange-600);
+  --accent-ink: var(--text-inverse);
+  --accent-mark: var(--orange-400);
+  --accent-soft: var(--orange-50);
+  --accent-wash: var(--orange-100);
+  --accent-text: var(--orange-700);
+  --link: var(--ocean-500);
+  --link-hover: var(--ocean-700);
+  --focus-ring: var(--ocean-500);
+  --selection: var(--ocean-100);
+  --selection-ink: var(--ocean-700);
+  --selection-solid: var(--accent-solid);
+  --selection-outline: var(--accent-mark);
+  --surface-hover: var(--ocean-50);
+  --chart-rest: var(--ocean-200);
+  --chart-active: var(--orange-600);
+  --success-text: var(--green-700);
+  --success-surface: var(--green-50);
+
+  /* Illustration fills are decorative. Keep their tones separate from UI states. */
+  --art-ink: var(--slate-900);
+  --art-highlight: var(--orange-400);
+  --art-shadow: var(--ocean-600);
+  --art-sky: var(--ocean-300);
+  --art-apricot: var(--orange-300);
+  --art-paper: var(--slate-0);
+  --art-warm: var(--orange-100);
+  --art-peach: var(--orange-200);
+  --art-cool: var(--ocean-100);
+  --art-mist: var(--ocean-50);
+  --art-sea: var(--ocean-500);
+  --art-sun: #ffca45;
+  --art-mint: #60c7a3;
+  --art-leaf: #d6f3e8;
+  --art-cream: #fff1ca;
+}
+
+::selection {
+  color: var(--selection-ink);
+  background: var(--selection);
+}
+:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
+/* The audience switch is the source of truth on both editions and detail pages. */
+:root {
+  --accent-edge: var(--orange-200);
+  --accent-light: var(--orange-300);
+  --heading-emphasis: #a53b17;
+  --scene-base: #f8f7f5;
+  --scene-tint: #fff1e6;
+  --scene-light: #ffd4b9;
+  --scene-ink: #24364b;
+  --scene-line: #a7b2bf;
+  --scene-shade: #e4e9ee;
+  --scene-paper: #fff;
+  --scene-shadow: #1a273d1a;
+}
+:root:has(.audienceSwitch[data-org="true"]) {
+  --accent-mark: var(--ocean-500);
+  --accent-solid: var(--ocean-500);
+  --accent-hover: var(--ocean-600);
+  --accent-border: var(--ocean-600);
+  --accent-text: var(--ocean-700);
+  --accent-soft: var(--ocean-50);
+  --accent-wash: var(--ocean-100);
+  --accent-edge: var(--ocean-200);
+  --accent-light: var(--ocean-300);
+  --heading-emphasis: var(--ocean-600);
+  --scene-base: #f3f6fa;
+  --scene-tint: var(--ocean-50);
+  --scene-light: var(--ocean-100);
+  --chart-active: var(--ocean-600);
+  --art-highlight: var(--ocean-500);
+  --art-shadow: var(--ocean-700);
+  --art-sun: #a7d9fc;
+  --art-apricot: #86b3e8;
+  --art-warm: #e7f0fb;
+  --art-peach: #bbd9f5;
+  --art-cream: #edf3fa;
+  --art-mint: #77b9cd;
+  --art-leaf: #dceeed;
+}

@@ -1,130 +1,247 @@
 {
   "menu": [
     [
-      "Assessments",
-      "Understand your strengths, skills and career direction.",
+      "TG Career SPACE",
+      "Explore strengths, personality and career interests from Class 6 through working life. Aptitude covers Classes 6–12. The assessment costs ₹2,400 plus GST.",
       "/assessments"
     ],
     [
       "Career Counselling",
-      "Get personalised guidance for your next step.",
+      "Discuss your reports in a 45-minute video call. The package includes TG Career SPACE for ₹5,500 plus GST. If you already have it, the call costs ₹3,100 plus GST.",
       "/career-counselling"
     ],
     [
-      "Skill Development",
-      "Build practical skills for today's workplace.",
+      "Courses",
+      "Explore AI, marketing and communication courses.",
       "/courses"
     ],
     [
       "Internships",
-      "Industry projects with mentor support.",
+      "Apply directly for online, hybrid or in-person work with a mentor. Check which formats your college accepts for credit.",
       "/internship"
     ],
     [
-      "TalentGro Student Program",
-      "Lead TalentGro at your college and earn rewards.",
+      "Student programs",
+      "Explore ideas for campus activities.",
       "/internship/campus-partner"
     ],
     [
-      "Assessments",
-      "Benchmark leadership, technical & domain competencies",
+      "TG Career SPACE",
+      "Explore strengths, personality and career interests from Class 6 through working life. Aptitude covers Classes 6–12. The assessment costs ₹2,400 plus GST.",
       "/assessments"
     ],
     [
       "Career Counselling",
-      "Mid-career transition & growth mentorship",
+      "Discuss your reports in a 45-minute video call. The package includes TG Career SPACE for ₹5,500 plus GST. If you already have it, the call costs ₹3,100 plus GST.",
       "/career-counselling?for=professionals"
     ],
     [
-      "Career Development",
-      "Upskilling and executive career advancement paths",
+      "Skills and careers",
+      "Explore AI, marketing and communication courses.",
       "/courses"
     ],
     [
-      "Join as Mentor",
-      "Guide aspiring talent and share industry expertise",
+      "Join as a Mentor",
+      "Share your experience with learners.",
       "/join-as-mentor"
     ],
     [
       "Growth Stories",
-      "Real student and professional success stories & reviews",
+      "Learners describe their projects and mentors.",
       "/growth-stories"
     ],
     [
       "TalentGro Blog",
-      "In-depth career insights, industry trends & guides",
+      "Read career and classroom guides.",
       "/blog"
     ],
     [
       "About Us",
-      "Our story, mission and institutional credibility",
+      "Meet the founders and learn about TalentGro.",
       "/about-us"
     ],
     [
       "TG Collaborations",
-      "Strategic academic, institutional and industry alliances",
+      "Explore institutions that work with TalentGro.",
       "/collaborations"
     ],
     [
       "News & Media",
-      "Press releases, features and company announcements",
+      "Read press coverage of TalentGro.",
       "/news"
     ],
     [
       "Gallery",
-      "Moments from workshops, campus sessions and events",
+      "See workshops and campus visits.",
       "/gallery"
     ],
     [
       "Contact Us",
-      "Reach our student, parent & advisory support team",
+      "Ask about a program or get support.",
       "/contact-us"
     ]
   ],
   "links": [
-    ["+91 98888 77722", "tel:+919888877722"],
-    ["contact@talentgroglobal.com", "mailto:contact@talentgroglobal.com"],
-    ["", "https://www.linkedin.com/company/talentgroglobal"],
-    ["", "https://www.instagram.com/talentgroglobal"],
-    ["", "https://www.youtube.com/@TalentGroGlobal"],
-    ["", "https://x.com/talentgroglobal"],
-    ["", "https://www.facebook.com/GlobalTalentGro"],
-    ["", "/"],
-    ["Explore Solutions", "/#our-solutions"],
-    ["Book a Call", "/contact-us"],
-    ["Explore", "/assessments"],
-    ["Explore", "/career-counselling"],
-    ["Explore", "/courses"],
-    ["Talk to Us", "/contact-us"],
-    ["Build Your Resume", "/portfolio"],
-    ["Explore", "/internship"],
-    ["Request a Callback", "/contact-us"],
-    ["Let's Get Started", "https://app.talentg.io/"],
-    ["", "/"],
-    ["Career Counselling", "/career-counselling"],
-    ["Courses", "/courses"],
-    ["Internships", "/internship"],
-    ["Strength Finder", "/strength-finder"],
-    ["Student Guidance", "/students"],
-    ["Free Career Tools", "/tools"],
+    [
+      "+91 98888 77722",
+      "tel:+919888877722"
+    ],
+    [
+      "contact@talentgroglobal.com",
+      "mailto:contact@talentgroglobal.com"
+    ],
+    [
+      "",
+      "https://www.linkedin.com/company/talentgroglobal"
+    ],
+    [
+      "",
+      "https://www.instagram.com/talentgroglobal"
+    ],
+    [
+      "",
+      "https://www.youtube.com/@TalentGroGlobal"
+    ],
+    [
+      "",
+      "https://x.com/talentgroglobal"
+    ],
+    [
+      "",
+      "https://www.facebook.com/GlobalTalentGro"
+    ],
+    [
+      "",
+      "/"
+    ],
+    [
+      "Explore Solutions",
+      "/#our-solutions"
+    ],
+    [
+      "Book a Call",
+      "/contact-us"
+    ],
+    [
+      "Explore",
+      "/assessments"
+    ],
+    [
+      "Explore",
+      "/career-counselling"
+    ],
+    [
+      "Explore",
+      "/courses"
+    ],
+    [
+      "Talk to Us",
+      "/contact-us"
+    ],
+    [
+      "View options",
+      "/portfolio"
+    ],
+    [
+      "Explore",
+      "/internship"
+    ],
+    [
+      "Request a Callback",
+      "/contact-us"
+    ],
+    [
+      "Learner login",
+      "https://app.talentg.io"
+    ],
+    [
+      "",
+      "/"
+    ],
+    [
+      "Career Counselling",
+      "/career-counselling"
+    ],
+    [
+      "Courses",
+      "/courses"
+    ],
+    [
+      "Internships",
+      "/internship"
+    ],
+    [
+      "Strength Finder",
+      "/strength-finder"
+    ],
+    [
+      "Student Guidance",
+      "/students"
+    ],
+    [
+      "Career Tools",
+      "/tools"
+    ],
     [
       "Career Counselling",
       "/career-counselling?for=professionals"
     ],
-    ["Courses & Pricing", "/pricing"],
-    ["Join as a Mentor", "/join-as-mentor"],
-    ["Blog", "/blog"],
-    ["Reviews", "/reviews"],
-    ["Growth Stories", "/growth-stories"],
-    ["Alumni Network", "/alumni-network"],
-    ["Podcast", "/podcast"],
-    ["News & Media", "/news"],
-    ["About Us", "/about-us"],
-    ["Collaborations", "/collaborations"],
-    ["Verified Credentials", "/verified-credentials"],
-    ["Contact Us", "/contact-us"],
-    ["For Organizations", "/organizations"],
-    ["For Schools", "/schools"],
+    [
+      "Courses & Fees",
+      "/pricing"
+    ],
+    [
+      "Join as a Mentor",
+      "/join-as-mentor"
+    ],
+    [
+      "Blog",
+      "/blog"
+    ],
+    [
+      "Reviews",
+      "/reviews"
+    ],
+    [
+      "Growth Stories",
+      "/growth-stories"
+    ],
+    [
+      "Alumni Network",
+      "/alumni-network"
+    ],
+    [
+      "Podcast",
+      "/podcast"
+    ],
+    [
+      "News & Media",
+      "/news"
+    ],
+    [
+      "About Us",
+      "/about-us"
+    ],
+    [
+      "Collaborations",
+      "/collaborations"
+    ],
+    [
+      "Verified Credentials",
+      "/verified-credentials"
+    ],
+    [
+      "Contact Us",
+      "/contact-us"
+    ],
+    [
+      "For Organizations",
+      "/organizations"
+    ],
+    [
+      "For Schools",
+      "/schools"
+    ],
     [
       "Career Counselling in Dehradun",
       "/career-counselling-in-dehradun"
@@ -185,132 +302,87 @@
       "Career Counselling in Dera Bassi",
       "/career-counselling-in-dera-bassi"
     ],
-    ["Privacy Policy", "/privacy-policy"],
-    ["Cookie Policy", "/cookie-policy"],
-    ["Terms & Conditions", "/terms-and-conditions"],
-    ["Refund Policy", "/refund-policy"],
-    ["Shipping and Delivery", "/shipping-policy"],
-    ["Complaints", "/complaints-and-grievances"],
-    ["Trust Centre", "/trust-centre"],
-    ["Children's Privacy", "/childrens-privacy"],
-    ["AI Use", "/ai-use-and-transparency"],
-    ["Acceptable Use", "/acceptable-use-policy"],
-    ["Disclaimer", "/disclaimer"],
-    ["Accessibility", "/accessibility-statement"],
-    ["Data Processing Terms", "/data-processing-terms"],
-    ["Contact Us", "/contact-us"],
-    ["Cookie Policy", "/cookie-policy"]
-  ],
-  "faq": [
     [
-      [
-        "Is career counselling only for school students, or is it right for me too?",
-        "It is for almost anyone who wants clarity about their career: school students in Class 9 to 12, college students and graduates, working professionals at any stage, and parents guiding their child."
-      ],
-      [
-        "Is it a proper process, or just a quick chat with someone?",
-        "It is a structured process. You first take an online test that assesses your strengths, interests and personality, then a career counsellor goes through your results with you 1-on-1 and helps you plan your next steps."
-      ],
-      [
-        "Do I have to come to an office, or can I do this online?",
-        "You can do it online. The session is a 1-on-1 video call, so you can join from any city in India without travelling."
-      ],
-      [
-        "As a parent, can I be part of the session?",
-        "Yes. Parents of school and college students can join the last part of the session, so the family can discuss stream and college choices together with the counsellor."
-      ],
-      [
-        "What do I actually walk away with after the session?",
-        "You leave with your test report, an action plan with clear next steps, and suggested streams or courses. Follow-up support continues on the student portal, so you are not left on your own after the call."
-      ]
+      "Privacy Policy",
+      "/privacy-policy"
     ],
     [
-      [
-        "Which courses can I join, and are they live or pre-recorded?",
-        "They are live, mentor-led courses, so you learn from a real person, not only from videos. You can choose from Digital Marketing (Basic), Digital Marketing (Advance), AI and Automation (Basic), AI and Automation (Advance), Master Communication, Sales and Marketing, Launchpad for Startup and Future Founder."
-      ],
-      [
-        "Will my certificate count for anything, and can employers verify it?",
-        "Yes, anyone can verify it, including employers. You receive a TalentGro certificate on completing the course, which you can add to your LinkedIn profile and resume."
-      ],
-      [
-        "I have college or work. What if I miss a live class?",
-        "You will not fall behind. The recording is on your dashboard within 24 hours, along with class notes and mentor support for any doubts."
-      ],
-      [
-        "Will I only watch lectures, or will I build something real?",
-        "You will build real work. Every course includes hands-on projects, such as marketing campaigns, pitch decks or dashboards, that you can show when you apply for roles."
-      ],
-      [
-        "Is paying online safe, and which methods can I use?",
-        "Yes. You pay through Razorpay's secure checkout by UPI, credit or debit card, or net banking."
-      ],
-      [
-        "What if I change my mind after paying?",
-        "Yes. Ask within 72 hours of payment by emailing support@talentgroglobal.com. You get back the amount you paid, minus the payment gateway fee. After 72 hours there is no refund for a change of mind. See our Refund Policy for the full rules."
-      ]
+      "Cookie Policy",
+      "/cookie-policy"
     ],
     [
-      [
-        "Is this real work, or just videos and assignments?",
-        "It is real, hands-on work. You work on live projects under a domain mentor, submit your work for weekly reviews, and build a portfolio of what you have created."
-      ],
-      [
-        "How long will I be committed for?",
-        "You decide that yourself. When you apply, you choose a duration anywhere from 60 hours to 6 months, so you can pick what fits around your studies."
-      ],
-      [
-        "Do I have to relocate or travel to an office?",
-        "No, not unless you want to. You can choose remote, hybrid or in-office, whichever suits you."
-      ],
-      [
-        "I have no experience yet. Can I still apply?",
-        "Yes. The internship moves in guided steps, from orientation and learning to project work and a final showcase, so beginners can keep up comfortably."
-      ],
-      [
-        "Will I get proof of the internship that I can show employers?",
-        "Yes. You receive an Internship Completion Certificate when you finish, and top performers also receive a Letter of Recommendation (LOR)."
-      ],
-      [
-        "Is there a domain that matches what I want to do?",
-        "You can choose from 10 domains, so you can pick the one closest to your goals: Digital Marketing, AI-Assisted Full Stack Development, Data Analytics & Finance, Market Research & Business Growth, Research, Human Resource, Teaching, Sustainability, Health & Nutrition and AI & Automation."
-      ]
+      "Terms & Conditions",
+      "/terms-and-conditions"
+    ],
+    [
+      "Refund Policy",
+      "/refund-policy"
+    ],
+    [
+      "Shipping and Delivery",
+      "/shipping-policy"
+    ],
+    [
+      "Complaints",
+      "/complaints-and-grievances"
+    ],
+    [
+      "Trust Centre",
+      "/trust-centre"
+    ],
+    [
+      "Children's Privacy",
+      "/childrens-privacy"
+    ],
+    [
+      "AI Use",
+      "/ai-use-and-transparency"
+    ],
+    [
+      "Acceptable Use",
+      "/acceptable-use-policy"
+    ],
+    [
+      "Disclaimer",
+      "/disclaimer"
+    ],
+    [
+      "Accessibility",
+      "/accessibility-statement"
+    ],
+    [
+      "Data Processing Terms",
+      "/data-processing-terms"
+    ],
+    [
+      "Contact Us",
+      "/contact-us"
+    ],
+    [
+      "Cookie Policy",
+      "/cookie-policy"
     ]
   ],
-  "solutions": [
-    "Career Assessments",
-    "Find your strengths before you choose a stream or career.",
-    "Career Counselling",
-    "Plan your path in a 1-on-1 session with a certified counsellor.",
-    "Skill Development",
-    "Learn AI, digital marketing and more in live, hands-on classes.",
-    "Research & Publications",
-    "Take part in research projects and publications.",
-    "Build Your Portfolio",
-    "Build an ATS-friendly resume and a portfolio of your real work.",
-    "Internships",
-    "Work on live projects with industry mentors and earn a certificate."
-  ],
   "stories": [
-    "Internship Experience",
+    "Learner review",
     "Talent Gro is truly a platform that transform potential in to success.",
     "Neelam Sharma",
     "Data Analytics & Finance Internship",
     "🎯 Internship Milestone Achieved! 🎉 I'm excited to share the successful completion of my internship project at TalentGro Global in the domains of Data Analytics and Finance! 📊💰 During this internship, I worked on a live project titled: 🔍 \"Marketing Budget Planning and ROI Analysis\". Here's what I explored: ✅ Data cleaning & transformation in Excel ✅ KPI dashboards using Power BI ✅ CPL & ROI comparison across platforms ✅ Marketing efficiency tracking ✅ Peer mentorship to junior interns.",
     "Pushpa Rani",
-    "College Student Internship",
+    "College internship",
     "I am a student of GGC Palwal Kurukshetra, interning in talentgro global. I am very helpful to me now I'm able to enhance my communication skills as well as practical skills regarding my business interest.",
     "Khushi Rana",
-    "Digital Marketing Program",
+    "Digital Marketing Internship",
     "Currently thriving as a Digital Marketing Intern at TalentGro Global! 🚀 This journey so far has been a perfect blend of learning and creating in real time. From live skill-building sessions to working on real-world projects, every day is a new choice to grow beyond the classroom.",
     "Sneha Arya",
-    "Summer Internship",
+    "Mentor feedback",
     "Talent Gro global is the only platform which guide students free of cost, they don't charge any fees and also provide them a certificate of excellence, they give us live projects to work on, and a great mentorship. Mrs Indu Aggarwal mam is a great mentor and is very supportive to everyone of us.",
     "Chanu Mamgain",
-    "Learning to Confidence",
+    "Web Development and Design Internship",
     "🏆 Internship Achievement Unlocked! 🏆 I'm proud to share that I have successfully completed my 45-day Web Development and Design Internship at TalentGro Global, in collaboration with Geeta University — and performed as one of the top interns in my domain! 🚀",
     "Gomji",
-    "Communication Course",
+    "Sales and marketing",
     "TalentGro global help me in sales & marketing and this is my best learning ever.",
     "Jatin Puniani"
   ]

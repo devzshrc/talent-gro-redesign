@@ -1,0 +1,164 @@
+{
+  "school": [
+    {
+      "href": "/assessments",
+      "art": 0
+    },
+    {
+      "href": "/career-counselling",
+      "art": 1
+    },
+    {
+      "href": "/study-abroad",
+      "art": 3
+    },
+    {
+      "href": "/school-courses",
+      "art": 2
+    },
+    {
+      "href": "/university-finder",
+      "art": 5
+    }
+  ],
+  "college": [
+    {
+      "href": "/internship",
+      "art": 5
+    },
+    {
+      "href": "/college-courses",
+      "art": 2
+    },
+    {
+      "href": "/university-finder",
+      "art": 5
+    },
+    {
+      "href": "/assessments",
+      "art": 0
+    },
+    {
+      "href": "/career-counselling",
+      "art": 1
+    },
+    {
+      "href": "/study-abroad",
+      "art": 3
+    },
+    {
+      "href": "/courses/startup-launchpad",
+      "art": 2
+    },
+    {
+      "href": "/resume-builder",
+      "art": 5
+    }
+  ],
+  "professional": [
+    {
+      "href": "/professional-courses",
+      "art": 2
+    },
+    {
+      "href": "/resume-builder",
+      "art": 4
+    },
+    {
+      "href": "/career-counselling?for=professionals",
+      "art": 1
+    },
+    {
+      "href": "/courses/startup-launchpad",
+      "art": 2
+    },
+    {
+      "href": "/assessments",
+      "art": 0
+    }
+  ],
+  "schools": [
+    {
+      "href": "/holistic-progress-card",
+      "art": 0
+    },
+    {
+      "href": "/schools",
+      "art": 0
+    },
+    {
+      "href": "/group-assessments",
+      "art": 5
+    },
+    {
+      "href": "/group-counselling",
+      "art": 1
+    },
+    {
+      "href": "/faculty-development",
+      "art": 0
+    },
+    {
+      "href": "/vocational-basket",
+      "art": 4
+    }
+  ],
+  "campus": [
+    {
+      "href": "/colleges",
+      "art": 2
+    },
+    {
+      "href": "/universities",
+      "art": 4
+    },
+    {
+      "href": "/internship",
+      "art": 1
+    },
+    {
+      "href": "/faculty-development",
+      "art": 0
+    },
+    {
+      "href": "/group-assessments",
+      "art": 5
+    },
+    {
+      "href": "/group-counselling",
+      "art": 1
+    },
+    {
+      "href": "/courses/startup-launchpad",
+      "art": 2
+    },
+    {
+      "href": "/alumni-network",
+      "art": 6
+    }
+  ],
+  "employer": [
+    {
+      "href": "/leadership-training",
+      "art": 3
+    },
+    {
+      "href": "/staff-upskilling",
+      "art": 4
+    },
+    {
+      "href": "/corporates",
+      "art": 6
+    }
+  ],
+  "government": [
+    {
+      "href": "/government-teachers",
+      "art": 7
+    },
+    {
+      "href": "/government-skilling",
+      "art": 9
+    }
+  ]
+}

@@ -8,7 +8,11 @@
   align-items: center;
   gap: 6%;
   padding: clamp(44px, 6vw, 96px) 4%;
-  background: radial-gradient(ellipse 32% 64% at 79% 50%, #f6f5ff, transparent);
+  background: radial-gradient(
+    ellipse 32% 64% at 79% 50%,
+    var(--surface-hover),
+    transparent
+  );
   font-size: 14px;
   color: var(--muted);
   border-bottom: 1px dashed var(--line);
@@ -18,7 +22,7 @@
   margin: 0 5px;
 }
 .localHero h1 {
-  color: #18191c;
+  color: var(--text);
   text-wrap: balance;
   font-size: clamp(38px, 4.2vw, 68px);
 }
@@ -80,7 +84,7 @@
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: #9063f9;
+  background: var(--accent-mark);
   position: absolute;
   left: 0;
   top: 0.68em;
@@ -124,7 +128,7 @@
   width: 100%;
   padding: 14px;
   object-fit: contain;
-  background: #f7f7f9;
+  background: var(--surface-subtle);
   background-blend-mode: multiply;
   border-radius: 10px;
 }
@@ -158,8 +162,8 @@
 }
 .localFilters [aria-pressed="true"],
 .localFilters [aria-current="page"] {
-  background: #18191c;
-  color: white;
+  background: var(--accent-solid);
+  color: var(--accent-ink);
 }
 .directory
   :is(
@@ -170,12 +174,12 @@
     .pageIndex a
   ):hover {
   box-shadow: 0 3px 12px #24194a0d;
-  border-color: #bdbacb;
+  border-color: var(--accent-border);
 }
 .directorySearch {
   width: 100%;
   max-width: 450px;
-  background: #fafafa;
+  background: var(--surface-subtle);
   border: 1px solid var(--line);
   padding: 14px;
   border-radius: 10px;
@@ -209,14 +213,14 @@
 }
 .pageIndex a {
   font-size: 14px;
-  color: #585860;
+  color: var(--muted);
   border-radius: 8px;
 }
 .pageIndex a:hover {
-  background: #f6f6f8;
+  background: var(--surface-hover);
 }
 .localPart:target h2 {
-  color: #6344b5;
+  color: var(--link);
 }
 .directory .localPart.answers {
   width: 100%;
@@ -260,7 +264,7 @@
   height: 40px;
   display: grid;
   place-items: center;
-  background: #f7f7f9;
+  background: var(--surface-subtle);
   border-radius: 8px;
 }
 .episodeList button {
@@ -280,7 +284,7 @@
   grid-template-columns: auto 1fr;
   align-items: center;
   gap: 16px;
-  background: #f8f8fa;
+  background: var(--surface-hover);
 }
 .enquire h2 {
   margin: 0;
@@ -301,7 +305,7 @@
 }
 .directory .enquire a,
 .directory .recordGrid a {
-  color: #5a40c0;
+  color: var(--link);
 }
 @media (max-width: 960px) {
   .recordGrid,
@@ -319,7 +323,7 @@
     gap: 22px;
   }
   .localHero {
-    background: white;
+    background: var(--surface);
     padding: 30px 2%;
   }
   .localHero .localSketch {
@@ -358,4 +362,122 @@
 }
 .enquire {
   scroll-margin: 28px;
+}
+
+.enquire .draftActions {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+@media (max-width: 380px) {
+  .enquire .draftActions button {
+    width: 100%;
+  }
+}
+.enquire .draftActions button:disabled {
+  color: var(--muted);
+  cursor: default;
+}
+.enquire [role="status"]:empty {
+  display: none;
+}
+.enquire :is(p, textarea) {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.directory .enquire a {
+  color: var(--link-hover);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.localHero .serviceState {
+  color: var(--accent-text);
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+.serviceExample,
+.campusSource a,
+.serviceReturn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--link);
+  font-weight: 600;
+  min-height: 40px;
+}
+.serviceExample {
+  margin-inline: 6px;
+}
+.serviceReturn {
+  margin-top: 20px;
+}
+.campusSource {
+  border-inline-start: 3px solid var(--accent-mark);
+  padding: 16px 18px;
+  border-right: 0;
+  margin-bottom: 36px;
+}
+.campusSource p {
+  margin: 6px 0;
+  max-width: 64ch;
+}
+:is(.serviceExample, .campusSource a, .serviceReturn):hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.directory .recordGrid p a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+}
+
+.directory .programOutline {
+  margin: 0 0 clamp(32px,4vw,56px);
+  color:var(--text);
+}
+.directory .programOutline h2 {
+  margin:0 0 20px;
+  font-size:clamp(25px,2.3vw,36px);
+  line-height:1.14;
+}
+.programOutline ul {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));
+  padding:0;
+  margin:0;
+  list-style:none;
+  gap:12px;
+}
+.programOutline li {
+  display:grid;
+  align-content:start;
+  gap:6px;
+  padding:22px;
+  border:1px solid var(--line);
+  border-radius:16px;
+  background:var(--surface-subtle);
+}
+.programOutline li svg {color:var(--accent-mark);margin-bottom:10px}
+.programOutline li strong {font-size:17px;line-height:1.25}
+.programOutline li span {color:var(--muted);font:450 15px/1.5 Geist,sans-serif}
+.tg3:not(.meadow) .programOutline li {background:none;border:0;border-top:1px solid var(--rule);border-radius:0;padding-inline:0}
+.meadow .programOutline li {border:0;background:#f5f0ff}
+.meadow .programOutline li:nth-child(even) {background:#e8f8ef}
+.meadow .programOutline strong {font:500 21px/1.15 var(--display)}
+@media(max-width:540px){
+  .programOutline li{grid-template-columns:26px 1fr;padding:16px;gap:5px 12px}
+  .programOutline li svg{grid-row:1/3;margin:0}
+  .programOutline li span{grid-column:2}
+}
+.programOutline li {position:relative}
+.programOutline strong a {color:inherit;text-decoration:none}
+.programOutline strong a::after {content:"";position:absolute;inset:0;border-radius:inherit}
+.programOutline strong a span {color:var(--accent-mark)}
+.programOutline li:has(a):is(:hover,:focus-within) {box-shadow:inset 0 0 0 1px var(--accent-mark)}
+.programOutline li:focus-within a {text-decoration:underline}
+@media(prefers-reduced-motion:no-preference) {
+  .programOutline li svg {transition:transform .22s ease-out}
+  .programOutline li:has(a):is(:hover,:focus-within) svg {transform:translateY(-2px) rotate(-6deg)}
 }

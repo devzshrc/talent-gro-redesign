@@ -13,13 +13,13 @@
 }
 .penWord path {
   fill: none;
-  stroke: #168afa;
+  stroke: var(--accent-mark);
   stroke-width: 2.7;
   stroke-linecap: round;
   stroke-dasharray: 1;
 }
 .org .penWord path {
-  stroke: #a433ff;
+  stroke: var(--accent-mark);
 }
 .campus {
   position: relative;
@@ -66,7 +66,7 @@
 }
 .lostSign > svg:first-child {
   fill: none;
-  stroke: #17181b;
+  stroke: var(--text);
   stroke-linecap: round;
   stroke-linejoin: round;
   stroke-width: 10;
@@ -120,10 +120,10 @@
   background: transparent;
 }
 .readProgress::-webkit-progress-value {
-  background: #168afa;
+  background: var(--accent-mark);
 }
 .readProgress::-moz-progress-bar {
-  background: #168afa;
+  background: var(--accent-mark);
 }
 .stepForm {
   margin: 28px 0;
@@ -144,7 +144,7 @@
   font: inherit;
   font-size: 15px;
   border: 1px solid var(--line);
-  background: white;
+  background: var(--surface);
   color: inherit;
   padding: 9px;
   border-radius: 9px;
@@ -159,8 +159,8 @@
   cursor: default;
 }
 .stepForm button:has(svg) {
-  background: #e6f8ee;
-  color: #08733b;
+  background: var(--success-surface);
+  color: var(--success-text);
   opacity: 1;
   box-shadow: none;
 }
@@ -180,9 +180,6 @@
   }
 }
 @media (prefers-reduced-motion: no-preference) {
-  @view-transition {
-    navigation: auto;
-  }
   ::view-transition-group(root) {
     animation-duration: 200ms;
   }
@@ -237,7 +234,6 @@
   @supports (animation-timeline: view()) {
     .campus img,
     .readingSketch,
-    .partnerSketch,
     .solutionArt .inkScene {
       animation: sketchIn linear both;
       animation-timeline: view();

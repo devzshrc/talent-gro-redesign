@@ -1,0 +1,129 @@
+.directory #content .decision {
+  --decision-bg: var(--scene-base);
+  --decision-ink: #153047;
+  --decision-rule: #d5e4f0;
+  --decision-link: #144f9c;
+  margin: 0 0 clamp(36px, 5vw, 68px);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: stretch;
+  gap: clamp(16px, 3.5vw, 54px);
+  text-align: left;
+  padding: 0 0 28px;
+  border-bottom: 1px solid var(--line);
+}
+.directory #content .decision h2 {
+  font-size: clamp(23px, 2.15vw, 32px);
+  line-height: 1.15;
+  margin: 0 0 20px;
+  max-width: 25ch;
+  text-wrap: balance;
+}
+.directory .decision [role="group"] {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.directory .decision button {
+  padding: 10px 15px;
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  min-height: 44px;
+  font:
+    500 15px/1.25 Inter,
+    sans-serif;
+  color: inherit;
+}
+.directory .decision button:is(:hover, [aria-pressed="true"]) {
+  background: var(--decision-bg);
+  color: var(--decision-ink);
+  border-color: var(--accent-light);
+}
+.directory .decision button[aria-pressed="true"] {
+  box-shadow: inset 0 0 0 1px var(--accent-mark);
+}
+.directory .decisionAdvice {
+  padding: 24px;
+  border-radius: 16px;
+  color: var(--decision-ink);
+  background: var(--decision-bg);
+  align-content: center;
+}
+.directory #content .decisionAdvice h3 {
+  font-size: 20px;
+  color: inherit;
+  letter-spacing: -0.03em;
+  margin: 0 0 8px;
+}
+.directory #content .decisionAdvice p {
+  color: inherit;
+  font:
+    400 16px/1.5 Inter,
+    sans-serif;
+  margin: 0;
+  max-width: 44ch;
+}
+.directory .decisionAdvice a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--decision-link);
+  margin-top: 14px;
+  min-height: 32px;
+}
+.directory .decisionAdvice a:hover {
+  text-decoration: underline;
+}
+#edition .directory #content .decision {
+  --decision-bg: #f5f8fc;
+}
+#edition .decision :is(button, .decisionAdvice) {
+  border-radius: 7px;
+}
+#edition .decisionAdvice {
+  border: 1px solid var(--decision-rule);
+  border-left: 3px solid var(--accent-mark);
+}
+#edition [data-dark="true"] .directory #content .decision {
+  --decision-bg: #192433;
+  --decision-ink: #edf4ff;
+  --decision-link: #8ec3ff;
+  --decision-rule: #2c4158;
+  border-color: #303847;
+}
+#edition [data-dark="true"] .decision button:not([aria-pressed="true"]) {
+  border-color: #535359;
+}
+
+.timeBudget {
+  display: flex;
+  gap: 4px;
+  margin-top: 18px;
+}
+.timeBudget i {
+  height: 9px;
+  flex: 1;
+  border-radius: 2px;
+  background: var(--scene-ink);
+}
+.timeBudget i[data-part="learn"] {
+  background: var(--accent-mark);
+}
+.timeBudget i[data-part="review"] {
+  background: #78959a;
+}
+@media (max-width: 760px) {
+  .directory #content .decision {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .directory .decisionAdvice {
+    padding: 18px;
+  }
+  .directory .decision button {
+    font-size: 14px;
+    padding: 8px 12px;
+  }
+}

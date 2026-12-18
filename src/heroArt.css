@@ -1,0 +1,151 @@
+.careerFlight {
+  display: block;
+  height: auto;
+  pointer-events: none;
+  --draft-ink: #253244;
+  --draft-edge: #e5ebf2;
+  --draft-face: #fff;
+  --draft-shadow: #102c4717;
+  --draft-accent: var(--accent-mark);
+}
+#edition .m-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 35%;
+  align-items: center;
+  gap: 3%;
+  padding-block: clamp(52px, 6vw, 90px) clamp(36px, 4vw, 60px);
+}
+#edition .m-hero .careerFlight {
+  width: min(100%, 440px);
+  justify-self: center;
+}
+#edition .m-hero h1 {
+  font-size: clamp(34px, 5.1vw, 64px);
+  line-height: 1.1;
+  text-wrap: balance;
+}
+#edition :is(.m-hero, .m-orgHero) p {
+  font-size: clamp(16px, 1.45vw, 19px);
+  line-height: 1.5;
+  max-width: 48ch;
+  margin: 20px 0 26px;
+  text-wrap: balance;
+}
+#edition .campusPlan p {
+  font-size: 17px;
+  line-height: 1.5;
+  margin-top: 14px;
+}
+#edition .campusPlan .m-schedule i {
+  background: #6198e2;
+}
+#edition .campusPlan .m-schedule div:nth-child(3) i {
+  background: var(--accent-mark);
+}
+
+@media (max-width: 800px) {
+  #edition .m-hero {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding-block: 32px;
+  }
+  #edition .m-hero .careerFlight {
+    width: min(88%, 300px);
+  }
+  #edition .m-hero h1 {
+    font-size: clamp(30px, 8vw, 48px);
+  }
+  #edition .m-hero .m-ctas {
+    flex-direction: row;
+    gap: 10px;
+  }
+  #edition .m-hero .m-btn {
+    min-height: 44px;
+    flex: 1 1 160px;
+    justify-content: center;
+  }
+}
+
+[data-dark="true"] .careerFlight {
+  --draft-ink: #c5d8ec;
+  --draft-edge: #2c4667;
+  --draft-face: #172536;
+  --draft-shadow: #0108178a;
+  --draft-accent: #549eff;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .draftStage {
+    animation: draftAssemble 0.46s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+  .draftTrace {
+    animation: draftRoute 0.68s ease-out both;
+  }
+  .draftNeedle {
+    animation: draftOrient 1.1s 0.12s cubic-bezier(0.2, 0.72, 0.3, 1) backwards;
+  }
+  .draftBar {
+    transform-box: fill-box;
+    transform-origin: center bottom;
+    animation: draftRaise 0.52s 0.28s ease-out backwards;
+  }
+}
+@keyframes draftAssemble {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+}
+@keyframes draftRoute {
+  from {
+    stroke-dasharray: 0 1;
+  }
+  to {
+    stroke-dasharray: 1 1;
+  }
+}
+@keyframes draftOrient {
+  0% {
+    transform: rotate(-95deg);
+  }
+  55% {
+    transform: rotate(14deg);
+  }
+  78% {
+    transform: rotate(-4deg);
+  }
+}
+@keyframes draftRaise {
+  from {
+    transform: scaleY(0.4);
+  }
+}
+
+.careerFlight .draftShort {
+  display: none;
+}
+@media (max-width: 450px), (min-width: 801px) and (max-width: 1100px) {
+  .careerFlight .draftShort {
+    display: inline;
+    font-size: 18px;
+  }
+  .careerFlight .draftFull {
+    display: none;
+  }
+}
+
+.draftGuide,.draftBeacon {opacity:0}
+@media(prefers-reduced-motion:no-preference) {
+  .draftBeacon {
+    transform-box:fill-box;transform-origin:center;
+    animation:draftPing .75s .38s ease-out backwards;
+  }
+  .careerFlight g:nth-child(2) > .draftBeacon {animation-delay:.68s}
+  @keyframes draftPing {from{opacity:.85;scale:.5}to{opacity:0;scale:2}}
+  @media(hover:hover) and (pointer:fine){
+    .draftStage {pointer-events:visiblePainted}
+    .draftModel,.draftGuide,.draftStage ~ text {transition:translate .28s cubic-bezier(.2,.8,.22,1),opacity .2s,fill .2s}
+    .draftStage:hover .draftModel {translate:0 -5px}
+    .draftStage:hover + .draftGuide {opacity:1}
+    .draftStage:hover ~ text {fill:var(--guide-on,var(--accent-text))}
+  }
+}

@@ -11,7 +11,7 @@
   font-size: 14px;
   line-height: 1.5;
   letter-spacing: -0.01em;
-  background: white;
+  background: var(--surface);
   color: var(--muted);
   box-shadow: 0 8px 32px #16162612;
   border: 1px solid var(--line);
@@ -22,7 +22,7 @@
 }
 .peek b {
   display: block;
-  color: #17181b;
+  color: var(--text);
   margin-bottom: 5px;
 }
 @media (hover: hover) {
@@ -92,14 +92,16 @@
   }
   @media (hover: hover) and (pointer: fine) {
     .grid > a {
+      isolation: isolate;
       position: relative;
       overflow: hidden;
     }
     .grid > a:before {
       content: "";
+      z-index: -1;
       position: absolute;
       inset: 0;
-      background: #6051f309;
+      background: var(--accent-soft);
       pointer-events: none;
       opacity: 0;
     }

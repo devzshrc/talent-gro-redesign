@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-export function usePageMotion(organization: boolean) {
+export function usePageMotion(organization: boolean, profile: string) {
   const ref = useRef<HTMLElement>(null);
   useEffect(() => {
     const main = ref.current!;
@@ -92,6 +92,6 @@ export function usePageMotion(organization: boolean) {
       document.documentElement.removeEventListener("pointerleave", leave);
       motion.removeEventListener("change", setup);
     };
-  }, [organization]);
+  }, [organization, profile]);
   return ref;
 }

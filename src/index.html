@@ -3,8 +3,15 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Opt in before the browser loads the bundled stylesheet. -->
+    <style>
+      @media (prefers-reduced-motion: no-preference) {
+        @view-transition { navigation: auto; }
+      }
+    </style>
     <link rel="icon" type="image/svg+xml" href="./logo.svg" />
-    <title>TalentGro Global | From Career Clarity to Real-World Readiness</title>
+    <meta name="description" content="Compare study paths and career options. Find out how schools can arrange teacher workshops and colleges can arrange vocational training and internships." />
+    <title>TalentGro Global | Career guidance and practical skills</title>
     <script type="module" src="./frontend.tsx" async></script>
   </head>
   <body>

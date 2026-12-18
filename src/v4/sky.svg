@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" preserveAspectRatio="none">
+<defs><linearGradient id="sky" x2=".25" y2="1"><stop stop-color="#8edbf3"/><stop offset=".75" stop-color="#e9fafa"/><stop offset="1" stop-color="#cbdf78"/></linearGradient>
+<filter id="paper"><feTurbulence type="fractalNoise" baseFrequency=".22 .33" numOctaves="4" seed="5"/></filter>
+<filter id="paint"><feTurbulence baseFrequency=".009" numOctaves="5" result="noise"/><feDisplacementMap in="SourceGraphic" in2="noise" scale="46"/><feGaussianBlur stdDeviation="4"/></filter></defs>
+<rect width="1200" height="800" fill="url(#sky)"/>
+<g filter="url(#paint)">
+<path fill="#fff" opacity=".72" d="M-50 412Q52 290 131 331 197 142 403 350 667 342 800 267 958 124 995 227 1091 18 1280 70V650H-50Z"/>
+<path fill="#cce9ac" d="M-80 541Q352 600 722 460T1290 458V860H-80"/>
+<path fill="#acd989" d="M-70 471Q395 415 1260 712V870H-70Z"/>
+<path fill="#68b684" d="M-90 814Q453 740 1280 541V860H-90Z"/></g>
+<rect width="100%" height="100%" filter="url(#paper)" opacity=".29" style="mix-blend-mode:multiply"/></svg>

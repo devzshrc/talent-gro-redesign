@@ -34,11 +34,11 @@ main .stage .window {
 }
 main .stage {
   background:
-    radial-gradient(ellipse at 9% 88%, #e9e6fa88, transparent 38%), #f4f4f6;
+    radial-gradient(ellipse at 9% 88%, var(--accent-soft), transparent 38%), var(--surface-subtle);
 }
 main.org .stage {
   background:
-    radial-gradient(ellipse at 9% 88%, #deeefe88, transparent 38%), #f4f4f6;
+    radial-gradient(ellipse at 9% 88%, var(--surface-hover), transparent 38%), var(--surface-subtle);
 }
 main > section:not(.end)::before {
   height: 9px;
@@ -51,14 +51,6 @@ main > section:not(.end)::before {
     repeating-linear-gradient(90deg, var(--guide) 0 5px, transparent 5px 10px)
       center/100% 1px no-repeat;
   width: calc(var(--page-width) + 2 * var(--gutter) + 8px);
-}
-main .partners {
-  margin-top: 84px;
-  --section-half-gap: 42px;
-}
-main .partners + section {
-  margin-top: 84px;
-  --section-half-gap: 42px;
 }
 main .end .routeArt span:nth-of-type(4) {
   left: 83%;
@@ -77,24 +69,6 @@ main .end .routeArt span:nth-of-type(5) .friend {
   rotate: -12deg;
 }
 @media (min-width: 1050px) {
-  .hero h1 {
-    font-size: clamp(46px, 4.12vw, 66px);
-    letter-spacing: -0.065em;
-  }
-  main #our-solutions .grid {
-    grid-template-columns: repeat(12, 1fr);
-  }
-  #our-solutions .grid > a {
-    grid-column: span 4;
-  }
-  #our-solutions .grid > a:first-child,
-  #our-solutions .grid > a:last-child {
-    grid-column: span 5;
-  }
-  #our-solutions .grid > a:nth-child(2),
-  #our-solutions .grid > a:nth-child(5) {
-    grid-column: span 3;
-  }
   #companies .grid > a {
     display: grid;
     grid-template-columns: 40% 1fr;
@@ -111,7 +85,6 @@ main .end .routeArt span:nth-of-type(5) .friend {
   }
 }
 @media (max-width: 680px) {
-  main .partners,
   main .partners + section {
     margin-top: 68px;
     --section-half-gap: 34px;
@@ -145,10 +118,6 @@ main .end .routeArt span:nth-of-type(5) .friend {
   .grid a:nth-child(3n).arrived .solutionArt {
     animation-delay: 0.2s;
   }
-  .choreographed .album.arrived .print:not(.cover) {
-    animation: unpack 0.4s var(--settle) backwards;
-  }
-
   .choreographed .end.arrived .routeArt span {
     animation: cheer 0.4s var(--settle);
   }
@@ -182,11 +151,6 @@ main .end .routeArt span:nth-of-type(5) .friend {
     from {
       opacity: 0.2;
       transform: translateY(8px);
-    }
-  }
-  @keyframes unpack {
-    from {
-      transform: rotate(0deg);
     }
   }
   @keyframes cheer {

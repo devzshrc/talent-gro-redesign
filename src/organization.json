@@ -1,163 +1,214 @@
 {
   "tabs": [
-    "Schools (K-12)",
+    "Schools",
     "Colleges & Universities",
-    "Corporate & Enterprises",
-    "Government Initiatives"
+    "Employers",
+    "Government"
   ],
   "faq": [
     [
       [
-        "Will this help us meet NEP 2020 and PARAKH requirements for the Holistic Progress Card?",
-        "Yes. Our digital HPC follows CBSE, NCERT and PARAKH guidelines and includes self, peer, teacher and parent assessments, so your teachers do not have to design it themselves."
+        "How can teachers record progress?",
+        "The Basic and Excellence plans include Holistic Progress Cards for every class, with views for teachers, students and parents."
       ],
       [
-        "Will your programs work for every class in our school?",
-        "Yes, from Nursery to Class 12. The earlier classes focus on foundational skills, while Classes 9 to 12 also include aptitude profiling and stream selection guidance."
+        "What does the Excellence Plan include?",
+        "The Excellence Plan includes the Basic plan’s progress cards, AI tools and TG Career SPACE for students."
       ],
       [
-        "Will our teachers get training that is actually certified and useful?",
-        "Yes. We conduct certified workshops on teaching methods, assessment and the use of AI in the classroom, all topics teachers use in their daily work."
+        "How can we identify student strengths?",
+        "Use career assessments and visual reports to guide conversations about study and career choices."
       ],
       [
-        "What does it take for our school to get started, and is there any commitment?",
-        "It starts with a free call with our team, with no obligation. We will then share a plan that fits your academic calendar."
+        "How can students explore careers?",
+        "Students can discuss career choices with a counsellor using their assessment reports."
+      ],
+      [
+        "What can educators practise?",
+        "Work with TalentGro on teaching methods, digital literacy and AI tools for educators."
+      ],
+      [
+        "How can students learn digital skills?",
+        "Schools can arrange sessions on digital literacy and AI tools."
       ]
     ],
     [
       [
-        "Who is TalentGro, and what does an MoU with you involve?",
-        "TalentGro Global is a registered company with 50+ MoUs signed. After your enquiry, we prepare an MoU tailored to what you need, such as courses or internships."
+        "How can we support placements?",
+        "Plan skills training, live internship projects and placement preparation with TalentGro."
       ],
       [
-        "Will your courses count towards our students’ credits under NEP 2020?",
-        "Yes. Our vocational courses follow the NHEQF and NEP 2020 credit guidelines, so they can be counted towards your semester credits."
+        "Which skills can students practise?",
+        "Choose technical and communication training around student needs. Topics include AI tools, office automation and productivity."
       ],
       [
-        "Are the virtual internships real work, with real oversight?",
-        "Yes. Students work on real industry problems with the support of mentors and weekly reviews, and receive a certificate on completion."
+        "How can I apply for an internship?",
+        "Apply directly for online, hybrid or in-person work with a mentor. Check which formats your college accepts for credit."
       ],
       [
-        "Will the programs clash with our semester or placement season?",
-        "No. We plan around your semester and placement dates, and deliver programs on campus, online or in a hybrid format."
+        "What can educators practise?",
+        "Work with TalentGro on teaching methods, digital literacy and AI tools for educators."
+      ],
+      [
+        "How can we identify student strengths?",
+        "Use career assessments and visual reports to guide conversations about study and career choices."
+      ],
+      [
+        "How can students explore careers?",
+        "Students can discuss career choices with a counsellor using their assessment reports."
+      ],
+      [
+        "How do I develop a business idea?",
+        "Research a customer problem, build a prototype and prepare an investor pitch."
+      ],
+      [
+        "Who has completed a TalentGro program?",
+        "Browse profiles of learners who completed TalentGro internships or courses."
       ]
     ],
     [
       [
-        "Will the training fit our industry and our team’s level, or is it one-size-fits-all?",
-        "It is designed for your team. We build the training around your tools and goals, covering topics from AI at work to leadership."
+        "How can we develop managers?",
+        "Choose individual leadership coaching or team workshops on communication and conflict resolution."
       ],
       [
-        "Can you send us candidates we can trust to perform?",
-        "Yes. We introduce pre-assessed candidates from our campus network, shortlisted by skill and aptitude before you meet them."
+        "Which digital skills can teams learn?",
+        "Explore AI readiness, digital skills and training tailored to your team."
       ],
       [
-        "How much will the training disrupt our team’s working hours?",
-        "As little as you need. You can choose live online workshops, on-site bootcamps or self-paced modules."
-      ],
-      [
-        "What is the first step, and what will you need from us?",
-        "Send us an enquiry. We will study your team’s skill gaps first and then build the program around them."
+        "Can we design training for our business?",
+        "Work with TalentGro to plan training around your organization’s needs."
       ]
     ],
     [
       [
-        "Can our department engage TalentGro through tenders or MoUs?",
-        "Yes. TalentGro meets the compliance criteria for public-sector skilling, testing and staffing engagements."
+        "Can our institution arrange a workshop?",
+        "Ask TalentGro about faculty workshops for your public institution."
       ],
       [
-        "Can your platform handle assessments across an entire state?",
-        "Yes. Our platform can support tens of thousands of candidates at the same time, with proctoring and multiple languages."
-      ],
-      [
-        "How do we know the contract staff you supply can be trusted?",
-        "Every person is screened. We supply technical, office and field staff, all of whom undergo background checks."
-      ],
-      [
-        "Will we have records that stand up to an audit?",
-        "Yes. You receive a live dashboard, attendance records, geotagged photos, feedback scores and completion certificates."
+        "Can we request skills training?",
+        "Share your institution’s needs and ask which student programs fit."
       ]
     ]
   ],
   "programs": [
     [
       "Schools",
-      "Digital Holistic Progress Cards, skill mapping and career guidance.",
+      "Plan a teacher workshop with a TalentGro mentor.",
       "Explore",
       "/schools"
     ],
     [
       "Colleges",
-      "Skill courses, internships and campus placement drives.",
+      "Arrange vocational training, internships and faculty development.",
       "Explore",
       "/colleges"
     ],
     [
       "Universities",
-      "NEP 2020 vocational credits, new courses and MoUs.",
+      "Plan technical and communication training for students.",
       "Explore",
       "/universities"
     ],
     [
-      "Leadership Programs",
-      "Coaching that helps managers lead teams and make better decisions.",
-      "Learn More",
+      "Leadership programs",
+      "Choose individual leadership coaching or team workshops on communication and conflict resolution.",
+      "Discuss leadership",
+      "/leadership-training"
+    ],
+    [
+      "Staff training",
+      "Explore AI readiness, digital skills and training tailored to your team.",
+      "Discuss staff training",
+      "/staff-upskilling"
+    ],
+    [
+      "Corporate training",
+      "Work with TalentGro to plan training around your organization’s needs.",
+      "Discuss a program",
       "/corporates"
     ],
     [
-      "AI Training for Teams",
-      "Hands-on AI tools that help your team work faster every day.",
-      "Learn More",
-      "/corporates"
+      "Teacher training enquiry",
+      "Ask TalentGro about faculty workshops for your public institution.",
+      "Contact TalentGro",
+      "/government-teachers"
     ],
     [
-      "Custom Training",
-      "Skill programs built around your business goals and daily work.",
-      "Learn More",
-      "/corporates"
-    ],
-    [
-      "Hiring & Assessment",
-      "AI skill tests and access to pre-screened candidates.",
-      "Learn More",
-      "/corporates"
-    ],
-    [
-      "Educational Services",
-      "Assessments, skill courses and AI literacy for state institutions.",
-      "Explore",
-      "/government"
-    ],
-    [
-      "Manpower & Recruitment",
-      "Screened contract staff and technical teams, placed quickly.",
-      "Explore",
-      "/government"
-    ],
-    [
-      "Awareness Campaigns",
-      "Student-led drives on youth welfare, mental health and local issues.",
-      "Explore",
-      "/government"
+      "Student training enquiry",
+      "Share your institution’s needs and ask which student programs fit.",
+      "Contact TalentGro",
+      "/government-skilling"
     ]
   ],
   "footer": [
-    ["For Schools", "/schools"],
-    ["For Colleges", "/colleges"],
-    ["For Universities", "/universities"],
-    ["Corporate Training", "/corporates"],
-    ["Government", "/government"],
-    ["Collaborations", "/collaborations"],
-    ["All Solutions", "/organizations#education-solutions"],
-    ["Blog", "/blog"],
-    ["Podcast", "/podcast"],
-    ["News & Media", "/news"],
-    ["Growth Stories", "/growth-stories"],
-    ["Gallery", "/gallery"],
-    ["About Us", "/about-us"],
-    ["Verified Credentials", "/verified-credentials"],
-    ["Contact Us", "/contact-us"],
-    ["Join as a Mentor", "/join-as-mentor"],
-    ["For Individuals", "/"]
+    [
+      "For Schools",
+      "/schools"
+    ],
+    [
+      "For Colleges",
+      "/colleges"
+    ],
+    [
+      "For Universities",
+      "/universities"
+    ],
+    [
+      "Corporate training",
+      "/corporates"
+    ],
+    [
+      "Government",
+      "/government"
+    ],
+    [
+      "Collaborations",
+      "/collaborations"
+    ],
+    [
+      "All Solutions",
+      "/organizations#education-solutions"
+    ],
+    [
+      "Blog",
+      "/blog"
+    ],
+    [
+      "Podcast",
+      "/podcast"
+    ],
+    [
+      "News & Media",
+      "/news"
+    ],
+    [
+      "Growth Stories",
+      "/growth-stories"
+    ],
+    [
+      "Gallery",
+      "/gallery"
+    ],
+    [
+      "About Us",
+      "/about-us"
+    ],
+    [
+      "Verified Credentials",
+      "/verified-credentials"
+    ],
+    [
+      "Contact Us",
+      "/contact-us"
+    ],
+    [
+      "Join as a Mentor",
+      "/join-as-mentor"
+    ],
+    [
+      "For Individuals",
+      "/"
+    ]
   ]
 }
