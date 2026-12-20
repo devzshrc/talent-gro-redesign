@@ -1,0 +1,201 @@
+.tg3[data-study="true"] {
+  --accent-solid: #b64310;
+  --accent: #a73c10;
+  --study-paper: radial-gradient(#a3522020 1px, transparent 1.2px) center / 10px 10px, #fff8ef;
+}
+.tg3[data-study="true"] .tg-track,
+.tg3[data-study="true"] .tg-track .tg-stage {
+  background: var(--study-paper);
+  color: #241f1b;
+}
+.tg3[data-study="true"] .tg-stage p {
+  color: #625448;
+}
+.tg3[data-study="true"] .study-preview .tg-world {
+  background-color: #fff5e7;
+}
+.study-marks svg {
+  position: absolute;
+  width: clamp(42px, 5vw, 82px);
+  height: auto;
+  color: #452815;
+  stroke-width: 1.45;
+  fill: #ffc183;
+  filter: drop-shadow(0 0 2px white) drop-shadow(0 3px 0 white);
+  pointer-events: none;
+}
+.study-marks svg:first-child {
+  left: 8%;
+  top: 18%;
+  transform: rotate(12deg);
+}
+.study-marks svg:last-child {
+  right: 8%;
+  top: 34%;
+  transform: rotate(-10deg);
+}
+.tg3[data-study="true"] :is(.tg-sheet, .tg-result) {
+  background: var(--study-paper);
+}
+.tg3[data-study="true"] .tg-end {
+  background: #271f1a;
+}
+.tg3[data-study="true"] :is(.tg-voices, .tg-faq, .tg-end) {
+  border-top: 6px solid;
+  border-image: linear-gradient(90deg, #f48b50 20%, #ffbc81 20% 40%, #ffd994 40% 60%, #f8ac97 60% 80%, #ffdbbf 80%) 1;
+}
+@media (hover: hover) {
+  .tg3[data-study="true"] .tg-stage .tg-copy a:hover {
+    background: #913409;
+  }
+  .tg3[data-study="true"] .study-options a:hover {
+    color: var(--accent);
+  }
+}
+@media (max-width: 680px) {
+  .study-marks svg {
+    width: 32px;
+  }
+  .study-marks svg:first-child {
+    top: 2%;
+    left: 5%;
+  }
+  .study-marks svg:last-child {
+    top: 2%;
+    right: 5%;
+  }
+}
+.tg3[data-study="true"] .tg-track .tg-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: auto;
+  padding: clamp(60px, 8svh, 96px) 0 0;
+  gap: clamp(44px, 7svh, 88px);
+  top: min(0px, calc(100svh - var(--stage-height, 880px)));
+}
+.tg3[data-study="true"] .tg-stage .tg-copy {
+  padding: 0;
+  margin: 0;
+}
+.tg3[data-study="true"] .tg-stage h1,
+.tg3[data-study="true"] .tg-stage h1 em {
+  font: 560 min(6.6vw, 108px)/1 Geist, sans-serif;
+  letter-spacing: -.052em;
+  color: inherit;
+}
+.tg3[data-study="true"] .tg-stage p {
+  max-width: min(68vw, 44ch);
+  margin: 22px auto 28px;
+}
+.tg3[data-study="true"] .tg-stage .tg-copy a {
+  background: var(--accent-solid);
+  color: white;
+  padding: 15px 24px;
+  border-radius: 10px;
+  font-size: 16px;
+  gap: 16px;
+}
+.tg3[data-study="true"] .wl-hero-tracks {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.tg3[data-study="true"] .wl-hero-tracks svg {
+  position: absolute;
+  top: 0;
+  width: 17%;
+  height: 100%;
+}
+.tg3[data-study="true"] .wl-track-left {left: 0}
+.tg3[data-study="true"] .wl-track-right {right: 0}
+.tg3[data-study="true"] .wl-hero-tracks [stroke]:not([stroke="#262521"],[stroke="#fff"]) {stroke: #ffb47c}
+.tg3[data-study="true"] .wl-hero-tracks [stroke="#a184fa"] {stroke: #ffe0ac}
+.tg3[data-study="true"] .wl-hero-tracks [stroke="#f9720d"] {stroke: #f58649}
+.tg3[data-study="true"] .wl-hero-tracks [fill="#63f6b5"] {fill: #ffda91}
+.tg3[data-study="true"] .wl-dash {stroke: #553520}
+.study-marks {position: absolute; inset: 0; pointer-events: none}
+.study-preview {
+  position: relative;
+  width: min(76%, 1060px);
+  display: grid;
+  grid-template-columns: 45% 55%;
+  border-radius: 18px 18px 0 0;
+  overflow: hidden;
+  background: white;
+  border: 1px solid #302922;
+  box-shadow: 0 0 0 7px #ffffffaa, 0 16px 44px #6b361423;
+}
+.study-title, .study-options a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 18px 5%;
+}
+.study-title {grid-column: 1/-1; background: #29251f; color: white}
+.study-title span {color: #ffd3aa}
+.study-options {align-self: center; padding: 7%}
+.study-options a {text-align: left; font-weight: 550}
+.study-options a + a {border-top: 1px solid #e6ddd5}
+.study-options svg {flex: none}
+.study-preview .tg-world {height: clamp(260px, 24vw, 360px); align-self: center}
+.tg3[data-study="true"] .tg-guide {padding-top: 76px}
+.tg3[data-study="true"] .tg-articles {grid-template-columns: repeat(3,minmax(0,1fr)); overflow-wrap: anywhere}
+@media(max-width: 900px) {
+  .tg3[data-study="true"] .tg-articles {grid-template-columns: 1fr}
+  .study-preview {width: 88%}
+}
+@media(max-width: 680px) {
+  .tg3[data-study="true"] .tg-track .tg-stage {position: relative; top: 0}
+  .tg3[data-study="true"] .tg-track::after {height: 0}
+  .tg3[data-study="true"] .tg-stage h1,
+  .tg3[data-study="true"] .tg-stage h1 em {font-size: 9vw}
+  .tg3[data-study="true"] .wl-hero-tracks svg {top: 35%; width: 22%}
+  .study-preview {grid-template-columns: 100%}
+  .study-preview .tg-world {grid-row: 2; height: 210px}
+  .study-title {font-size: 13px}
+  .study-options {padding: 0 4%}
+}
+.tg3[data-study="true"] .tg-bar {
+  width: min(94%, 1440px);
+  margin-inline: auto;
+  gap: clamp(8px, 1.2vw, 20px);
+  height: auto;
+  min-height: 76px;
+}
+.tg3[data-study="true"] .tg-links {
+  gap: 1.2vw;
+  white-space: nowrap;
+}
+.tg3[data-study="true"] .audienceSwitch {background: #fae9da}
+.tg3[data-study="true"] :is(.wl-nav-search, .wl-mega-trigger) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 40px;
+}
+.tg3[data-study="true"] .wl-nav-search kbd {font-size: 12px; color: #705947}
+@media(max-width: 1240px) {
+  .tg3[data-study="true"] .wl-nav-search :is(span,kbd) {display: none}
+  .tg3[data-study="true"] .wl-nav-search {width: 36px}
+  .tg3[data-study="true"] .tg-bar {font-size: 14px}
+  .tg3[data-study="true"] .audienceSwitch a {padding-inline: 8px}
+}
+@media(max-width: 900px) {
+  .tg3[data-study="true"] .tg-bar {padding: 10px 0}
+  .tg3[data-study="true"] .tg-bar .audienceBar {position: static; margin: 0}
+}
+@media(max-width: 480px) {
+  .tg3[data-study="true"] .tg-bar .tg-logo {font-size: 20px}
+  .tg3[data-study="true"] .tg-bar .tg-action {padding-inline: 10px; font-size: 13px}
+  .tg3[data-study="true"] .tg-bar {gap: 5px}
+}
+.tg3[data-study="true"] > header {
+  display: block;
+  width: 100%;
+  height: auto;
+  padding: 0;
+  background: white;
+}

@@ -79,7 +79,7 @@ for (const { file, title } of routes) {
 }
 
 // Keep direct links in their own edition.
-for (const edition of ["v2", "v3", "v4"]) {
+for (const edition of ["v2", "v3", "v4", "v5"]) {
   const entry = path.join(outdir, edition + ".html");
   const alternate = await Bun.file(entry).text();
   await Bun.write(path.join(outdir, edition, "index.html"), alternate);

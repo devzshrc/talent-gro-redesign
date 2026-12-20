@@ -1,0 +1,329 @@
+.tg3[data-signal="true"] {
+  &
+    :is(.directory, .byline, .tg-copy, .tg-guide)
+    :is(a, button):is(:hover, :focus-visible),
+  & .directory :is(.enquire, .recordGrid p) a {
+    text-decoration: none;
+  }
+  & .directory :is(.enquire, .recordGrid p) a {
+    font-weight: 600;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .wl-mega-panel {
+      transition: none;
+    }
+  }
+  /* Selection moves inside its own list, without moving the label or hit area. */
+  .wl-cmd-list {
+    position: relative;
+    overscroll-behavior: contain;
+  }
+  .wl-cmd-item {
+    position: relative;
+    isolation: isolate;
+  }
+  .wl-cmd-item.is-active {
+    background: transparent;
+  }
+  .wl-cmd-item.is-active::before {
+    content: "";
+    position: absolute;
+    inset: 1px 0;
+    border-radius: 9px;
+    background: var(--paper);
+    z-index: -1;
+  }
+  .wl-cmd-item.is-active .wl-cmd-arrow {
+    color: var(--accent-text);
+    transform: translate(2px, -2px);
+  }
+  .wl-cmd-input-row input {
+    min-width: 0;
+  }
+  & .wl-search-box input:focus-visible,
+  & .wl-cmd-input-row input:focus-visible {
+    outline: none;
+  }
+  .wl-cmd-input-row:has(input:focus-visible) {
+    background: #f7f7f5;
+  }
+  .wl-cmd-box:has(input:focus-visible) {
+    outline: 2px solid #656560;
+    outline-offset: 2px;
+  }
+  .wl-cmd-input-row:focus-within > svg,
+  .wl-search-box:focus-within > svg {
+    color: var(--accent-text);
+  }
+  .wl-cmd-box {
+    display: flex;
+    flex-direction: column;
+    max-height: 100%;
+    min-height: 0;
+  }
+  .wl-quick-modal {
+    overflow-y: auto;
+    max-height: 100%;
+    overscroll-behavior: contain;
+  }
+  .wl-cmd-backdrop {
+    height: 100dvh;
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
+  .wl-cmd-list {
+    min-height: 0;
+  }
+  .wl-cmd-input-row,
+  .wl-cmd-footer {
+    flex: none;
+  }
+  .wl-cmd-esc {
+    display: inline-grid;
+    place-items: center;
+    min-width: 32px;
+    min-height: 30px;
+  }
+  & .wl-cmd-esc svg {
+    display: none;
+  }
+  .wl-mega-panel {
+    transform-origin: center top;
+    max-height: calc(100dvh - 135px);
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
+  @media (max-width: 1060px) {
+    & .tg-links[data-open="true"] {
+      max-height: calc(100dvh - 170px);
+      overflow: auto;
+      overscroll-behavior: contain;
+    }
+    .wl-mega-panel {
+      position: static;
+      max-height: none;
+      width: 100%;
+      transform-origin: top left;
+    }
+  }
+  @media (max-width: 680px) {
+    .wl-cmd-backdrop {
+      padding: 14px 10px;
+    }
+    .wl-cmd-input-row {
+      gap: 7px;
+      padding: 8px 12px;
+    }
+    .wl-cmd-input-row input {
+      font-size: 16px;
+    }
+    .wl-cmd-esc {
+      min-height: 40px;
+      min-width: 40px;
+    }
+    .wl-cmd-esc span {
+      display: none;
+    }
+    & .wl-cmd-esc svg {
+      display: block;
+    }
+    .wl-cmd-item {
+      gap: 8px;
+      padding: 10px 6px;
+    }
+    .wl-cmd-text small {
+      white-space: normal;
+      line-height: 1.35;
+      text-overflow: clip;
+      overflow: visible;
+    }
+    .wl-cmd-item .wl-pill-tag {
+      font-size: 11px;
+      padding-inline: 6px;
+    }
+    .wl-cmd-arrow,
+    .wl-cmd-footer > span {
+      display: none;
+    }
+    .wl-cmd-footer {
+      justify-content: end;
+    }
+    .wl-quick-body,
+    .wl-quick-head {
+      padding: 16px;
+    }
+    .wl-quick-close {
+      flex: none;
+    }
+    .wl-quick-enquiry textarea {
+      font-size: 16px;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .wl-cmd-item.is-active::before {
+      animation: wl-highlight-in 165ms var(--ease-smooth-out);
+    }
+    .wl-cmd-item.is-active .wl-custom-icon-box,
+    .wl-quick-enquiry-actions button svg,
+    .wl-table tr.is-selected .wl-custom-icon-box {
+      animation: wl-icon-in 200ms var(--ease-smooth-out);
+    }
+    .wl-selected-copy,
+    .wl-table tbody {
+      animation: wl-content-in 200ms var(--ease-smooth-out) backwards;
+    }
+
+    .tg-login[open] > div {
+      animation: wl-menu-in 200ms var(--ease-smooth-out);
+      transform-origin: top right;
+    }
+    .wl-search-box {
+      transition:
+        box-shadow 180ms ease,
+        border-color 180ms ease;
+    }
+    .wl-app-workspace-pill button,
+    .wl-mini-tab-bar button,
+    .wl-mock-tabs button,
+    .wl-compare-buttons button,
+    .wl-step-pills button,
+    .wl-faq-trigger {
+      transition:
+        background-color 160ms ease,
+        color 160ms ease,
+        scale 140ms var(--ease-smooth-out);
+    }
+    &
+      :is(
+        .wl-feature-links,
+        .wl-cell-action,
+        .wl-card-primary,
+        .wl-closing-actions,
+        .localLinks,
+        .wl-cmd-item,
+        .wl-faq-body
+      )
+      svg,
+    & :is(.wl-service-card, .wl-table, .wl-cmd-item) .wl-custom-icon-box,
+    & .localMedia img {
+      transition:
+        transform 220ms var(--ease-smooth-out),
+        color 150ms ease;
+    }
+    &
+      :is(
+        .wl-cmd-esc,
+        .wl-quick-close,
+        .wl-mini-secondary,
+        .wl-mini-cta,
+        .wl-show-more,
+        .wl-card-ghost,
+        .localFilters button,
+        .directory .btn
+      ) {
+      transition:
+        scale 160ms var(--ease-smooth-out),
+        background-color 170ms ease,
+        color 170ms ease;
+    }
+    &
+      :is(
+        .wl-cmd-esc,
+        .wl-quick-close,
+        .wl-mini-secondary,
+        .wl-mini-cta,
+        .wl-show-more,
+        .wl-card-ghost,
+        .wl-mini-tab-bar button,
+        .wl-mock-tabs button,
+        .wl-compare-buttons button,
+        .wl-step-pills button,
+        .localFilters button,
+        .directory .btn
+      ):active {
+      scale: 0.97;
+    }
+    @media (max-width: 1060px) {
+      & .tg-links[data-open="true"] {
+        animation: wl-menu-in 220ms var(--ease-smooth-out);
+        transform-origin: top right;
+      }
+    }
+    @media (hover: hover) and (pointer: fine) {
+      &
+        :is(.wl-cell-action, .wl-closing-actions, .wl-faq-body, .localLinks)
+        a:hover
+        svg,
+      & .wl-card-primary:hover svg {
+        transform: translate(2px, -1px);
+      }
+      & :is(.wl-service-card, tr):hover .wl-custom-icon-box {
+        transform: translateY(-2px) rotate(-4deg);
+      }
+      .wl-faq-trigger:hover {
+        color: var(--accent-text);
+      }
+      & .localMedia a:hover img {
+        transform: scale(1.025);
+      }
+    }
+    @supports (animation-timeline: view()) {
+      .wl-feature-visual .wl-mock-card,
+      .wl-bento-ui,
+      .wl-quote-card,
+      & .localSketch {
+        animation: wl-preview-in linear both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 68%;
+      }
+    }
+  }
+}
+
+@keyframes wl-highlight-in {
+  from {
+    transform: translateY(var(--selection-y, 0));
+    opacity: 0.45;
+  }
+}
+@keyframes wl-content-in {
+  from {
+    opacity: 0.35;
+    translate: 0 5px;
+  }
+}
+@keyframes wl-icon-in {
+  from {
+    scale: 0.82;
+    opacity: 0.5;
+  }
+}
+@keyframes wl-menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-5px) scale(0.98);
+  }
+}
+@keyframes wl-preview-in {
+  from {
+    translate: 0 16px;
+    opacity: 0.64;
+  }
+  to {
+    translate: 0 0;
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .tg3 .wl-nav-shell {
+    view-transition-name: talentgro-nav;
+  }
+  ::view-transition-group(talentgro-nav) {
+    z-index: 50;
+    animation-duration: 210ms;
+  }
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 210ms;
+  }
+}

@@ -356,13 +356,13 @@
 /* A hinged roof and upright paper figures share one vanishing point. */
 .rooftop {
 
-  --pitch:calc(29deg + 60deg * var(--descent));
+  --pitch:calc(48deg + 32deg * var(--descent));
   --tile:#f8edda;
   --grout:#b797703d;
   container-type:inline-size;
 }
 [data-org=true] .rooftop {--tile:#edf2f8;--grout:#486a9036}
-.roof-plane {position:relative;perspective:62cqw;perspective-origin:50% 100%}
+.roof-plane {position:relative;perspective:78cqw;perspective-origin:50% 100%}
 .roof-tiles,.rooftop-cast {
   transform-origin:center bottom;
   transform:rotateX(var(--pitch));
@@ -392,26 +392,26 @@
 .rooftop .tg-ridge {transform:translateY(calc(-14% * var(--descent)))}
 .rooftop .tg-town {transform:translateY(calc(-4% * var(--descent)))}
 .rooftop .tg-campus {transform-origin:50% 100%;transform:scale(calc(1.05 + .04 * var(--descent)))}
-.rooftop .terrace {position:relative;transform-origin:50% 0;transform:perspective(85cqw) rotateX(calc(-61deg + 61deg * var(--descent)))}
+.rooftop .terrace {position:relative;transform-origin:50% 0;transform:scaleY(calc(.88 + .12 * var(--descent)))}
 @media(prefers-reduced-motion:no-preference) {
   .tg-track::after {content:"";display:block;height:clamp(300px,65svh,740px)}
   .tg-track .tg-hero {position:sticky;top:var(--pin-top,0);--descent:0}
-  .tg-track .tg-copy {transform:translateY(calc(-2svh * var(--descent))) scale(calc(1 - .16 * var(--descent)))}
+  .tg-track .tg-copy {transform:translateY(calc(-2svh * var(--descent))) scale(calc(1 - .075 * var(--descent)))}
   .rooftop {transform-origin:50% 40%;transform:translateY(calc(-5% * var(--descent)))}
-  .roof-tiles,.rooftop .terrace {scale:calc(1 + .42 * var(--descent))}
+  .roof-tiles,.rooftop .terrace {scale:calc(1 + .11 * var(--descent))}
   .roof-plane {min-height:12cqw;display:flex;align-items:flex-end}
-  .rooftop .tg-campus {bottom:66%}
+  .rooftop .tg-campus {bottom:61%}
   .rooftop .tg-town {clip-path:inset(0) view-box}
   .rooftop .terrace {width:112%;margin-inline:-6%}
   @media(max-width:680px) {
-    .tg-track::after {height:clamp(260px,48svh,440px)}
+    .tg-track::after {height:clamp(160px,30svh,340px)}
     .tg-track .tg-copy {transform:scale(calc(1 - .1 * var(--descent)))}
-    .rooftop {transform:none;margin-top:clamp(112px,19svh,190px)}
-    .roof-tiles,.rooftop .terrace {scale:calc(1 + .31 * var(--descent))}
+    .rooftop {transform:none;margin-top:clamp(144px,24svh,235px)}
+    .roof-tiles,.rooftop .terrace {scale:calc(1 + .09 * var(--descent))}
   }
 }
 @media(prefers-reduced-motion:reduce) {
-  .rooftop {--descent:1}
+  .rooftop {--descent:.45}
 }
 @media(max-width:680px) {
   .rooftop-cast{width:94vw}
@@ -541,3 +541,78 @@
 }
 .tg3 .tg-item button,.tg3 .tg-faq summary {padding-right:6px}
 .tg3 .tg-item button svg,.tg3 .tg-faq summary svg {width:20px;height:20px}
+
+@font-face {
+  font-family: Gellix;
+  src: url("./gellix.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Navbar Geist";
+  src: url("./geist.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+.tg3[data-org] { --display: Gellix, sans-serif; font-family: var(--display) }
+.tg3[data-org] .tg-bar, .tg3 .tg-bar :is(a,button,summary,span) {font-family:"Navbar Geist",sans-serif}
+.tg3[data-org] .tg-copy h1, .tg3[data-org] .tg-copy h1 em {
+  font-family:Gellix,sans-serif;
+  font-style:normal;
+  font-weight:650;
+  letter-spacing:-.043em;
+  line-height:.99;
+}
+.tg3[data-org] .tg-copy p {font-weight:500;line-height:1.4}
+.rooftop .terrace {mask-image:linear-gradient(#000 36%,transparent 99%);margin-top:-1px}
+.rooftop-cast > div::before {
+  content:"";
+  position:absolute;
+  inset:auto -20% -5% 8%;
+  height:21%;
+  background:radial-gradient(ellipse,#49301f45,transparent 68%);
+  transform:skewX(40deg);
+  z-index:-1;
+}
+.roof-tiles {box-shadow:inset 0 1cqw 3cqw #ac85541c, inset 0 -4px #fff9}
+@media(max-width:680px){
+  .tg3[data-org] .tg-copy {padding-top:78px}
+  .rooftop-cast > div:is(:first-child,:last-child) {display:none}
+  .rooftop-cast > div {width:18%}
+  .rooftop-cast > div:nth-child(4) {width:24%}
+}
+
+.tg3 .tg-track .tg-stage {
+  display:grid;grid-template-rows:auto minmax(0,1fr);grid-template-columns:100%;
+  height:max(615px,calc(100svh - 78px));gap:0;top:0;
+  background:radial-gradient(ellipse at 50% 88%,#ffd29f,transparent 63%),#fffaf1;
+}
+.tg3 .tg-stage .tg-copy {transform:none;align-self:center}
+.tg-world {display:block;width:100%;height:100%;min-height:0;pointer-events:none}
+.tg3[data-org=true] .tg-track .tg-stage {
+  background:linear-gradient(125deg,#fff 10%,#edf4fa 60%,#c9dce9);
+  grid-template-columns:46% 54%;grid-template-rows:100%;text-align:left;
+  padding-inline:6% 2%;color:#132b45;
+}
+.tg3[data-org=true] .tg-stage .tg-copy {padding:0 0 8svh;margin:0}
+.tg3[data-org=true] .tg-stage h1 {font-size:clamp(38px,4.65vw,94px);line-height:1.06;font-weight:560}
+.tg3[data-org=true] .tg-stage p {margin:26px 0;max-width:34ch;color:#425872;text-wrap:pretty}
+.tg3[data-org=true] .tg-stage a {border-radius:6px}
+@media(prefers-reduced-motion:no-preference){
+  .tg3 .tg-track:after{height:90svh}
+}
+@media(max-width:800px){
+  .tg3[data-org=true] .tg-track .tg-stage {grid-template-columns:100%;grid-template-rows:auto minmax(0,1fr);padding:0}
+  .tg3[data-org=true] .tg-stage .tg-copy {padding:80px 6% 0}
+  .tg3[data-org=true] .tg-stage h1 {font-size:clamp(32px,9vw,62px)}
+  .tg3[data-org=true] .tg-stage p {margin:18px 0}
+}
+.tg-stage .tg-world:not([data-ready=true]) {
+  opacity:1;
+  background:center / contain no-repeat url("./study-model.webp");
+}
+.tg3[data-org=true] .tg-world:not([data-ready=true]) {background-image:url("./campus-model.webp")}
+@media(max-width:600px){
+  .tg-stage .tg-world:not([data-ready=true]) {background-image:url("./study-mobile.webp")}
+}
+.tg3 .tg-track:has([data-ready=fallback])::after {height:0}

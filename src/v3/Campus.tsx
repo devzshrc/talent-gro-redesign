@@ -256,11 +256,11 @@ export function ObjectArt({
     <svg aria-hidden="true" viewBox="0 0 120 120" className="tg-object">
       <defs>
         {character && (
-          <linearGradient id={id + "glaze"} x2=".9" y2=".35">
+          <radialGradient id={id + "glaze"} cx=".26" cy=".2" r=".85">
             <stop stopColor="white" stopOpacity=".4" />
             <stop offset=".48" stopColor="#fff" stopOpacity="0" />
-            <stop offset="1" stopColor="#372031" stopOpacity=".21" />
-          </linearGradient>
+            <stop offset="1" stopColor="#372031" stopOpacity=".36" />
+          </radialGradient>
         )}
         <pattern
           id={id}
@@ -273,7 +273,11 @@ export function ObjectArt({
           <path d="M0 0v3" stroke="currentColor" strokeWidth=".85" />
         </pattern>
       </defs>
+      {character && <g style={{filter:"brightness(.61) saturate(.85)"}}>
+        {[5, 3, 1].map(d => <use key={d} href={"#" + id + "face"} x={d} y={d * .65} />)}
+      </g>}
       <g
+        id={id + "face"}
         className="tg-print"
         fill="none"
         stroke="currentColor"
@@ -340,7 +344,7 @@ export function Campus({ org }: { org: boolean }) {
       frame = 0;
       if (!track || !hero) return;
       const t = Math.max(0, Math.min(1, (pinTop - track.getBoundingClientRect().top) / travel));
-      const target = reduced.matches ? 1 : t * t * (3 - 2 * t);
+      const target = reduced.matches ? 0.45 : t * (0.6 + t * (1.2 - 0.8 * t));
       // Follow wheel steps at the same rate on 60 Hz and high-refresh screens.
       const dt = Math.min(34, now - previousTime);
       previousTime = now;
@@ -364,7 +368,7 @@ export function Campus({ org }: { org: boolean }) {
     });
     const measure = () => {
       travel = Math.max(1, track.offsetHeight - hero.clientHeight);
-      pinTop = Math.min(0, window.innerHeight - hero.clientHeight + node.clientWidth * .12);
+      pinTop = Math.min(0, window.innerHeight - hero.clientHeight + node.clientWidth * .16);
       track.style.setProperty("--pin-top", pinTop + "px");
       schedule();
     };
@@ -409,7 +413,7 @@ export function Campus({ org }: { org: boolean }) {
             data-object={k}
             style={{
               "--order": i,
-              "--setback": [10, 43, 18, 4, 24, 46, 12][i],
+              "--setback": [9, 31, 15, 5, 16, 31, 9][i],
             } as React.CSSProperties}
           >
             <ObjectArt kind={k} character />
@@ -425,8 +429,16 @@ export function Campus({ org }: { org: boolean }) {
         strokeWidth="1.15"
       >
         <defs>
+          <linearGradient id="stone" x2="0" y2="1">
+            <stop stopColor="#fff9eb"/><stop offset=".14" stopColor="#dac6aa"/>
+            <stop offset=".22" stopColor="#fff6e2"/><stop offset="1" stopColor="#ede1ca"/>
+          </linearGradient>
+          <linearGradient id="glass" x2=".25" y2="1">
+            <stop stopColor="#254258"/><stop offset=".52" stopColor="#71969e"/>
+            <stop offset=".53" stopColor="#a4bfc0"/><stop offset="1" stopColor="#f5dfbe"/>
+          </linearGradient>
           <g id="arch">
-            <path d="M0 246V116a80 80 0 0 1 160 0v130" fill="#efebdf" />
+            <path d="M0 246V116a80 80 0 0 1 160 0v130" fill="#c9b99e" />
             <path d="M8 246V116a72 72 0 0 1 144 0v130M16 246V116a64 64 0 0 1 128 0v130" />
             {sequence(13).map((i) => (
               <path
@@ -435,7 +447,7 @@ export function Campus({ org }: { org: boolean }) {
                 transform={`rotate(${i * 15 - 90} 80 116)`}
               />
             ))}
-            <path d="M38 236V120a42 42 0 0 1 84 0v116Z" fill="#e7e5d9" />
+            <path d="M38 236V120a42 42 0 0 1 84 0v116Z" fill="url(#glass)" />
             <path
               d="M80 78v158M38 120h84m-84 5h84m-84 43h84m-64-48v113m44-113v113M50 90l30 30 30-30"
               fill="none"
@@ -451,7 +463,7 @@ export function Campus({ org }: { org: boolean }) {
             ))}
           </g>
         </defs>
-        <path d="M0 2H1440V268H0Z" />
+        <path fill="url(#stone)" d="M0 0H1440V268H0Z" />
         <path d="M0 9H1440M0 14H1440M0 30H1440" />
         {sequence(48).map((i) => (
           <circle key={i} cx={15 + i * 30} cy="22" r="3" />
@@ -461,7 +473,7 @@ export function Campus({ org }: { org: boolean }) {
         ))}
         <g transform="translate(720 56)">
           <path d="M-115 25 0-38 115 25Z" />
-          <circle r="41" />
+          <circle r="43" cy="5" fill="#93704c"/><circle r="41" fill="#d9a451" />
           <circle r="36" />
           {sequence(12).map((i) => (
             <path
@@ -471,7 +483,7 @@ export function Campus({ org }: { org: boolean }) {
               strokeWidth="2"
             />
           ))}
-          <path d="M-16-11 0 0 20-18" fill="none" strokeWidth="3" />
+          <path d="M-16-11 0 0 20-18" fill="none" strokeWidth="3" stroke="#263949" />
         </g>
       </svg>
     </div>

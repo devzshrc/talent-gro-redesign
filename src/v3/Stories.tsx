@@ -5,13 +5,7 @@ import { pages } from "../articles";
 import { CampusGallery } from "../CampusGallery";
 import { photos } from "../photos";
 import { SiteLink as Link } from "../SiteLink";
-import {
-  type Person,
-  services,
-  aboutService,
-  enquiryFor,
-  people,
-} from "../discovery";
+import { type Person, services, aboutService, people } from "../discovery";
 import { comparisons } from "../StoryExamples";
 import { ObjectArt } from "./Campus";
 
@@ -95,74 +89,65 @@ export function Stories({
           </div>
         </div>
       </div>
-      {org && (
-        <div className="tg-plan">
-          <span className="tg-kicker">For colleges and universities</span>
-          <h2>Plan a campus program</h2>
-          <ol>
-            {[
-              "Identify the skills students need.",
-              "Agree on course content and dates.",
-              "Run the program and review the results.",
-            ].map((t) => (
-              <li key={t}>{t}</li>
-            ))}
-          </ol>
-          <Link href={enquiryFor(people[4])}>
-            Discuss a campus program <ArrowUpRight size={16} />
-          </Link>
-        </div>
-      )}
       <div className="tg-network">
-        <span className="tg-kicker">Collaborations</span>
-        <h2>Schools and campuses</h2>
-        <Link className="tg-institutions" href="/collaborations">
-          {photos.slice(0, 10).map((p) => (
-            <img loading="lazy" key={p.src} src={p.src} alt={p.alt} />
-          ))}
-        </Link>
-        <Link href="/collaborations">
-          See all collaborations <ArrowUpRight size={16} />
-        </Link>
+        {!org && (
+          <>
+            <span className="tg-kicker">Collaborations</span>
+            <h2>Schools and campuses</h2>
+            <Link className="tg-institutions" href="/collaborations">
+              {photos.slice(0, 10).map((p) => (
+                <img loading="lazy" key={p.src} src={p.src} alt={p.alt} />
+              ))}
+            </Link>
+            <Link href="/collaborations">
+              See all collaborations <ArrowUpRight size={16} />
+            </Link>
+          </>
+        )}
         {org && (
-          <div className="tg-stats">
-            {[
-              ["2023", "Year founded"],
-              ["14", "Internship fields"],
-              ["3", "Internship formats"],
-              ["3", "Learning platforms"],
-            ].map(([v, t]) => (
-              <div key={t}>
-                <strong>{v}</strong>
-                {t}
-              </div>
-            ))}
-          </div>
+          <>
+            <h2>TalentGro in numbers</h2>
+            <div className="tg-stats">
+              {[
+                ["2023", "Year founded"],
+                ["14", "Internship fields"],
+                ["3", "Internship formats"],
+                ["3", "Learning platforms"],
+              ].map(([v, t]) => (
+                <div key={t}>
+                  <strong>{v}</strong>
+                  {t}
+                </div>
+              ))}
+            </div>
+          </>
         )}
       </div>
-      <div className="tg-programs">
-        <span className="tg-kicker">
-          {org ? "Institution programs" : "Through your school or college"}
-        </span>
-        <h2>Learning on campus</h2>
-        {(
-          [
-            [people[3], "/faculty-development"],
-            [people[4], "/universities"],
-            [people[4], "/internship"],
-          ] as const
-        ).map(([audience, href], index) => {
-          const program = services(audience).find((s) => s.href === href)!;
-          return (
-            <Link href={aboutService(audience, href)} key={href}>
-              <ObjectArt kind={[1, 2, 5][index]!} />
-              <strong>{program.name}</strong>
-              <span>{program.details}</span>
-              <ArrowUpRight size={20} />
-            </Link>
-          );
-        })}
-      </div>
+      {!org && (
+        <div className="tg-programs">
+          <span className="tg-kicker">
+            {org ? "Institution programs" : "Through your school or college"}
+          </span>
+          <h2>Learning on campus</h2>
+          {(
+            [
+              [people[3], "/faculty-development"],
+              [people[4], "/universities"],
+              [people[4], "/internship"],
+            ] as const
+          ).map(([audience, href], index) => {
+            const program = services(audience).find((s) => s.href === href)!;
+            return (
+              <Link href={aboutService(audience, href)} key={href}>
+                <ObjectArt kind={[1, 2, 5][index]!} />
+                <strong>{program.name}</strong>
+                <span>{program.details}</span>
+                <ArrowUpRight size={20} />
+              </Link>
+            );
+          })}
+        </div>
+      )}
       <CampusGallery />
       <Voices pair={pair} />
       <div>

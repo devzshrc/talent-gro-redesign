@@ -1,0 +1,357 @@
+import { usePanelMotion, type PanelSource } from "./usePanelMotion";
+import { RouteLines } from "./RouteLines";
+import { useEffect, useRef, useState } from "react";
+import {
+  ArrowRight,
+  ArrowUpRight,
+  Check,
+  Copy,
+  Mail,
+  Phone,
+  Sparkles,
+  X,
+} from "lucide-react";
+import {
+  aboutService,
+  accessLabel,
+  enquiryFor,
+  homeFor,
+  people,
+  remember,
+  type Person,
+  type services,
+} from "../discovery";
+import { decisionFor } from "../nextStep";
+import { suggestedQuestion } from "../serviceBrief";
+import { SiteLink as Link } from "../SiteLink";
+import { BrandMark } from "./AudienceTabs";
+
+export type QuickServiceTarget = {
+  person: Person;
+  service: ReturnType<typeof services>[number];
+};
+
+/**
+ * 5-Second Service Completion Modal:
+ * Gives any visitor a 1-click direct launch OR a prefilled, ready-to-send/copy
+ * TalentGro enquiry for the exact service they picked — zero friction.
+ */
+export function QuickFinishModal({
+  target,
+  onClose: finish,
+  source,
+}: {
+  target: QuickServiceTarget | null;
+  onClose: () => void;
+  source: PanelSource | null;
+}) {
+  const [draft, setDraft] = useState("");
+  const [copied, setCopied] = useState(false);
+  const closeRef = useRef<HTMLButtonElement>(null);
+  const { overlay, onClose } = usePanelMotion(!!target, source, finish);
+
+  useEffect(() => {
+    if (!target) {
+      return;
+    }
+    const { person, service } = target;
+    const topic = `${person.name} · ${service.name}`;
+    const preset =
+      suggestedQuestion(person, topic) ||
+      decisionFor(person, service.href)?.options[0]?.question ||
+      `Hello TalentGro team, I am reaching out regarding ${service.name} for ${person.nav.toLowerCase()}. Could you share next steps, schedule, and eligibility details?`;
+    setDraft(preset);
+    setCopied(false);
+    closeRef.current?.focus({ preventScroll: true });
+  }, [target]);
+
+  useEffect(() => {
+    if (!target) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        e.preventDefault();
+        onClose();
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [target, onClose]);
+
+  if (!target) return null;
+
+  const { person, service } = target;
+  const isOrg = "planner" in person;
+  const status = accessLabel(person, service);
+  const subject = `${person.name} · ${service.name}`;
+  const mailto = `mailto:contact@talentgroglobal.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(draft)}`;
+
+  async function handleCopy() {
+    try {
+      await navigator.clipboard.writeText(`${subject}\n\n${draft}`);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2200);
+    } catch {}
+  }
+
+  return (
+    <div
+      ref={overlay}
+      className="wl-cmd-backdrop"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="wl-quick-title"
+      onClick={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
+    >
+      <div className={`wl-quick-modal ${isOrg ? "" : "wl-hubspot"}`}>
+        <div className="wl-quick-head">
+          <div>
+            <span className="wl-mono-badge">
+              {person.nav} · {status}
+            </span>
+            <h2 id="wl-quick-title">{service.name}</h2>
+          </div>
+          <button
+            ref={closeRef}
+            type="button"
+            className="wl-quick-close"
+            aria-label="Close quick action"
+            onClick={onClose}
+          >
+            <X size={17} aria-hidden="true" />
+          </button>
+        </div>
+
+        <div className="wl-quick-body">
+          <p className="wl-quick-summary">{service.details}</p>
+
+          {/* Direct 1-click finish options */}
+          <div className="wl-quick-direct">
+            <a
+              className={isOrg ? "wl-btn-blue" : "wl-btn-primary"}
+              href={service.source}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {service.action} on TalentGro{" "}
+              <ArrowUpRight size={15} aria-hidden="true" />
+            </a>
+            <Link
+              className="wl-btn-outline"
+              href={aboutService(person, service.href)}
+              onClick={() => {
+                remember(person);
+                onClose();
+              }}
+            >
+              Read full details <ArrowRight size={15} aria-hidden="true" />
+            </Link>
+          </div>
+
+          {/* Prefilled 5-second enquiry draft */}
+          <div className="wl-quick-enquiry">
+            <div className="wl-quick-enquiry-head">
+              <span className="wl-quick-step">
+                <Sparkles size={13} aria-hidden="true" />
+                Ready-to-send enquiry (editable)
+              </span>
+              <Link
+                href={enquiryFor(person, service.name)}
+                onClick={onClose}
+                className="wl-quick-page-link"
+              >
+                Full contact page <ArrowUpRight size={13} aria-hidden="true" />
+              </Link>
+            </div>
+            <label htmlFor="wl-quick-draft" className="sr-only">
+              Editable enquiry message for {service.name}
+            </label>
+            <textarea
+              id="wl-quick-draft"
+              rows={3}
+              value={draft}
+              onChange={(e) => setDraft(e.target.value)}
+            />
+            <div className="wl-quick-enquiry-actions">
+              <a className="wl-mini-cta" href={mailto}>
+                <Mail size={14} aria-hidden="true" />
+                Open email draft
+              </a>
+              <button
+                type="button"
+                className="wl-mini-secondary"
+                onClick={handleCopy}
+              >
+                {copied ? (
+                  <>
+                    <Check size={14} aria-hidden="true" />
+                    Copied!
+                  </>
+                ) : (
+                  <>
+                    <Copy size={14} aria-hidden="true" />
+                    Copy message
+                  </>
+                )}
+              </button>
+              <a className="wl-quick-phone" href="tel:+919888877722">
+                <Phone size={13} aria-hidden="true" />
+                +91 98888 77722
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/**
+ * Unified Wavelength Dark Closing CTA + Sweeping Tracks + Clean Footer.
+ * Shared across EVERY V3 page (Individuals, Organizations, Detail pages, Docs/Blog)
+ * for 100% visual continuity.
+ */
+export function WavelengthFooter({
+  person,
+  home,
+}: {
+  person: Person;
+  home: boolean;
+}) {
+  const org = "planner" in person;
+
+  return (
+    <footer className={`wl-closing ${org ? "wl-org-theme" : "wl-hubspot"}`}>
+      {home ? <RouteLines footer={true} /> : null}
+      <div className="wl-closing-cta wl-container">
+        <div className="wl-closing-copy">
+          {home ? (
+            org ? (
+              <>
+                <h2>
+                  Ready to plan your{" "}
+                  <span className="wl-blue-on-dark">institutional program</span>
+                  ?
+                </h2>
+                <p className="wl-closing-sub">
+                  Share your group size, program goals, and dates — our team
+                  will propose a clear rollout plan.
+                </p>
+                <div className="wl-closing-actions">
+                  <Link className="wl-btn-blue" href={enquiryFor(person)}>
+                    Plan a program <ArrowRight size={16} aria-hidden="true" />
+                  </Link>
+                  <Link className="wl-btn-charcoal" href="/contact-us#enquiry">
+                    Contact Us
+                  </Link>
+                </div>
+              </>
+            ) : (
+              <>
+                <h2>
+                  {person.closingStart}{" "}
+                  <span className="wl-hs-on-dark">{person.highlight}</span>
+                  {person.closingEnd === "?" ? "?" : " " + person.closingEnd}
+                </h2>
+                <p className="wl-closing-sub">{person.closingCopy}</p>
+                <div className="wl-closing-actions">
+                  <Link
+                    className="wl-btn-primary"
+                    href={
+                      person.destination
+                        ? aboutService(person, person.destination)
+                        : enquiryFor(person)
+                    }
+                  >
+                    {person.goal} <ArrowRight size={16} aria-hidden="true" />
+                  </Link>
+                  <Link className="wl-btn-charcoal" href="/contact-us#enquiry">
+                    Contact Us
+                  </Link>
+                </div>
+              </>
+            )
+          ) : (
+            <>
+              <h2>
+                Need help picking the right{" "}
+                <span className={org ? "wl-blue-on-dark" : "wl-hs-on-dark"}>
+                  TalentGro program
+                </span>
+                ?
+              </h2>
+              <p className="wl-closing-sub">
+                Share your stage, group size, or goal — our team will guide you
+                to the exact program and next step.
+              </p>
+              <div className="wl-closing-actions">
+                <Link
+                  className={org ? "wl-btn-blue" : "wl-btn-primary"}
+                  href={enquiryFor(person)}
+                >
+                  Talk to TalentGro <ArrowRight size={16} aria-hidden="true" />
+                </Link>
+                <Link
+                  className="wl-btn-charcoal"
+                  href={org ? "/organizations" : "/"}
+                >
+                  Back to finder
+                </Link>
+              </div>
+            </>
+          )}
+        </div>
+      </div>
+
+      <div className="wl-footer-divider wl-container" aria-hidden="true" />
+
+      <div className="wl-footer-body wl-container">
+        <div className="wl-footer-brand">
+          <Link className="wl-footer-logo" href={org ? "/organizations" : "/"}>
+            <BrandMark />
+            <span>TalentGro</span>
+          </Link>
+          <div className="wl-footer-creds">
+            <span className="wl-cred-chip">PARAKH-NCERT Certified</span>
+            <span className="wl-cred-chip">PHDCCI Campus to Corporate</span>
+          </div>
+          <p className="wl-footer-copy">
+            TalentGro Global · Career guidance, assessments &amp; practical
+            skilling across India.
+          </p>
+        </div>
+
+        <div className="wl-footer-cols">
+          {org ? (
+            <div>
+              <Link href={homeFor(people[3])}>Schools</Link>
+              <Link href={homeFor(people[4])}>Colleges &amp; Universities</Link>
+              <Link href={homeFor(people[5])}>Employers</Link>
+              <Link href={homeFor(people[6])}>Government</Link>
+              <Link href="/">For Individuals</Link>
+              <Link href="/collaborations">Collaborations</Link>
+            </div>
+          ) : (
+            <div>
+              <Link href={homeFor(people[0])}>School Students</Link>
+              <Link href={homeFor(people[1])}>College Students</Link>
+              <Link href={homeFor(people[2])}>Working Professionals</Link>
+              <Link href="/organizations">For Organizations</Link>
+              <Link href="/courses">Courses</Link>
+              <Link href="/blog">Guides &amp; Resources</Link>
+            </div>
+          )}
+          <div>
+            <Link href="/pricing">Pricing</Link>
+            <Link href="/reviews">Reviews</Link>
+            <Link href="/about-us">About us</Link>
+            <Link href="/privacy-policy">Privacy Policy</Link>
+            <Link href="/terms-and-conditions">Terms &amp; Conditions</Link>
+            <Link href="/refund-policy">Refund Policy</Link>
+          </div>
+        </div>
+      </div>
+    </footer>
+  );
+}
