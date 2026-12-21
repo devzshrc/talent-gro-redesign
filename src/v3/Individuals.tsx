@@ -1,15 +1,12 @@
-import {accessLabel} from "./availability";
-import {Journey,Preview} from "./Journey";
-import { FinderFriends } from "./FinderFriends";
+import { Journey } from "./Journey";
 import { RouteLines } from "./RouteLines";
-import { useState } from "react";
-import { ArrowRight, ArrowUpRight, Check, Plus, Search } from "lucide-react";
+import { ProductExplorer, SectionJumpBar } from "./ProductExplorer";
+import { FaqSpotIllustration } from "./VisualScenes";
+import { useEffect, useState } from "react";
+import { ArrowDown, ArrowRight, ArrowUpRight, Plus, Search } from "lucide-react";
 import {
   aboutService,
-  audiences,
   enquiryFor,
-  homeFor,
-  people,
   remember,
   services,
   type Person,
@@ -18,20 +15,7 @@ import { pages } from "../articles";
 import { learners } from "../learnerStories";
 import { photos } from "../photos";
 import { press } from "../press";
-import { comparisons } from "../StoryExamples";
-import { walks } from "../walks";
 import { SiteLink as Link } from "../SiteLink";
-import { HeroServiceTable } from "./ServiceFinder";
-import {
-  CareerCompassIcon,
-  CollegeFinderIcon,
-  CoursesBookIcon,
-  InternshipBriefcaseIcon,
-  ResumeDocIcon,
-  SchoolCampusIcon,
-  ServiceSvgIcon,
-  StartupRocketIcon,
-} from "./CustomIcons";
 
 export function WavelengthIndividualsPage({
   person,
@@ -47,22 +31,13 @@ export function WavelengthIndividualsPage({
     s: ReturnType<typeof services>[number],
   ) => void;
 }) {
-  const learnerGroups = audiences(false);
-  const [profile, setProfile] = useState(0);
-  const [activeWalkStep, setActiveWalkStep] = useState(0);
-  const [compareIdx, setCompareIdx] = useState(0);
   const [openFaq, setOpenFaq] = useState<number>(0);
 
-  const personServices = services(person);
-  const walk = walks[person.id];
-  const safeWalkIdx = Math.min(activeWalkStep, walk.steps.length - 1);
-  const walkStep = walk.steps[safeWalkIdx]!;
+  useEffect(() => {
+    setOpenFaq(0);
+  }, [person.id]);
 
-  const [compareQuestion, ...compareOptions] = comparisons[person.id];
-  const safeCompareIdx = Math.min(compareIdx, compareOptions.length - 1);
-  const comparedHref = compareOptions[safeCompareIdx]![1];
-  const comparedService =
-    personServices.find((s) => s.href === comparedHref) ?? personServices[0]!;
+  const personServices = services(person);
 
   const campusPhotos = [
     ["School", "Student workshops", press.find(([t]) => t === "School")![1]],
@@ -99,30 +74,36 @@ export function WavelengthIndividualsPage({
   return (
     <main id="main-content" className="wl-page wl-hubspot">
       <RouteLines />
-      {/* 1. EXPRESSIVE LEARNER HERO (HUBSPOT ORANGE PRIMARY) */}
+      {/* 1. PIXEL-LOCKED LEARNER HERO (IDENTICAL GEOMETRY TO ORGANIZATIONS) */}
       <section className="wl-hero" aria-label="Individual service finder">
         <div className="wl-hero-frame">
           <div className="wl-hero-stage">
-            <FinderFriends onChoose={setProfile} />
             <div className="wl-hero-copy">
-              <h1>What are you <span className="wl-hs-highlight">good at?</span></h1>
-              <p>Explore your strengths, compare career paths and find a project to try next.</p>
+              <h1>
+                What are you{" "}
+                <span className="wl-hs-highlight">good at?</span>
+              </h1>
+              <p>
+                Discover your strengths. Pick your next step.
+              </p>
               <div className="wl-hero-actions">
-                <a className="wl-btn-primary" href="#preview">Try a sample report <ArrowRight size={16}/></a>
+                <a className="wl-btn-primary" href="#our-solutions">
+                  Explore services <ArrowDown size={16} aria-hidden="true" />
+                </a>
                 <button
                   type="button"
                   className="wl-btn-outline"
                   onClick={onOpenSearch}
                 >
                   <Search size={15} aria-hidden="true" />
-                  Search all services
+                  Search all
                   <kbd>⌘K</kbd>
                 </button>
               </div>
             </div>
           </div>
 
-          <Journey person={person} select={next=>{onSelectAudience(next);setActiveWalkStep(0);setCompareIdx(0);setOpenFaq(0);}}/>
+          <Journey person={person} select={onSelectAudience} />
         </div>
       </section>
 
@@ -154,232 +135,21 @@ export function WavelengthIndividualsPage({
         </div>
       </section>
 
-      <Preview person={person} index={profile} choose={setProfile}/>
-      <details className="wl-container journey-full" id="learner-paths">
-        <summary>Compare all services</summary>
-          <HeroServiceTable
-            organization={false}
-            activePerson={person}
-            onSelectAudience={(next) => {
-              onSelectAudience(next);
-              setActiveWalkStep(0);
-              setCompareIdx(0);
-              setOpenFaq(0);
-            }}
-            onQuickFinish={onQuickFinish}
-          />
-      </details>
-      {/* 5. ROLE-BASED SERVICE DIRECTORY & DECISION HELPER */}
-      <section className="wl-section wl-container" id="our-solutions">
-        <div className="wl-dir-head">
-          <div>
-            <h2>What would you like to explore?</h2>
-            <p>Select your stage to see every matching service.</p>
-          </div>
+      {/* 3. INTUITIVE 1-TAP SECTION JUMP BAR */}
+      <SectionJumpBar organization={false} />
 
-          <div
-            className="wl-role-tabs"
-            role="tablist"
-            aria-label="Learner stage"
-          >
-            {learnerGroups.map((p) => {
-              const active = p.id === person.id;
-              return (
-                <Link
-                  key={p.id}
-                  role="tab"
-                  aria-selected={active}
-                  aria-current={active ? "true" : undefined}
-                  className={active ? "is-active" : ""}
-                  href={homeFor(p) + "#our-solutions"}
-                  onClick={(event) => {
-                    if (
-                      event.metaKey ||
-                      event.ctrlKey ||
-                      event.altKey ||
-                      event.shiftKey ||
-                      event.button !== 0
-                    )
-                      return;
-                    event.preventDefault();
-                    if (p.id === person.id) return;
-                    onSelectAudience(p);
-                    setActiveWalkStep(0);
-                    setCompareIdx(0);
-                    setOpenFaq(0);
-                  }}
-                >
-                  {p.id === "school" ? (
-                    <SchoolCampusIcon size={16} />
-                  ) : p.id === "college" ? (
-                    <CollegeFinderIcon size={16} />
-                  ) : (
-                    <InternshipBriefcaseIcon size={16} />
-                  )}
-                  <span>{p.nav}</span>
-                  <span className="wl-tab-count">{services(p).length}</span>
-                </Link>
-              );
-            })}
-          </div>
-        </div>
+      {/* 4. UNIFIED CATEGORY + VISUAL SERVICE EXPLORER + WALKTHROUGH */}
+      <ProductExplorer
+        person={person}
+        onSelectAudience={onSelectAudience}
+        onOpenSearch={onOpenSearch}
+        onQuickFinish={onQuickFinish}
+      />
 
-        <div className="wl-service-cards" key={person.id}>
-          {personServices.map((s) => {
-            const status = accessLabel(person, s);
-            return (
-              <article className="wl-service-card" key={s.href}>
-                <div className="wl-service-card-top">
-                  <span className="wl-custom-icon-box wl-icon-lg">
-                    <ServiceSvgIcon href={s.href} size={22} />
-                  </span>
-                  <span
-                    className={`wl-status-tag ${
-                      status === "Available now"
-                        ? "is-live"
-                        : "is-enquiry"
-                    }`}
-                  >
-                    {status}
-                  </span>
-                </div>
-                <h3>{s.name}</h3>
-                <p className="wl-service-desc">{s.details}</p>
-                <div className="wl-service-card-actions">
-                  <Link
-                    className="wl-card-primary"
-                    href={aboutService(person, s.href)}
-                    onClick={() => remember(person)}
-                  >
-                    View details <ArrowRight size={14} aria-hidden="true" />
-                  </Link>
-                  <button
-                    type="button"
-                    className="wl-card-ghost"
-                    onClick={() => onQuickFinish(person, s)}
-                  >
-                    Quick enquire
-                  </button>
-                </div>
-              </article>
-            );
-          })}
-        </div>
-
-        {/* Walkthrough + Decision Helper */}
-        <div className="wl-assist-grid" id="walkthrough">
-          <div className="wl-assist-card">
-            <div className="wl-assist-head">
-              <h3>{walk.heading}</h3>
-            </div>
-            <div
-              className="wl-step-pills"
-              role="tablist"
-              aria-label={walk.heading}
-            >
-              {walk.steps.map((s, i) => (
-                <button
-                  key={s.title}
-                  type="button"
-                  role="tab"
-                  aria-selected={i === safeWalkIdx}
-                  className={i === safeWalkIdx ? "is-active" : ""}
-                  onClick={() => setActiveWalkStep(i)}
-                >
-                  <span>0{i + 1}</span>
-                  {s.title}
-                </button>
-              ))}
-            </div>
-            <div className="wl-walk-panel" key={`${person.id}-${safeWalkIdx}`}>
-              <div className="wl-walk-sheet">
-                <strong>{walkStep.visual[1]}</strong>
-                {walkStep.visual[0] === "rows" ? (
-                  walkStep.visual.slice(2).map(
-                    (row) =>
-                      Array.isArray(row) && (
-                        <div key={row[0]}>
-                          <b>{row[0]}</b>
-                          <span>{row[1]}</span>
-                        </div>
-                      ),
-                  )
-                ) : walkStep.visual[0] === "finding" ? (
-                  <div>
-                    <b>{walkStep.visual[2]}</b>
-                    <span>{walkStep.visual[3]}</span>
-                  </div>
-                ) : (
-                  walkStep.visual.slice(2).map((label, i) => (
-                    <div key={label}>
-                      <b>0{i + 1}</b>
-                      <span>{label}</span>
-                    </div>
-                  ))
-                )}
-              </div>
-              <div className="wl-walk-copy">
-                <h4>{walkStep.title}</h4>
-                <p>{walkStep.body}</p>
-                <a
-                  href={walk.source}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Published details <ArrowUpRight size={15} aria-hidden="true" />
-                </a>
-              </div>
-            </div>
-          </div>
-
-          <div className="wl-assist-card wl-compare-card">
-            <div className="wl-assist-head">
-              <h3>{compareQuestion}</h3>
-            </div>
-            <div className="wl-compare-buttons">
-              {compareOptions.map(([label], i) => (
-                <button
-                  key={label}
-                  type="button"
-                  aria-pressed={i === safeCompareIdx}
-                  className={i === safeCompareIdx ? "is-active" : ""}
-                  onClick={() => setCompareIdx(i)}
-                >
-                  {label}
-                </button>
-              ))}
-            </div>
-            <div
-              className="wl-compare-result"
-              key={`${person.id}-${safeCompareIdx}`}
-              aria-live="polite"
-            >
-              <h4>{comparedService.name}</h4>
-              <p>{comparedService.details}</p>
-              <div className="wl-compare-links">
-                <Link href={aboutService(person, comparedService.href)}>
-                  Open details <ArrowRight size={15} aria-hidden="true" />
-                </Link>
-                <button
-                  type="button"
-                  className="wl-card-ghost"
-                  onClick={() => onQuickFinish(person, comparedService)}
-                >
-                  Quick enquire
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 7. LEARNER OUTCOMES & GUIDES */}
-      <section className="wl-section wl-container">
+      {/* 5. LEARNER OUTCOMES & GUIDES */}
+      <section className="wl-section wl-container" id="stories">
         <div className="wl-sec-header wl-sec-split">
-          <div>
-            <h2>Learner stories</h2>
-            <p>Real feedback from students and interns.</p>
-          </div>
+          <h2>Learner stories</h2>
           <Link className="wl-text-link" href="/reviews">
             All reviews <ArrowUpRight size={16} aria-hidden="true" />
           </Link>
@@ -433,8 +203,10 @@ export function WavelengthIndividualsPage({
                 className="wl-photo-tile"
                 href={"/gallery?category=" + category + "#content"}
               >
-                <img loading="lazy" src={src} alt={label} />
-                <span>
+                <span className="wl-photo-frame">
+                  <img loading="lazy" src={src} alt={label} />
+                </span>
+                <span className="wl-photo-caption">
                   {label} <ArrowUpRight size={14} aria-hidden="true" />
                 </span>
               </Link>
@@ -452,8 +224,8 @@ export function WavelengthIndividualsPage({
         </div>
       </section>
 
-      {/* 8. 2-COLUMN PILL FAQ */}
-      <section className="wl-section wl-container">
+      {/* 6. 2-COLUMN ILLUSTRATED FAQ */}
+      <section className="wl-section wl-container" id="faq">
         <div className="wl-faq-layout">
           <div className="wl-faq-intro">
             <h2>Frequently asked questions</h2>
@@ -461,10 +233,11 @@ export function WavelengthIndividualsPage({
             <Link className="wl-text-link" href={enquiryFor(person)}>
               Contact TalentGro <ArrowRight size={15} aria-hidden="true" />
             </Link>
+            <FaqSpotIllustration organization={false} />
           </div>
 
           <div className="wl-faq-list">
-            {personServices.map((s, i) => {
+            {personServices.slice(0, 4).map((s, i) => {
               const isOpen = openFaq === i;
               return (
                 <div
@@ -487,13 +260,16 @@ export function WavelengthIndividualsPage({
                     inert={!isOpen}
                   >
                     <div>
-                      <p>{s.details}</p>
-                      <Link
-                        href={aboutService(person, s.href)}
-                        onClick={() => remember(person)}
-                      >
-                        Open {s.name} <ArrowRight size={14} aria-hidden="true" />
-                      </Link>
+                      <div className="wl-faq-inner">
+                        <p>{s.details}</p>
+                        <Link
+                          href={aboutService(person, s.href)}
+                          onClick={() => remember(person)}
+                        >
+                          Open {s.name}{" "}
+                          <ArrowRight size={14} aria-hidden="true" />
+                        </Link>
+                      </div>
                     </div>
                   </div>
                 </div>

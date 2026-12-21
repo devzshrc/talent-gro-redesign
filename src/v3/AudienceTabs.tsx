@@ -8,7 +8,10 @@ export function BrandMark() {
     <span
       aria-hidden="true"
       className="tg-brand-mark"
-      style={{ maskImage: `url("${logo}")` }}
+      style={{
+        maskImage: `url("${logo}")`,
+        WebkitMaskImage: `url("${logo}")`,
+      }}
     />
   );
 }
@@ -28,12 +31,12 @@ export function AudienceTabs({
         aria-label="TalentGro home"
       >
         <BrandMark />
-        TalentGro
+        <span>TalentGro</span>
       </SiteLink>
       <div
-        role="navigation"
+        role="group"
         className="wl-audience-tabs"
-        aria-label="Audience"
+        aria-label="Switch audience"
         data-org={organization}
       >
         {[false, true].map((org) => {
@@ -62,7 +65,7 @@ export function AudienceTabs({
               }}
             >
               <Icon size={15} aria-hidden="true" />
-              {org ? "Organizations" : "Individuals"}
+              <span>{org ? "Organizations" : "Individuals"}</span>
             </SiteLink>
           );
         })}

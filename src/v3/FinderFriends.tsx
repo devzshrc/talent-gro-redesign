@@ -397,14 +397,15 @@ export function FinderFriends({
         <button
           type="button"
           key={name}
-          aria-label={onChoose ? `Explore ${name}’s sample career path` : `Wave to ${name}, the ${role}`}
+          aria-label={
+            onChoose
+              ? `Switch to ${name}’s stage (${role})`
+              : `Wave to ${name}, the ${role}`
+          }
           className="finder-friend"
           onClick={() => {
             greet(i);
-            if(onChoose){
-              onChoose(i);
-              document.getElementById("preview")?.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"instant":"smooth"});
-            }
+            if (onChoose) onChoose(i);
           }}
           onPointerEnter={(e) => {
             if (e.pointerType === "mouse") greet(i);

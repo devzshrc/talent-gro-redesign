@@ -1,35 +1,41 @@
 :is(.wl-hubspot, .wl-org-theme) .wl-hero-stage {
-  padding-bottom: clamp(70px, 7.2vw, 104px);
+  padding-bottom: clamp(66px, 7vw, 98px);
 }
 .finder-friends {
   position: absolute;
   inset: auto 0 0;
   z-index: 2;
   display: flex;
-  padding-inline: 6%;
   align-items: end;
+  gap: clamp(2px, 0.5vw, 6px);
+  padding-inline: clamp(22px, 5.5%, 64px);
   pointer-events: none;
 }
 .finder-friend {
-  width: clamp(54px, 5.45vw, 78px);
-  aspect-ratio: 1/1.08;
+  width: clamp(54px, 5.4vw, 76px);
+  aspect-ratio: 1 / 1.08;
   background: none;
   padding: 0;
   border: none;
   cursor: pointer;
   pointer-events: auto;
-  border-radius: 45% 45% 0 0;
-  --wait: 90ms;
+  border-radius: 16px 16px 0 0;
+  touch-action: manipulation;
+  --wait: 80ms;
+}
+.finder-friend:focus-visible {
+  outline: 2px solid var(--accent-solid);
+  outline-offset: 2px;
 }
 .finder-friend:nth-child(2) {
-  --wait: 195ms;
+  --wait: 150ms;
 }
 .finder-friend:nth-child(3) {
   margin-left: auto;
-  --wait: 265ms;
+  --wait: 210ms;
 }
 .finder-friend:nth-child(4) {
-  --wait: 140ms;
+  --wait: 120ms;
 }
 .crew-art {
   display: block;
@@ -52,10 +58,10 @@
 }
 @media (prefers-reduced-motion: no-preference) {
   .finder-friend {
-    animation: crew-arrive 500ms var(--wait) var(--page-slide-ease) backwards;
+    animation: crew-arrive 460ms var(--wait) var(--page-slide-ease) backwards;
   }
   .crew-art {
-    transition: transform 240ms var(--page-slide-ease);
+    transition: transform 220ms var(--page-slide-ease);
   }
   .crew-eyes {
     animation: crew-blink 7s calc(var(--wait) * 12) infinite;
@@ -67,8 +73,8 @@
     from {
       transform: translateY(104%);
     }
-    75% {
-      transform: translateY(-3%);
+    78% {
+      transform: translateY(-2%);
     }
   }
   @keyframes crew-blink {
@@ -81,20 +87,31 @@
       scale: 1 0.1;
     }
   }
-  .finder-friend:is(:hover, :focus-visible) .crew-art {
-    transform: translateY(-2%);
+  .finder-friend:focus-visible .crew-art {
+    transform: translateY(-3%);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .finder-friend:hover .crew-art {
+      transform: translateY(-3%);
+    }
   }
 }
 @media (max-width: 680px) {
   .finder-friends {
-    padding-inline: 3%;
+    padding-inline: 18px;
+    gap: 2px;
   }
   .finder-friend {
-    width: clamp(46px, 14vw, 56px);
+    width: clamp(46px, 13.5vw, 56px);
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .finder-friend:is(:hover, :focus-visible, :active) .crew-wave {
+  .finder-friend:focus-visible .crew-wave {
     transform: translateY(-5px);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .finder-friend:hover .crew-wave {
+      transform: translateY(-5px);
+    }
   }
 }

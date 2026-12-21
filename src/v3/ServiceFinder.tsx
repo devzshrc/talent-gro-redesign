@@ -548,7 +548,7 @@ export function HeroServiceTable({
       <div className="wl-app-footer">
         {activeRow ? (
           <div className="wl-selected-summary" aria-live="polite">
-            <div className="wl-selected-copy" key={activeRow.key}>
+            <div className="wl-selected-copy">
               <strong>{activeRow.service.name}</strong>{" "}
               <span>— {activeRow.service.details}</span>
             </div>
@@ -607,17 +607,28 @@ export function NavServiceMenu({
   organization,
   activePerson,
   onOpenSearch,
+  open: controlledOpen,
+  onOpenChange,
 }: {
   organization: boolean;
   activePerson: Person;
   onOpenSearch: () => void;
+  open?: boolean;
+  onOpenChange?: (next: boolean) => void;
 }) {
-  const [open, setOpen] = useState(false);
+  const [internalOpen, setInternalOpen] = useState(false);
+  const open = controlledOpen ?? internalOpen;
+  const setOpen = (next: boolean | ((prev: boolean) => boolean)) => {
+    const resolved = typeof next === "function" ? next(open) : next;
+    if (onOpenChange) onOpenChange(resolved);
+    else setInternalOpen(resolved);
+  };
   const ref = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     setOpen(false);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [organization]);
 
   useEffect(() => {
@@ -629,6 +640,7 @@ export function NavServiceMenu({
     };
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
+        e.preventDefault();
         setOpen(false);
         triggerRef.current?.focus();
       }
@@ -639,6 +651,7 @@ export function NavServiceMenu({
       document.removeEventListener("pointerdown", onPointer);
       document.removeEventListener("keydown", onKey);
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open]);
 
   const groups = audiences(organization);
@@ -650,14 +663,15 @@ export function NavServiceMenu({
         type="button"
         className={`wl-mega-trigger ${open ? "is-open" : ""}`}
         aria-expanded={open}
+        aria-haspopup="true"
         onClick={() => setOpen((o) => !o)}
       >
-        Services
+        <span>Services</span>
         <ChevronDown size={14} aria-hidden="true" />
       </button>
 
       <div
-        hidden={!open}
+        data-open={open}
         inert={!open}
         className={`wl-mega-panel ${organization ? "wl-mega-org" : "wl-mega-ind"}`}
         role="region"
@@ -665,68 +679,77 @@ export function NavServiceMenu({
           organization ? "Organization services" : "Individual services"
         }
       >
-        <Tabs
-          key={activePerson.id}
-          orientation="vertical"
-          defaultValue={activePerson.id}
-          className="wl-service-browser"
-        >
-          <TabsList
-            className="wl-service-groups"
-            aria-label={organization ? "Organization type" : "Career stage"}
+        <div className="wl-mega-inner">
+          <Tabs
+            key={activePerson.id}
+            orientation="vertical"
+            defaultValue={activePerson.id}
+            className="wl-service-browser"
           >
-            {groups.map((group) => (
-              <TabsTab key={group.id} value={group.id}>
-                <GroupSvgIcon id={group.id} />
-                {group.nav}
-              </TabsTab>
-            ))}
-          </TabsList>
-          {groups.map((group) => (
-            <TabsPanel
-              key={group.id}
-              value={group.id}
-              className="wl-group-services"
+            <TabsList
+              className="wl-service-groups"
+              aria-label={organization ? "Organization type" : "Career stage"}
             >
-              {services(group).map((service) => (
+              <span className="wl-mega-col-label" aria-hidden="true">
+                {organization ? "Organization" : "Learner stage"}
+              </span>
+              {groups.map((group) => (
+                <TabsTab key={group.id} value={group.id}>
+                  <GroupSvgIcon id={group.id} />
+                  <span>{group.nav}</span>
+                  <span className="wl-mega-count">{services(group).length}</span>
+                </TabsTab>
+              ))}
+            </TabsList>
+            {groups.map((group) => (
+              <TabsPanel
+                key={group.id}
+                value={group.id}
+                className="wl-group-services"
+              >
+                {services(group).map((service) => (
+                  <Link
+                    key={service.href}
+                    href={aboutService(group, service.href)}
+                    onClick={() => {
+                      remember(group);
+                      setOpen(false);
+                    }}
+                  >
+                    <span className="wl-mega-item-icon">
+                      <ServiceSvgIcon href={service.href} size={16} />
+                    </span>
+                    <span className="wl-mega-item-name">{service.name}</span>
+                    <ArrowUpRight size={14} aria-hidden="true" />
+                  </Link>
+                ))}
                 <Link
-                  key={service.href}
-                  href={aboutService(group, service.href)}
+                  className="wl-group-all"
+                  href={homeFor(group) + "#our-solutions"}
                   onClick={() => {
                     remember(group);
                     setOpen(false);
                   }}
                 >
-                  {service.name}
-                  <ArrowUpRight size={14} aria-hidden="true" />
+                  View all for {group.nav.toLowerCase()}{" "}
+                  <ArrowRight size={14} aria-hidden="true" />
                 </Link>
-              ))}
-              <Link
-                className="wl-group-all"
-                href={homeFor(group) + "#our-solutions"}
-                onClick={() => {
-                  remember(group);
-                  setOpen(false);
-                }}
-              >
-                View all for {group.nav.toLowerCase()}{" "}
-                <ArrowRight size={14} aria-hidden="true" />
-              </Link>
-            </TabsPanel>
-          ))}
-        </Tabs>
-        <button
-          type="button"
-          className="wl-mega-search-btn"
-          onClick={() => {
-            setOpen(false);
-            onOpenSearch();
-          }}
-        >
-          <Search size={15} aria-hidden="true" />
-          Search all {organization ? "programs" : "services"}
-          <kbd>⌘K</kbd>
-        </button>
+              </TabsPanel>
+            ))}
+          </Tabs>
+          <button
+            type="button"
+            className="wl-mega-search-btn"
+            onClick={() => {
+              setOpen(false);
+              onOpenSearch();
+            }}
+          >
+            <Search size={15} aria-hidden="true" />
+            <span>Search all {organization ? "programs" : "services"}</span>
+            <kbd>⌘K</kbd>
+          </button>
+        </div>
       </div>
     </div>
   );
@@ -740,18 +763,20 @@ export function ServiceCommandModal({
   onClose: finish,
   source,
   activePerson,
+  instant = false,
 }: {
   open: boolean;
   onClose: () => void;
   source: PanelSource | null;
   activePerson: Person;
+  instant?: boolean;
 }) {
   const [query, setQuery] = useState("");
   const [activeIndex, setActiveIndex] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);
   const pointerSelection = useRef(false);
-  const previousHighlight = useRef<number | null>(null);
-  const { overlay, onClose } = usePanelMotion(open, source, finish);
+  const { overlay, present, state, instant: isInstant, onClose } =
+    usePanelMotion(open, source, finish, instant);
 
   const organization = "planner" in activePerson;
   const items = useMemo(() => {
@@ -797,7 +822,7 @@ export function ServiceCommandModal({
         ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k")
       ) {
         e.preventDefault();
-        onClose();
+        onClose("keyboard");
       } else if (e.target !== inputRef.current || e.isComposing) return;
       else if (e.key === "ArrowDown") {
         e.preventDefault();
@@ -824,17 +849,7 @@ export function ServiceCommandModal({
     const current = inputRef.current
       ?.closest(".wl-cmd-box")
       ?.querySelector<HTMLElement>("[aria-selected=true]");
-    if (!current) {
-      previousHighlight.current = null;
-      return;
-    }
-    const delta =
-      (previousHighlight.current ?? current.offsetTop) - current.offsetTop;
-    current.style.setProperty(
-      "--selection-y",
-      Math.max(-68, Math.min(68, delta)) + "px",
-    );
-    previousHighlight.current = current.offsetTop;
+    if (!current) return;
     const list = current.parentElement;
     if (!list) return;
     if (!activeIndex) list.scrollTop = 0;
@@ -847,17 +862,20 @@ export function ServiceCommandModal({
     }
   }, [activeIndex, open, query]);
 
-  if (!open) return null;
+  if (!present) return null;
 
   return (
     <div
       ref={overlay}
       className="wl-cmd-backdrop"
+      data-state={state}
+      data-instant={isInstant || undefined}
+      inert={state === "closing"}
       role="dialog"
       aria-modal="true"
       aria-label="Search TalentGro services"
       onClick={(e) => {
-        if (e.target === e.currentTarget) onClose();
+        if (e.target === e.currentTarget) onClose("backdrop");
       }}
     >
       <div className="wl-cmd-box">
@@ -872,26 +890,41 @@ export function ServiceCommandModal({
               items[activeIndex] ? `service-option-${activeIndex}` : undefined
             }
             type="search"
+            enterKeyHint="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder={
               organization
-                ? "Search organization services"
-                : "Search individual services"
+                ? "Search organization programs…"
+                : "Search individual services…"
             }
             aria-label={
               organization
-                ? "Search organization services"
+                ? "Search organization programs"
                 : "Search individual services"
             }
           />
+          {query && (
+            <button
+              type="button"
+              className="wl-clear-btn"
+              aria-label="Clear search query"
+              onClick={() => {
+                setQuery("");
+                inputRef.current?.focus();
+              }}
+            >
+              <X size={13} aria-hidden="true" />
+            </button>
+          )}
           <button
             type="button"
             className="wl-cmd-esc"
-            onClick={onClose}
+            onClick={() => onClose("button")}
             aria-label="Close search"
           >
-            <span>ESC</span> <X size={18} aria-hidden="true" />
+            <span>ESC</span>
+            <X size={16} aria-hidden="true" />
           </button>
         </div>
 
@@ -903,13 +936,16 @@ export function ServiceCommandModal({
         >
           <div className="wl-cmd-section-label" aria-live="polite">
             {query.trim()
-              ? `${items.length} matching services`
+              ? `${items.length} matching ${items.length === 1 ? "service" : "services"}`
               : "Suggested services"}
           </div>
           {items.length === 0 ? (
             <div className="wl-cmd-empty">
               <p>No exact match for “{query}”.</p>
-              <Link href={enquiryFor(activePerson)} onClick={onClose}>
+              <Link
+                href={enquiryFor(activePerson)}
+                onClick={() => onClose("external")}
+              >
                 Ask TalentGro <ArrowRight size={14} aria-hidden="true" />
               </Link>
             </div>
@@ -931,7 +967,7 @@ export function ServiceCommandModal({
                   }}
                   onClick={() => {
                     remember(person);
-                    onClose();
+                    onClose("external");
                   }}
                 >
                   <span className="wl-custom-icon-box">
@@ -963,7 +999,10 @@ export function ServiceCommandModal({
             <kbd>↑</kbd> <kbd>↓</kbd> move · <kbd>↵</kbd> open · <kbd>esc</kbd>{" "}
             close
           </span>
-          <Link href={enquiryFor(activePerson)} onClick={onClose}>
+          <Link
+            href={enquiryFor(activePerson)}
+            onClick={() => onClose("external")}
+          >
             Contact team <ArrowUpRight size={13} aria-hidden="true" />
           </Link>
         </div>

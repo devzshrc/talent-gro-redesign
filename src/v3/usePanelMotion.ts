@@ -1,157 +1,125 @@
-import { useLayoutEffect, useRef } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 
 export type PanelSource = { element: HTMLElement; rect: DOMRect };
+
 export function sourceFor(element: HTMLElement): PanelSource {
   return { element, rect: element.getBoundingClientRect() };
 }
 
-// The panel travels as one surface. Clip its edges to keep the type at native size.
+/**
+ * Interruptible, compositor-driven modal presence & focus management.
+ * - State changes immediately on close; pointer-events release on frame 0 so clicks
+ *   behind a closing modal are never swallowed.
+ * - Keyboard-initiated opens (instant = true) appear in 0ms with zero delay.
+ * - Pointer-initiated opens scale smoothly from 0.96 -> 1 at center.
+ * - Scrollbar width is compensated during body scroll lock to prevent layout shift.
+ */
 export function usePanelMotion(
   open: boolean,
   source: PanelSource | null,
   close: () => void,
+  instant = false,
 ) {
   const overlay = useRef<HTMLDivElement>(null);
-  const dismiss = useRef(close);
-  const done = useRef(close);
-  done.current = close;
+  const [present, setPresent] = useState(open);
+  const lastTrigger = useRef<HTMLElement | null>(null);
+  const closeReason = useRef<"keyboard" | "button" | "backdrop" | "external">(
+    "external",
+  );
+
+  if (open && !present) {
+    setPresent(true);
+  }
+
   useLayoutEffect(() => {
-    const layer = overlay.current;
-    const panel = layer?.firstElementChild as HTMLElement | null;
-    if (!open || !layer || !panel) return;
-    const reduce = matchMedia("(prefers-reduced-motion: reduce)");
-    const oldOverflow = document.documentElement.style.overflow;
-    document.documentElement.style.overflow = "hidden";
-    const animations: Animation[] = [];
-    let closing = false;
-    const finish = () => done.current();
-    const easing = getComputedStyle(layer)
-      .getPropertyValue("--ease-smooth-out")
-      .trim();
-    const shade = getComputedStyle(layer).backgroundColor;
-    const clear = "rgba(20,22,26,0)";
-    const expanded = {
-      transform: "translate3d(0,0,0)",
-      clipPath: "inset(-96px -96px -120px -96px round 14px)",
-      opacity: 1,
-    };
-    // Keep the shadow outside the moving edge until the surface settles.
-    const edge = { clipPath: "inset(0px 0px 0px 0px round 14px)" };
-    function origin(box: DOMRect, start?: DOMRect) {
-      if (!start?.width || !start.height)
-        return { ...expanded, transform: "translateY(-8px)", opacity: 0 };
-      const inset = (box.width - start.width) / 2;
-      const x = start.left - box.left - inset;
-      const y = start.top - box.top;
-      return {
-        transform: `translate3d(${x}px,${y}px,0)`,
-        clipPath: `inset(0px ${inset}px calc(100% - ${start.height}px) ${inset}px round 12px)`,
-        opacity: 0,
-      };
+    if (!open) return;
+    lastTrigger.current =
+      source?.element ?? (document.activeElement as HTMLElement | null);
+    closeReason.current = "external";
+
+    const doc = document.documentElement;
+    const scrollbar = window.innerWidth - doc.clientWidth;
+    const prevOverflow = doc.style.overflow;
+    const prevPadding = doc.style.paddingRight;
+    doc.style.overflow = "hidden";
+    if (scrollbar > 0) {
+      doc.style.paddingRight = `${scrollbar}px`;
     }
-    if (!reduce.matches) {
-      const from = origin(panel.getBoundingClientRect(), source?.rect);
-      animations.push(
-        panel.animate(
-          [
-            from,
-            { opacity: 1, offset: 0.28 },
-            { ...edge, offset: 0.9 },
-            expanded,
-          ],
-          { duration: 350, easing },
-        ),
-        layer.animate(
-          [{ backgroundColor: clear }, { backgroundColor: shade }],
-          { duration: 250, easing },
-        ),
-      );
-    }
-    dismiss.current = () => {
-      if (closing) return;
-      closing = true;
-      if (!animations.length || reduce.matches) {
-        finish();
-        return;
+
+    return () => {
+      doc.style.overflow = prevOverflow;
+      doc.style.paddingRight = prevPadding;
+
+      // Restore focus to the trigger when closed via Escape or close button,
+      // but never yank focus away if the user clicked a different element behind the backdrop.
+      if (closeReason.current !== "backdrop") {
+        const trigger = lastTrigger.current;
+        const target =
+          trigger?.isConnected &&
+          trigger.getClientRects().length &&
+          !trigger.closest("[inert]")
+            ? trigger
+            : document.querySelector<HTMLElement>(".wl-nav-search");
+        target?.focus({ preventScroll: true });
       }
-      // Capture the visible frame before cancelling an interrupted entrance.
-      const settled = animations[0]?.playState === "finished";
-      const style = getComputedStyle(panel);
-      const current = {
-        transform:
-          style.transform === "none" ? expanded.transform : style.transform,
-        clipPath:
-          style.clipPath === "none" ? expanded.clipPath : style.clipPath,
-        opacity: Number(style.opacity),
-      };
-      const backgroundColor = getComputedStyle(layer).backgroundColor;
-      for (const animation of animations) animation.cancel();
-      const trigger = source?.element;
-      const target =
-        trigger?.getClientRects().length && !trigger.closest("[inert]")
-          ? trigger
-          : document.querySelector<HTMLElement>(".wl-nav-search");
-      const to = origin(
-        panel.getBoundingClientRect(),
-        target?.getBoundingClientRect(),
-      );
-      const timing = {
-        duration: 250,
-        easing: "cubic-bezier(.36,0,.2,1)",
-        fill: "forwards" as const,
-      };
-      const exit = panel.animate(
-        [
-          current,
-          ...(settled ? [{ ...edge, offset: 0.1 }] : []),
-          { opacity: current.opacity * 0.96, offset: 0.78 },
-          to,
-        ],
-        timing,
-      );
-      animations.push(
-        exit,
-        layer.animate(
-          [{ backgroundColor }, { backgroundColor: clear }],
-          timing,
-        ),
-      );
-      exit.onfinish = finish;
     };
+  }, [open, source]);
+
+  // Keep DOM mounted briefly while closing so CSS transition can finish cleanly.
+  // Cancels immediately if re-opened mid-close.
+  useEffect(() => {
+    if (open) {
+      setPresent(true);
+      return;
+    }
+    if (!present) return;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduced) {
+      setPresent(false);
+      return;
+    }
+    const timer = window.setTimeout(() => setPresent(false), 180);
+    return () => window.clearTimeout(timer);
+  }, [open, present]);
+
+  // Trap Tab focus inside the open modal dialog.
+  useEffect(() => {
+    const layer = overlay.current;
+    if (!open || !layer) return;
+    const panel = layer.firstElementChild as HTMLElement | null;
+    if (!panel) return;
     const onTab = (e: KeyboardEvent) => {
       if (e.key !== "Tab") return;
       const controls = panel.querySelectorAll<HTMLElement>(
-        "input,textarea,button:not(:disabled),a[href]",
+        'input:not(:disabled),textarea:not(:disabled),button:not(:disabled),a[href],[tabindex]:not([tabindex="-1"])',
       );
-      const first = controls[0],
-        last = controls[controls.length - 1];
+      const first = controls[0];
+      const last = controls[controls.length - 1];
       if (!first || !last) return;
-      if (e.shiftKey && e.target === first) {
+      if (e.shiftKey && document.activeElement === first) {
         e.preventDefault();
         last.focus();
-      }
-      if (!e.shiftKey && e.target === last) {
+      } else if (!e.shiftKey && document.activeElement === last) {
         e.preventDefault();
         first.focus();
       }
     };
     layer.addEventListener("keydown", onTab);
-    return () => {
-      layer.removeEventListener("keydown", onTab);
-      document.documentElement.style.overflow = oldOverflow;
-      for (const a of animations) {
-        a.onfinish = null;
-        a.cancel();
-      }
-      const trigger = source?.element;
-      const target =
-        trigger?.isConnected &&
-        trigger.getClientRects().length &&
-        !trigger.closest("[inert]")
-          ? trigger
-          : document.querySelector<HTMLElement>(".wl-nav-search");
-      target?.focus({ preventScroll: true });
-    };
-  }, [open]);
-  return { overlay, onClose: () => dismiss.current() };
+    return () => layer.removeEventListener("keydown", onTab);
+  }, [open, present]);
+
+  const onClose = (
+    reason: "keyboard" | "button" | "backdrop" | "external" = "button",
+  ) => {
+    closeReason.current = reason;
+    close();
+  };
+
+  return {
+    overlay,
+    present,
+    state: open ? ("open" as const) : ("closing" as const),
+    instant: open && instant,
+    onClose,
+  };
 }

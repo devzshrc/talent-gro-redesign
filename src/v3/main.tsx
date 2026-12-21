@@ -2,9 +2,9 @@ import { sourceFor, type PanelSource } from "./usePanelMotion";
 import { createRoot } from "react-dom/client";
 import { useState, useEffect, useLayoutEffect, useRef } from "react";
 import {
-  ArrowDown,
   ArrowRight,
   ArrowUpRight,
+  ChevronDown,
   Menu,
   Search,
   X,
@@ -27,46 +27,81 @@ import {
   type QuickServiceTarget,
 } from "./WavelengthShell";
 import { Studio } from "./Studio";
-import "./campus.css";
-import "./journal.css";
-import "./finishing.css";
 import "./signal.css";
 import "./motion.css";
 
 import { art } from "./Guide";
 
-function Login({ onOpen }: { onOpen: () => void }) {
-  const ref = useRef<HTMLDetailsElement>(null);
+function Login({
+  open,
+  onOpenChange,
+}: {
+  open: boolean;
+  onOpenChange: (next: boolean) => void;
+}) {
+  const ref = useRef<HTMLDivElement>(null);
+  const triggerRef = useRef<HTMLButtonElement>(null);
+
   useEffect(() => {
-    const dismiss = (event: Event) => {
-      if (ref.current && !ref.current.contains(event.target as Node))
-        ref.current.open = false;
+    if (!open) return;
+    const dismiss = (event: PointerEvent) => {
+      if (ref.current && !ref.current.contains(event.target as Node)) {
+        onOpenChange(false);
+      }
+    };
+    const onFocusOut = (event: FocusEvent) => {
+      if (ref.current && !ref.current.contains(event.target as Node)) {
+        onOpenChange(false);
+      }
+    };
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        onOpenChange(false);
+        triggerRef.current?.focus();
+      }
     };
     document.addEventListener("pointerdown", dismiss);
-    document.addEventListener("focusin", dismiss);
+    document.addEventListener("focusin", onFocusOut);
+    document.addEventListener("keydown", onKey);
     return () => {
       document.removeEventListener("pointerdown", dismiss);
-      document.removeEventListener("focusin", dismiss);
+      document.removeEventListener("focusin", onFocusOut);
+      document.removeEventListener("keydown", onKey);
     };
-  }, []);
+  }, [open, onOpenChange]);
+
   return (
-    <details
-      className="tg-login"
-      onToggle={(event) => { if (event.currentTarget.open) onOpen(); }}
-      ref={ref}
-      onKeyDown={(e) => {
-        if (e.key === "Escape" && ref.current) {
-          ref.current.open = false;
-          ref.current.querySelector("summary")?.focus();
-        }
-      }}
-    >
-      <summary className="tg-action">
-        Log in <ArrowDown size={14} aria-hidden="true" />
-      </summary>
-      <div>
+    <div className="tg-login" ref={ref}>
+      <button
+        ref={triggerRef}
+        type="button"
+        className={`tg-action ${open ? "is-open" : ""}`}
+        aria-expanded={open}
+        aria-haspopup="menu"
+        aria-controls="tg-login-menu"
+        onClick={() => onOpenChange(!open)}
+      >
+        <span>Log in</span>
+        <ChevronDown size={14} aria-hidden="true" />
+      </button>
+      <div
+        id="tg-login-menu"
+        className="tg-login-panel"
+        role="menu"
+        aria-label="Choose your TalentGro login portal"
+        data-open={open}
+        inert={!open}
+      >
         {platforms.map(([name, desc, url]) => (
-          <a key={name} href={url} target="_blank" rel="noopener noreferrer">
+          <a
+            key={name}
+            role="menuitem"
+            href={url}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => onOpenChange(false)}
+          >
             <span>
               <strong>{name}</strong>
               <small>{desc}</small>
@@ -75,7 +110,7 @@ function Login({ onOpen }: { onOpen: () => void }) {
           </a>
         ))}
       </div>
-    </details>
+    </div>
   );
 }
 
@@ -83,14 +118,36 @@ function Edition() {
   const { home, person, entry, requested, library, refresh } =
     useEditionPage();
   const [menu, toggle] = useState(false);
+  const [servicesOpen, setServicesOpen] = useState(false);
+  const [loginOpen, setLoginOpen] = useState(false);
   const source = useRef<PanelSource | null>(null);
   const [cmdOpen, setCmdOpen] = useState(false);
+  const [cmdInstant, setCmdInstant] = useState(false);
   const [quickTarget, setQuickTarget] = useState<QuickServiceTarget | null>(
     null,
   );
   const org = "planner" in person;
   const hubspot = !org;
 
+  // Keep mobile status bar theme-color synced with the top bar.
+  useEffect(() => {
+    const meta = document.querySelector<HTMLMetaElement>(
+      'meta[name="theme-color"]',
+    );
+    if (meta) meta.content = org ? "#202735" : "#1e1e1c";
+  }, [org]);
+
+  // Close menus on viewport resize past mobile breakpoint.
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 1061px)");
+    const onChange = () => {
+      if (mq.matches) toggle(false);
+    };
+    mq.addEventListener("change", onChange);
+    return () => mq.removeEventListener("change", onChange);
+  }, []);
+
+  // Global keyboard shortcuts: ⌘K / Ctrl+K and / open command palette instantly (0ms).
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       const target = e.target as HTMLElement | null;
@@ -102,15 +159,23 @@ function Edition() {
       if (quickTarget || cmdOpen) return;
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
         e.preventDefault();
-        source.current = sourceFor(
-          document.querySelector<HTMLElement>(".wl-nav-search")!,
-        );
+        const searchBtn =
+          document.querySelector<HTMLElement>(".wl-nav-search");
+        if (searchBtn) source.current = sourceFor(searchBtn);
+        setServicesOpen(false);
+        setLoginOpen(false);
+        toggle(false);
+        setCmdInstant(true);
         setCmdOpen(true);
       } else if (!typing && e.key === "/" && !e.metaKey && !e.ctrlKey) {
-        source.current = sourceFor(
-          document.querySelector<HTMLElement>(".wl-nav-search")!,
-        );
         e.preventDefault();
+        const searchBtn =
+          document.querySelector<HTMLElement>(".wl-nav-search");
+        if (searchBtn) source.current = sourceFor(searchBtn);
+        setServicesOpen(false);
+        setLoginOpen(false);
+        toggle(false);
+        setCmdInstant(true);
         setCmdOpen(true);
       }
     };
@@ -132,11 +197,11 @@ function Edition() {
     )
       return;
 
-    // Move only the changed content. Keep the finder frame and page landmarks stable.
+    // Move only the changed copy. Keep layout frame and controls grounded.
     const direction = org ? 1 : -1;
-    const easing = getComputedStyle(root)
-      .getPropertyValue("--page-slide-ease")
-      .trim();
+    const easing =
+      getComputedStyle(root).getPropertyValue("--page-slide-ease").trim() ||
+      "cubic-bezier(0.22, 1, 0.36, 1)";
     const animations: Animation[] = [];
     function reveal(
       selector: string,
@@ -154,20 +219,26 @@ function Edition() {
               },
               { opacity: 1, transform: "translate3d(0, 0, 0)" },
             ],
-            { duration: 280, delay, easing, fill: "backwards" },
+            { duration: 240, delay, easing, fill: "backwards" },
           ),
         );
       });
     }
-    reveal(".wl-hero-copy h1", 18, 0);
-    reveal(".wl-hero-copy p", 14, 28);
-    reveal(".wl-hero-actions", 10, 50);
-    reveal(".wl-app-chrome-left", 12, 95, 0.7);
-    reveal(".wl-app-toolbar", 8, 95, 0.75);
+    reveal(".wl-hero-copy h1", 14, 0);
+    reveal(".wl-hero-copy p", 10, 24);
+    reveal(".wl-hero-actions", 8, 44);
 
     animations.push(...traceAudienceChange(root, org));
     return () => animations.forEach((animation) => animation.cancel());
   }, [org]);
+
+  function openSearchFromPointer() {
+    setServicesOpen(false);
+    setLoginOpen(false);
+    toggle(false);
+    setCmdInstant(false);
+    setCmdOpen(true);
+  }
 
   function selectAudience(next: Person) {
     remember(next);
@@ -177,6 +248,8 @@ function Edition() {
 
   function handleModeSwitch() {
     toggle(false);
+    setServicesOpen(false);
+    setLoginOpen(false);
     refresh();
     window.scrollTo({ top: 0, behavior: "instant" });
   }
@@ -202,18 +275,17 @@ function Edition() {
       <div className="wl-announce">
         {org ? (
           <>
-            <span>
-              PARAKH-NCERT certified · 15+ years mentoring educators across
-              1,000+ schools
-            </span>
-            <Link href="/collaborations">Collaborations</Link>
+            <span>PARAKH-NCERT certified · 1,000+ schools</span>
+            <Link href="/collaborations">
+              Collaborations <ArrowRight size={13} aria-hidden="true" />
+            </Link>
           </>
         ) : (
           <>
-            <span>
-              Explore careers and skills from Class 6 onwards
-            </span>
-            <Link href="/courses">Browse courses</Link>
+            <span>Explore careers &amp; skills from Class 6+</span>
+            <Link href="/courses">
+              Browse courses <ArrowRight size={13} aria-hidden="true" />
+            </Link>
           </>
         )}
       </div>
@@ -225,14 +297,13 @@ function Edition() {
           aria-label="Primary navigation"
           onKeyDown={(e) => {
             if (e.key === "Escape" && menu) {
+              e.preventDefault();
               toggle(false);
+              setServicesOpen(false);
               e.currentTarget
                 .querySelector<HTMLButtonElement>(".tg-menu")
                 ?.focus();
             }
-          }}
-          onBlur={(e) => {
-            if (!e.currentTarget.contains(e.relatedTarget)) toggle(false);
           }}
         >
           <AudienceTabs
@@ -244,18 +315,23 @@ function Edition() {
             id="navigation"
             data-open={menu}
             onClick={(e) => {
-              if ((e.target as Element).closest("a")) toggle(false);
+              if ((e.target as Element).closest("a")) {
+                toggle(false);
+                setServicesOpen(false);
+              }
             }}
           >
             <NavServiceMenu
               organization={org}
               activePerson={person}
-              onOpenSearch={() => {
-                toggle(false);
-                setCmdOpen(true);
+              open={servicesOpen}
+              onOpenChange={(next) => {
+                setServicesOpen(next);
+                if (next) setLoginOpen(false);
               }}
+              onOpenSearch={openSearchFromPointer}
             />
-            {org && <Link href="/collaborations">Collaborations</Link>}
+            <Link href="/collaborations">Collaborations</Link>
             <Link href="/blog">Resources</Link>
             <Link href="/about-us">About</Link>
           </div>
@@ -263,29 +339,60 @@ function Edition() {
             type="button"
             className="wl-nav-search"
             aria-label="Search all TalentGro services"
-            onClick={() => setCmdOpen(true)}
+            onClick={openSearchFromPointer}
           >
             <Search size={15} aria-hidden="true" />
             <span>Search</span>
             <kbd>⌘K</kbd>
           </button>
-          <Login onOpen={() => toggle(false)} />
+          <Login
+            open={loginOpen}
+            onOpenChange={(next) => {
+              setLoginOpen(next);
+              if (next) {
+                toggle(false);
+                setServicesOpen(false);
+              }
+            }}
+          />
           <button
             type="button"
             className="tg-menu"
-            aria-label="Toggle navigation menu"
+            aria-label={
+              menu ? "Close navigation menu" : "Open navigation menu"
+            }
             aria-controls="navigation"
             aria-expanded={menu}
-            onClick={() => toggle(!menu)}
+            onClick={() => {
+              const next = !menu;
+              toggle(next);
+              if (next) setLoginOpen(false);
+              else setServicesOpen(false);
+            }}
           >
-            {menu ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
+            {menu ? (
+              <X size={20} aria-hidden="true" />
+            ) : (
+              <Menu size={20} aria-hidden="true" />
+            )}
           </button>
         </div>
       </div>
 
+      <div
+        className="wl-mobile-backdrop"
+        data-open={menu}
+        aria-hidden="true"
+        onClick={() => {
+          toggle(false);
+          setServicesOpen(false);
+        }}
+      />
+
       <ServiceCommandModal
         source={source.current}
         open={cmdOpen}
+        instant={cmdInstant}
         onClose={() => setCmdOpen(false)}
         activePerson={person}
       />
@@ -307,8 +414,13 @@ function Edition() {
           <AudiencePage
             person={person}
             onSelectAudience={selectAudience}
-            onOpenSearch={() => setCmdOpen(true)}
-            onQuickFinish={(p, s) => setQuickTarget({ person: p, service: s })}
+            onOpenSearch={openSearchFromPointer}
+            onQuickFinish={(p, s) => {
+              setServicesOpen(false);
+              setLoginOpen(false);
+              toggle(false);
+              setQuickTarget({ person: p, service: s });
+            }}
           />
         </div>
       ) : entry ? (
@@ -336,7 +448,7 @@ function Edition() {
               <button
                 type="button"
                 className="wl-btn-outline"
-                onClick={() => setCmdOpen(true)}
+                onClick={openSearchFromPointer}
               >
                 <Search size={15} aria-hidden="true" />
                 Search services

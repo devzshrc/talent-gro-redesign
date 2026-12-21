@@ -25,6 +25,7 @@ function crossing(
 }
 
 export function traceAudienceChange(root: HTMLElement, org: boolean) {
+  if (root.clientWidth <= 1080) return [];
   const tracks = root.querySelectorAll<SVGPathElement>(".route-pulse");
   const style = getComputedStyle(root);
   const orange = style.getPropertyValue("--hs-core").trim();
@@ -45,7 +46,7 @@ export function traceAudienceChange(root: HTMLElement, org: boolean) {
         { strokeDashoffset: "-100", stroke: blue, opacity: 0 },
       ],
       {
-        duration: 700,
+        duration: 620,
         delay: (2 - i) * 24,
         direction: org ? "normal" : "reverse",
         easing: "cubic-bezier(.32,0,.68,1)",
@@ -63,34 +64,48 @@ export function RouteLines({ footer = false }: { footer?: boolean }) {
     const host = node.parentElement!;
     const reduce = matchMedia("(prefers-reduced-motion: reduce)");
     let frame = 0;
+    let active = false;
+
     const draw = () => {
       frame = 0;
+      if (!active) return;
       const rect = host.getBoundingClientRect();
       const end = reduce.matches
-        ? rect.height
-        : Math.min(rect.height, Math.max(0, innerHeight * 0.85 - rect.top));
-      for (const svg of node.querySelectorAll(".route-side")) {
+        ? rect.height + 160
+        : Math.min(
+            rect.height + 160,
+            Math.max(0, innerHeight * 0.86 - rect.top),
+          );
+      const fade = reduce.matches
+        ? "none"
+        : `linear-gradient(to bottom, #000 0px, #000 ${Math.max(0, end - 140)}px, transparent ${end}px)`;
+      for (const svg of node.querySelectorAll<SVGSVGElement>(".route-side")) {
         const lit = svg.querySelector<SVGGElement>(".route-lit")!;
-        lit.style.clipPath =
-          "inset(0 0 " + Math.max(0, rect.height - end) + "px 0) view-box";
+        lit.style.maskImage = fade;
+        lit.style.webkitMaskImage = fade;
       }
     };
     const request = () => {
-      if (!frame) frame = requestAnimationFrame(draw);
+      if (active && !frame) frame = requestAnimationFrame(draw);
     };
     const layout = () => {
-      const w = host.clientWidth,
-        h = host.offsetHeight;
+      const w = host.clientWidth;
+      const h = host.offsetHeight;
+      active = w > 1080;
+      if (!active) return;
       const margin = Math.max(w * 0.04, (w - 1140) / 2);
       const rail = Math.min(margin * 0.48, 88);
       const gap = Math.min(6, margin * 0.12);
-      const wide = w >= 980;
+      const wide = w >= 1080;
       const reach = wide ? Math.min((w - 610) / 2, rail + 235) : rail;
       // Keep the return bend above the portraits, including their hover lift.
       const portraits = host.querySelector(".finder-friends");
       const top = portraits
-        ? portraits.getBoundingClientRect().top - host.getBoundingClientRect().top - 6
-        : (host.querySelector(".wl-hero-stage")?.getBoundingClientRect().height ?? 0);
+        ? portraits.getBoundingClientRect().top -
+          host.getBoundingClientRect().top -
+          6
+        : (host.querySelector(".wl-hero-stage")?.getBoundingClientRect()
+            .height ?? 0);
       node
         .querySelectorAll<SVGSVGElement>(".route-side")
         .forEach((svg, side) => {
@@ -157,12 +172,14 @@ export function RouteLines({ footer = false }: { footer?: boolean }) {
     <div className="route-lines" ref={ref} aria-hidden="true">
       {[0, 1].map((i) => (
         <svg key={i} className="route-side" fill="none">
-          <g opacity=".24">{lines}</g>
+          <g opacity=".2">{lines}</g>
           <g className="route-lit" opacity=".82">
             {lines}
           </g>
           <g className="route-flow" stroke="white" strokeLinecap="round">
-            {colors.map(color=><path key={color} />)}
+            {colors.map((color) => (
+              <path key={color} />
+            ))}
           </g>
         </svg>
       ))}

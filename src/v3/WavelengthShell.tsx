@@ -1,4 +1,4 @@
-import {accessLabel} from "./availability";
+import { accessLabel } from "./availability";
 import { usePanelMotion, type PanelSource } from "./usePanelMotion";
 import { RouteLines } from "./RouteLines";
 import { useEffect, useRef, useState } from "react";
@@ -31,10 +31,16 @@ export type QuickServiceTarget = {
   service: ReturnType<typeof services>[number];
 };
 
+function statusTone(label: string) {
+  if (label === "Available now") return "is-live";
+  if (label === "Available for groups") return "is-group";
+  return "is-enquiry";
+}
+
 /**
  * 5-Second Service Completion Modal:
  * Gives any visitor a 1-click direct launch OR a prefilled, ready-to-send/copy
- * TalentGro enquiry for the exact service they picked — zero friction.
+ * TalentGro enquiry for the exact service they picked — zero friction, 100% interruptible.
  */
 export function QuickFinishModal({
   target,
@@ -48,12 +54,19 @@ export function QuickFinishModal({
   const [draft, setDraft] = useState("");
   const [copied, setCopied] = useState(false);
   const closeRef = useRef<HTMLButtonElement>(null);
-  const { overlay, onClose } = usePanelMotion(!!target, source, finish);
+  const copyTimer = useRef<number | null>(null);
+  const lastTarget = useRef<QuickServiceTarget | null>(null);
+  if (target) lastTarget.current = target;
+
+  const { overlay, present, state, onClose } = usePanelMotion(
+    !!target,
+    source,
+    finish,
+    false,
+  );
 
   useEffect(() => {
-    if (!target) {
-      return;
-    }
+    if (!target) return;
     const { person, service } = target;
     const topic = `${person.name} · ${service.name}`;
     const preset =
@@ -66,20 +79,27 @@ export function QuickFinishModal({
   }, [target]);
 
   useEffect(() => {
+    return () => {
+      if (copyTimer.current) window.clearTimeout(copyTimer.current);
+    };
+  }, []);
+
+  useEffect(() => {
     if (!target) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
         e.preventDefault();
-        onClose();
+        onClose("keyboard");
       }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [target, onClose]);
 
-  if (!target) return null;
+  const active = target ?? lastTarget.current;
+  if (!present || !active) return null;
 
-  const { person, service } = target;
+  const { person, service } = active;
   const isOrg = "planner" in person;
   const status = accessLabel(person, service);
   const subject = `${person.name} · ${service.name}`;
@@ -89,37 +109,49 @@ export function QuickFinishModal({
     try {
       await navigator.clipboard.writeText(`${subject}\n\n${draft}`);
       setCopied(true);
-      setTimeout(() => setCopied(false), 2200);
-    } catch {}
+      if (copyTimer.current) window.clearTimeout(copyTimer.current);
+      copyTimer.current = window.setTimeout(() => setCopied(false), 2200);
+    } catch {
+      const textarea = document.getElementById(
+        "wl-quick-draft",
+      ) as HTMLTextAreaElement | null;
+      textarea?.focus();
+      textarea?.select();
+    }
   }
 
   return (
     <div
       ref={overlay}
       className="wl-cmd-backdrop"
+      data-state={state}
+      inert={state === "closing"}
       role="dialog"
       aria-modal="true"
       aria-labelledby="wl-quick-title"
       onClick={(e) => {
-        if (e.target === e.currentTarget) onClose();
+        if (e.target === e.currentTarget) onClose("backdrop");
       }}
     >
       <div className={`wl-quick-modal ${isOrg ? "" : "wl-hubspot"}`}>
         <div className="wl-quick-head">
-          <div>
-            <span className="wl-mono-badge">
-              {person.nav} · {status}
-            </span>
+          <div className="wl-quick-title-group">
+            <div className="wl-quick-meta">
+              <span className="wl-mono-badge">{person.nav}</span>
+              <span className={`wl-status-tag ${statusTone(status)}`}>
+                {status}
+              </span>
+            </div>
             <h2 id="wl-quick-title">{service.name}</h2>
           </div>
           <button
             ref={closeRef}
             type="button"
             className="wl-quick-close"
-            aria-label="Close quick action"
-            onClick={onClose}
+            aria-label="Close quick enquiry"
+            onClick={() => onClose("button")}
           >
-            <X size={17} aria-hidden="true" />
+            <X size={16} aria-hidden="true" />
           </button>
         </div>
 
@@ -128,21 +160,24 @@ export function QuickFinishModal({
 
           {/* Direct 1-click finish options */}
           <div className="wl-quick-direct">
-            {(status==="Available now"||status==="Available for groups") && <a
-              className={isOrg ? "wl-btn-blue" : "wl-btn-primary"}
-              href={service.source}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              {service.action} on TalentGro{" "}
-              <ArrowUpRight size={15} aria-hidden="true" />
-            </a>}
+            {(status === "Available now" ||
+              status === "Available for groups") && (
+              <a
+                className={isOrg ? "wl-btn-blue" : "wl-btn-primary"}
+                href={service.source}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {service.action} on TalentGro{" "}
+                <ArrowUpRight size={15} aria-hidden="true" />
+              </a>
+            )}
             <Link
               className="wl-btn-outline"
               href={aboutService(person, service.href)}
               onClick={() => {
                 remember(person);
-                onClose();
+                onClose("external");
               }}
             >
               Read full details <ArrowRight size={15} aria-hidden="true" />
@@ -154,11 +189,11 @@ export function QuickFinishModal({
             <div className="wl-quick-enquiry-head">
               <span className="wl-quick-step">
                 <Sparkles size={13} aria-hidden="true" />
-                Ready-to-send enquiry (editable)
+                Ready-to-send enquiry
               </span>
               <Link
                 href={enquiryFor(person, service.name)}
-                onClick={onClose}
+                onClick={() => onClose("external")}
                 className="wl-quick-page-link"
               >
                 Full contact page <ArrowUpRight size={13} aria-hidden="true" />
@@ -180,13 +215,13 @@ export function QuickFinishModal({
               </a>
               <button
                 type="button"
-                className="wl-mini-secondary"
+                className={`wl-mini-secondary ${copied ? "is-copied" : ""}`}
                 onClick={handleCopy}
               >
                 {copied ? (
                   <>
                     <Check size={14} aria-hidden="true" />
-                    Copied!
+                    Copied
                   </>
                 ) : (
                   <>
@@ -225,8 +260,33 @@ export function WavelengthFooter({
     <footer className={`wl-closing ${org ? "wl-org-theme" : "wl-hubspot"}`}>
       {home ? <RouteLines footer={true} /> : null}
       <div className="wl-closing-cta wl-container">
-        {home && <div className="journey-end" aria-hidden="true">{[0,1].map(side=><svg key={side} viewBox="0 0 300 42" preserveAspectRatio="none" fill="none">{["#ff8059","#ffcc69","#9b98ff","#75aaff","#52ccba"].map((color,i)=><path key={color} stroke={color} strokeWidth="2" d={`M0 ${5+i*8} H170 C230 ${5+i*8} 232 21 300 21`}/>)}</svg>)}<span className="journey-mark"><BrandMark/></span></div>}
-        <div className="wl-closing-copy">
+        {home && (
+          <div className="journey-end" aria-hidden="true">
+            {[0, 1].map((side) => (
+              <svg
+                key={side}
+                viewBox="0 0 300 42"
+                preserveAspectRatio="none"
+                fill="none"
+              >
+                {["#ff8059", "#ffcc69", "#9b98ff", "#75aaff", "#52ccba"].map(
+                  (color, i) => (
+                    <path
+                      key={color}
+                      stroke={color}
+                      strokeWidth="2"
+                      d={`M0 ${5 + i * 8} H170 C230 ${5 + i * 8} 232 21 300 21`}
+                    />
+                  ),
+                )}
+              </svg>
+            ))}
+            <span className="journey-mark">
+              <BrandMark />
+            </span>
+          </div>
+        )}
+        <div className={`wl-closing-copy ${home ? "is-centered" : ""}`}>
           {home ? (
             org ? (
               <>
@@ -236,7 +296,7 @@ export function WavelengthFooter({
                   ?
                 </h2>
                 <p className="wl-closing-sub">
-                  Tell us who the program is for, what they need to learn and when you want to start.
+                  Share who it is for and when you want to start.
                 </p>
                 <div className="wl-closing-actions">
                   <Link className="wl-btn-blue" href={enquiryFor(person)}>
@@ -282,8 +342,8 @@ export function WavelengthFooter({
                 ?
               </h2>
               <p className="wl-closing-sub">
-                Share your stage, group size, or goal — our team will guide you
-                to the exact program and next step.
+                Share your stage or group size and our team will suggest the
+                right program.
               </p>
               <div className="wl-closing-actions">
                 <Link
