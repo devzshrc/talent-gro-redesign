@@ -174,7 +174,7 @@ function LeaderOutfit({ index, trim }: { index: number; trim: string }) {
   );
 }
 
-function Portrait({
+export function Portrait({
   index: i,
   organization,
 }: {
@@ -364,9 +364,9 @@ function Portrait({
 }
 
 export function FinderFriends({
-  organization = false,
+  organization = false, onChoose,
 }: {
-  organization?: boolean;
+  organization?: boolean; onChoose?:(index:number)=>void;
 }) {
   const group = useRef<HTMLDivElement>(null);
   function greet(index: number) {
@@ -397,9 +397,15 @@ export function FinderFriends({
         <button
           type="button"
           key={name}
-          aria-label={`Wave to ${name}, the ${role}`}
+          aria-label={onChoose ? `Explore ${name}’s sample career path` : `Wave to ${name}, the ${role}`}
           className="finder-friend"
-          onClick={() => greet(i)}
+          onClick={() => {
+            greet(i);
+            if(onChoose){
+              onChoose(i);
+              document.getElementById("preview")?.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"instant":"smooth"});
+            }
+          }}
           onPointerEnter={(e) => {
             if (e.pointerType === "mouse") greet(i);
           }}

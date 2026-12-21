@@ -211,8 +211,7 @@ function Edition() {
         ) : (
           <>
             <span>
-              Career assessments, live internships across 14 fields &amp; free
-              career tools
+              Explore careers and skills from Class 6 onwards
             </span>
             <Link href="/courses">Browse courses</Link>
           </>

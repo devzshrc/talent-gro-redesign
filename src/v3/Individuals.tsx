@@ -1,10 +1,11 @@
+import {accessLabel} from "./availability";
+import {Journey,Preview} from "./Journey";
 import { FinderFriends } from "./FinderFriends";
 import { RouteLines } from "./RouteLines";
 import { useState } from "react";
 import { ArrowRight, ArrowUpRight, Check, Plus, Search } from "lucide-react";
 import {
   aboutService,
-  accessLabel,
   audiences,
   enquiryFor,
   homeFor,
@@ -32,246 +33,6 @@ import {
   StartupRocketIcon,
 } from "./CustomIcons";
 
-/* ---------- Interactive Feature Mockups (HubSpot Orange Primary) ---------- */
-
-function SchoolLearnerMockup() {
-  const [tab, setTab] = useState(0);
-  const tabs = [
-    {
-      label: "TG Career SPACE",
-      tag: "₹2,400 + GST · Class 6+",
-      rows: [
-        ["Strengths", "12 dimensions", "What comes naturally"],
-        ["Personality", "Holistic view", "How you think & work"],
-        ["Career Interests", "2 study paths", "India or study abroad"],
-        ["Aptitude", "Classes 6–12", "Words, numbers & shapes"],
-      ],
-      href: "/assessments",
-    },
-    {
-      label: "Counselling",
-      tag: "45-min video call",
-      rows: [
-        ["With Career SPACE", "₹5,500 + GST", "Assessment + 1-on-1 call"],
-        ["Call Only", "₹3,100 + GST", "If you already have reports"],
-        ["Subject Choice", "Class 9–12", "Streams & entrance routes"],
-        ["Parent Review", "Clear plan", "Next steps after the call"],
-      ],
-      href: "/career-counselling",
-    },
-    {
-      label: "Future Founders",
-      tag: "Classes 6–12",
-      rows: [
-        ["Idea Framing", "Mentor-led", "Spot a real problem"],
-        ["Prototype", "Hands-on", "Try your first concept"],
-        ["Mentor Pitch", "Live feedback", "Present to a panel"],
-        ["Study Abroad", "Optional path", "Country & college shortlist"],
-      ],
-      href: "/school-courses",
-    },
-  ] as const;
-
-  const active = tabs[tab]!;
-
-  return (
-    <div className="wl-mock-card">
-      <div className="wl-mock-head">
-        <div
-          className="wl-mock-tabs"
-          role="tablist"
-          aria-label="School student previews"
-        >
-          {tabs.map((t, i) => (
-            <button
-              key={t.label}
-              type="button"
-              role="tab"
-              aria-selected={i === tab}
-              className={i === tab ? "is-active" : ""}
-              onClick={() => setTab(i)}
-            >
-              {t.label}
-            </button>
-          ))}
-        </div>
-        <span className="wl-mock-pill wl-pill-hs">{active.tag}</span>
-      </div>
-      <div className="wl-mock-rows" key={tab}>
-        {active.rows.map(([left, mid, right]) => (
-          <div className="wl-mock-row" key={left}>
-            <span className="wl-mock-dot wl-dot-hs" aria-hidden="true" />
-            <strong>{left}</strong>
-            <span className="wl-mock-meta">{mid}</span>
-            <span className="wl-mock-val">{right}</span>
-          </div>
-        ))}
-      </div>
-      <div className="wl-mock-foot">
-        <span>For school students &amp; parents</span>
-        <Link href={aboutService(people[0], active.href)}>
-          Open {active.label} <ArrowUpRight size={13} aria-hidden="true" />
-        </Link>
-      </div>
-    </div>
-  );
-}
-
-function CollegeLearnerMockup() {
-  const [tab, setTab] = useState(0);
-  const tabs = [
-    {
-      label: "Internships",
-      badge: "Apply directly",
-      items: [
-        ["Online Format", "Remote mentor reviews", "Available now"],
-        ["Hybrid Format", "Flexible campus mix", "Available now"],
-        ["In-Person Format", "Hands-on workplace", "Available now"],
-        ["14 Fields", "Real project proof", "Credit check"],
-      ],
-      href: "/internship",
-    },
-    {
-      label: "Skill Courses",
-      badge: "Live classes",
-      items: [
-        ["AI & Automation", "Practical assignments", "Available now"],
-        ["Digital Marketing", "Campaign execution", "Available now"],
-        ["Sales & Communication", "Workplace fluency", "Available now"],
-        ["Startup Launchpad", "Prototype & pitch", "Available now"],
-      ],
-      href: "/college-courses",
-    },
-    {
-      label: "Free Tools",
-      badge: "₹0 · Free",
-      items: [
-        ["College Finder", "Fees, exams & rankings", "Free"],
-        ["Resume Builder", "Clean PDF download", "Free"],
-        ["Study Abroad", "Shortlists & guidance", "Available now"],
-        ["TG Career SPACE", "4 college paths", "₹2,400 + GST"],
-      ],
-      href: "/university-finder",
-    },
-  ] as const;
-
-  const active = tabs[tab]!;
-
-  return (
-    <div className="wl-mock-card">
-      <div className="wl-mock-head">
-        <div
-          className="wl-mock-tabs"
-          role="tablist"
-          aria-label="College student previews"
-        >
-          {tabs.map((t, i) => (
-            <button
-              key={t.label}
-              type="button"
-              role="tab"
-              aria-selected={i === tab}
-              className={i === tab ? "is-active" : ""}
-              onClick={() => setTab(i)}
-            >
-              {t.label}
-            </button>
-          ))}
-        </div>
-        <span className="wl-mock-pill wl-pill-hs">{active.badge}</span>
-      </div>
-      <div className="wl-mock-rows" key={tab}>
-        {active.items.map(([title, sub, status]) => (
-          <div className="wl-mock-row" key={title}>
-            <span className="wl-mock-dot wl-dot-hs" aria-hidden="true" />
-            <strong>{title}</strong>
-            <span className="wl-mock-meta">{sub}</span>
-            <span className="wl-mock-badge">{status}</span>
-          </div>
-        ))}
-      </div>
-      <div className="wl-mock-foot">
-        <span>For college &amp; university students</span>
-        <Link href={aboutService(people[1], active.href)}>
-          Open {active.label} <ArrowUpRight size={13} aria-hidden="true" />
-        </Link>
-      </div>
-    </div>
-  );
-}
-
-function ProfessionalMockup() {
-  const [preset, setPreset] = useState(0);
-  const presets = [
-    {
-      label: "Upskill for Work",
-      href: "/professional-courses",
-      steps: [
-        ["Automation & AI", "Practical tools for daily workflows"],
-        ["Digital Marketing", "Strategy & measurable campaigns"],
-        ["Sales Mastery", "Client conversations & pipeline"],
-        ["Communication", "Clear executive & team delivery"],
-      ],
-    },
-    {
-      label: "Switch Roles",
-      href: "/career-counselling?for=professionals",
-      steps: [
-        ["Clarify your move", "India or international career path"],
-        ["TG Career SPACE", "Strengths & personality baseline"],
-        ["45-min counselling", "Discuss realistic transition steps"],
-        ["Resume Builder", "Polish your résumé & download PDF"],
-      ],
-    },
-  ] as const;
-
-  const active = presets[preset]!;
-
-  return (
-    <div className="wl-mock-card">
-      <div className="wl-mock-head">
-        <div
-          className="wl-mock-tabs"
-          role="tablist"
-          aria-label="Working professional tracks"
-        >
-          {presets.map((p, i) => (
-            <button
-              key={p.label}
-              type="button"
-              role="tab"
-              aria-selected={i === preset}
-              className={i === preset ? "is-active" : ""}
-              onClick={() => setPreset(i)}
-            >
-              {p.label}
-            </button>
-          ))}
-        </div>
-        <span className="wl-mock-pill wl-pill-hs">Career growth</span>
-      </div>
-      <div className="wl-mock-rows" key={preset}>
-        {active.steps.map(([k, v], idx) => (
-          <div className="wl-mock-row" key={k}>
-            <span className="wl-mock-index">0{idx + 1}</span>
-            <strong>{k}</strong>
-            <span className="wl-mock-val">{v}</span>
-          </div>
-        ))}
-      </div>
-      <div className="wl-mock-foot">
-        <span>For working professionals</span>
-        <Link href={aboutService(people[2], active.href)}>
-          Open {active.label.toLowerCase()}{" "}
-          <ArrowUpRight size={13} aria-hidden="true" />
-        </Link>
-      </div>
-    </div>
-  );
-}
-
-/* ---------- Individuals Landing Page (HubSpot Orange Primary) ---------- */
-
 export function WavelengthIndividualsPage({
   person,
   onSelectAudience,
@@ -287,12 +48,11 @@ export function WavelengthIndividualsPage({
   ) => void;
 }) {
   const learnerGroups = audiences(false);
-  const [bentoRole, setBentoRole] = useState(1);
+  const [profile, setProfile] = useState(0);
   const [activeWalkStep, setActiveWalkStep] = useState(0);
   const [compareIdx, setCompareIdx] = useState(0);
   const [openFaq, setOpenFaq] = useState<number>(0);
 
-  const bentoPerson = learnerGroups[bentoRole] ?? learnerGroups[1]!;
   const personServices = services(person);
   const walk = walks[person.id];
   const safeWalkIdx = Math.min(activeWalkStep, walk.steps.length - 1);
@@ -343,20 +103,12 @@ export function WavelengthIndividualsPage({
       <section className="wl-hero" aria-label="Individual service finder">
         <div className="wl-hero-frame">
           <div className="wl-hero-stage">
-            <FinderFriends />
+            <FinderFriends onChoose={setProfile} />
             <div className="wl-hero-copy">
-              <h1>
-                Career guidance and{" "}
-                <span className="wl-hs-highlight">practical skills</span>
-              </h1>
-              <p>
-                Choose subjects from Class 6 onwards, find a college internship or build skills for work.
-              </p>
+              <h1>What are you <span className="wl-hs-highlight">good at?</span></h1>
+              <p>Explore your strengths, compare career paths and find a project to try next.</p>
               <div className="wl-hero-actions">
-                <a className="wl-btn-primary" href="#service-finder">
-                  Explore services{" "}
-                  <ArrowRight size={16} aria-hidden="true" />
-                </a>
+                <a className="wl-btn-primary" href="#preview">Try a sample report <ArrowRight size={16}/></a>
                 <button
                   type="button"
                   className="wl-btn-outline"
@@ -370,18 +122,7 @@ export function WavelengthIndividualsPage({
             </div>
           </div>
 
-          {/* Centerpiece HubSpot-Orange Hero Service Dashboard */}
-          <HeroServiceTable
-            organization={false}
-            activePerson={person}
-            onSelectAudience={(next) => {
-              onSelectAudience(next);
-              setActiveWalkStep(0);
-              setCompareIdx(0);
-              setOpenFaq(0);
-            }}
-            onQuickFinish={onQuickFinish}
-          />
+          <Journey person={person} select={next=>{onSelectAudience(next);setActiveWalkStep(0);setCompareIdx(0);setOpenFaq(0);}}/>
         </div>
       </section>
 
@@ -413,259 +154,26 @@ export function WavelengthIndividualsPage({
         </div>
       </section>
 
-      {/* 3. THREE LEARNER STAGES */}
-      <section className="wl-section wl-container" id="learner-paths">
-        <div className="wl-sec-header">
-          <h2>
-            Clear paths for <strong>every stage</strong>
-          </h2>
-          <p>
-            See transparent pricing, eligibility, and free tools before you
-            commit.
-          </p>
-        </div>
-
-        <div className="wl-feature-stack">
-          <article className="wl-feature-card">
-            <div className="wl-feature-visual wl-bg-hubspot">
-              <SchoolLearnerMockup />
-            </div>
-            <div className="wl-feature-body">
-              <div className="wl-feature-tag">
-                <span className="wl-tag-svg">
-                  <CareerCompassIcon size={22} />
-                </span>
-                <span>School Students · Class 6+</span>
-              </div>
-              <h3>Choose subjects with clarity</h3>
-              <p>
-                Map strengths and aptitude with TG Career SPACE, talk to a
-                counsellor, or pitch a prototype in Future Founders.
-              </p>
-              <div className="wl-feature-links">
-                <Link href={aboutService(people[0], "/assessments")}>
-                  TG Career SPACE <ArrowRight size={15} aria-hidden="true" />
-                </Link>
-                <Link href={aboutService(people[0], "/career-counselling")}>
-                  Career counselling{" "}
-                  <ArrowUpRight size={14} aria-hidden="true" />
-                </Link>
-              </div>
-            </div>
-          </article>
-
-          <article className="wl-feature-card wl-feature-reverse">
-            <div className="wl-feature-body">
-              <div className="wl-feature-tag">
-                <span className="wl-tag-svg">
-                  <InternshipBriefcaseIcon size={22} />
-                </span>
-                <span>College &amp; University Students</span>
-              </div>
-              <h3>Internships and real project proof</h3>
-              <p>
-                Apply directly across 14 fields, join live skill courses, or use
-                our free College Finder and Resume Builder.
-              </p>
-              <div className="wl-feature-links">
-                <Link href={aboutService(people[1], "/internship")}>
-                  Internships <ArrowRight size={15} aria-hidden="true" />
-                </Link>
-                <Link href={aboutService(people[1], "/college-courses")}>
-                  Live courses <ArrowUpRight size={14} aria-hidden="true" />
-                </Link>
-              </div>
-            </div>
-            <div className="wl-feature-visual wl-bg-peach">
-              <CollegeLearnerMockup />
-            </div>
-          </article>
-
-          <article className="wl-feature-card">
-            <div className="wl-feature-visual wl-bg-amber-soft">
-              <ProfessionalMockup />
-            </div>
-            <div className="wl-feature-body">
-              <div className="wl-feature-tag">
-                <span className="wl-tag-svg">
-                  <CoursesBookIcon size={22} />
-                </span>
-                <span>Working Professionals</span>
-              </div>
-              <h3>Practical skills for your next role</h3>
-              <p>
-                Learn automation, marketing, sales, and communication, refine
-                your résumé for free, or book a 1-on-1 counselling call.
-              </p>
-              <div className="wl-feature-links">
-                <Link href={aboutService(people[2], "/professional-courses")}>
-                  Browse courses <ArrowRight size={15} aria-hidden="true" />
-                </Link>
-                <Link href={aboutService(people[2], "/resume-builder")}>
-                  Free résumé builder{" "}
-                  <ArrowUpRight size={14} aria-hidden="true" />
-                </Link>
-              </div>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      {/* 4. CLEAN 4-CARD BENTO OVERVIEW */}
-      <section className="wl-section wl-container">
-        <div className="wl-sec-header wl-sec-centered">
-          <h2>Everything you need in one place</h2>
-          <p>Assessments, free tools, live courses, and internships.</p>
-        </div>
-
-        <div className="wl-bento-grid">
-          <div className="wl-bento-card wl-span-3">
-            <div className="wl-bento-top">
-              <span className="wl-tag-svg">
-                <SchoolCampusIcon size={22} />
-              </span>
-              <h3>Browse by Stage</h3>
-              <p>Pick your stage to see matching programs immediately.</p>
-            </div>
-            <div className="wl-bento-ui wl-bento-ui-pane">
-              <div
-                className="wl-mini-tab-bar"
-                role="tablist"
-                aria-label="Preview learner services by stage"
-              >
-                {learnerGroups.map((g, i) => (
-                  <button
-                    key={g.id}
-                    type="button"
-                    role="tab"
-                    aria-selected={bentoRole === i}
-                    className={bentoRole === i ? "is-active" : ""}
-                    onClick={() => setBentoRole(i)}
-                  >
-                    {g.nav}
-                  </button>
-                ))}
-              </div>
-              <div className="wl-mini-service-list" key={bentoPerson.id}>
-                {services(bentoPerson)
-                  .slice(0, 3)
-                  .map((s) => (
-                    <Link
-                      key={s.href}
-                      href={aboutService(bentoPerson, s.href)}
-                      onClick={() => remember(bentoPerson)}
-                    >
-                      <div>
-                        <strong>{s.name}</strong>
-                        <span>{s.goal}</span>
-                      </div>
-                      <ArrowUpRight size={14} aria-hidden="true" />
-                    </Link>
-                  ))}
-              </div>
-            </div>
-          </div>
-
-          <div className="wl-bento-card wl-span-2">
-            <div className="wl-bento-top">
-              <span className="wl-tag-svg">
-                <CareerCompassIcon size={22} />
-              </span>
-              <h3>TG Career SPACE</h3>
-              <p>Strengths, personality, and career matches in one report.</p>
-            </div>
-            <div className="wl-bento-ui wl-bento-ui-accent">
-              <div className="wl-accent-chrome">
-                <span className="wl-accent-pill">4 Assessments</span>
-                <span>₹2,400 + GST</span>
-              </div>
-              <div className="wl-accent-body">
-                <div className="wl-insight-line">
-                  <Check size={14} aria-hidden="true" />
-                  <span>12-dimension strengths report</span>
-                </div>
-                <div className="wl-insight-line">
-                  <Check size={14} aria-hidden="true" />
-                  <span>Aptitude included for Classes 6–12</span>
-                </div>
-                <Link
-                  className="wl-bento-inline-link"
-                  href={aboutService(person, "/assessments")}
-                >
-                  Start assessment <ArrowRight size={13} aria-hidden="true" />
-                </Link>
-              </div>
-            </div>
-          </div>
-
-          <div className="wl-bento-card wl-span-2">
-            <div className="wl-bento-top">
-              <span className="wl-tag-svg">
-                <ResumeDocIcon size={22} />
-              </span>
-              <h3>Free Career Tools</h3>
-              <p>Start right now at ₹0 — no credit card required.</p>
-            </div>
-            <div className="wl-bento-ui wl-bento-ui-inbox">
-              <div className="wl-inbox-chips wl-inbox-single">
-                <Link href={aboutService(people[1], "/university-finder")}>
-                  <span>
-                    <strong>College Finder</strong>
-                    <small>Compare Indian colleges, fees &amp; exams</small>
-                  </span>
-                  <ArrowRight size={14} aria-hidden="true" />
-                </Link>
-                <Link href={aboutService(people[1], "/resume-builder")}>
-                  <span>
-                    <strong>Resume Builder</strong>
-                    <small>Build &amp; download a clean PDF résumé</small>
-                  </span>
-                  <ArrowRight size={14} aria-hidden="true" />
-                </Link>
-              </div>
-            </div>
-          </div>
-
-          <div className="wl-bento-card wl-span-3">
-            <div className="wl-bento-top">
-              <span className="wl-tag-svg">
-                <StartupRocketIcon size={22} />
-              </span>
-              <h3>From Clarity to Proof</h3>
-              <p>Three straightforward steps from discovery to action.</p>
-            </div>
-            <div className="wl-bento-ui wl-bento-ui-table">
-              <div className="wl-rollout-rows">
-                <div>
-                  <span className="wl-check-box is-done" aria-hidden="true">
-                    <Check size={11} />
-                  </span>
-                  <span>01 · Map strengths &amp; career options</span>
-                  <span className="wl-state-chip is-done">Class 6+</span>
-                </div>
-                <div>
-                  <span className="wl-check-box is-progress" aria-hidden="true" />
-                  <span>02 · Practise live with mentors</span>
-                  <span className="wl-state-chip is-progress">Courses</span>
-                </div>
-                <div>
-                  <span className="wl-check-box" aria-hidden="true" />
-                  <span>03 · Apply with a project &amp; clean résumé</span>
-                  <Link href={aboutService(people[1], "/internship")}>
-                    Internships <ArrowUpRight size={12} aria-hidden="true" />
-                  </Link>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
+      <Preview person={person} index={profile} choose={setProfile}/>
+      <details className="wl-container journey-full" id="learner-paths">
+        <summary>Compare all services</summary>
+          <HeroServiceTable
+            organization={false}
+            activePerson={person}
+            onSelectAudience={(next) => {
+              onSelectAudience(next);
+              setActiveWalkStep(0);
+              setCompareIdx(0);
+              setOpenFaq(0);
+            }}
+            onQuickFinish={onQuickFinish}
+          />
+      </details>
       {/* 5. ROLE-BASED SERVICE DIRECTORY & DECISION HELPER */}
       <section className="wl-section wl-container" id="our-solutions">
         <div className="wl-dir-head">
           <div>
-            <h2>Where are you today?</h2>
+            <h2>What would you like to explore?</h2>
             <p>Select your stage to see every matching service.</p>
           </div>
 
@@ -727,7 +235,7 @@ export function WavelengthIndividualsPage({
                   </span>
                   <span
                     className={`wl-status-tag ${
-                      status === "Available now" || status === "Apply directly"
+                      status === "Available now"
                         ? "is-live"
                         : "is-enquiry"
                     }`}
@@ -743,7 +251,7 @@ export function WavelengthIndividualsPage({
                     href={aboutService(person, s.href)}
                     onClick={() => remember(person)}
                   >
-                    {s.action} <ArrowRight size={14} aria-hidden="true" />
+                    View details <ArrowRight size={14} aria-hidden="true" />
                   </Link>
                   <button
                     type="button"
@@ -865,49 +373,6 @@ export function WavelengthIndividualsPage({
         </div>
       </section>
 
-      {/* 6. DARK LEARNER TRUST BAND */}
-      <section className="wl-section wl-container">
-        <div className="wl-scale-band wl-scale-ind">
-          <div className="wl-scale-inner">
-            <h2>Built for real career decisions</h2>
-            <p>
-              Transparent pricing, mentor-reviewed projects, and free career
-              tools from Class 6 onwards.
-            </p>
-            <Link className="wl-btn-primary" href={enquiryFor(person)}>
-              {person.ask} <ArrowRight size={16} aria-hidden="true" />
-            </Link>
-
-            <div className="wl-scale-panel">
-              <div className="wl-scale-col">
-                <span className="wl-scale-num">01</span>
-                <h3>15+ Years Mentoring</h3>
-                <p>
-                  Workshops across 1,000+ schools and active guidance for
-                  students and parents.
-                </p>
-              </div>
-              <div className="wl-scale-col">
-                <span className="wl-scale-num">02</span>
-                <h3>14 Internship Fields</h3>
-                <p>
-                  Online, hybrid, or in-person projects with real mentor
-                  feedback.
-                </p>
-              </div>
-              <div className="wl-scale-col">
-                <span className="wl-scale-num">03</span>
-                <h3>Free &amp; Honest Tools</h3>
-                <p>
-                  Free College Finder and Resume Builder, plus clear GST-stated
-                  fees for counselling.
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
       {/* 7. LEARNER OUTCOMES & GUIDES */}
       <section className="wl-section wl-container">
         <div className="wl-sec-header wl-sec-split">
@@ -991,7 +456,7 @@ export function WavelengthIndividualsPage({
       <section className="wl-section wl-container">
         <div className="wl-faq-layout">
           <div className="wl-faq-intro">
-            <h2>Frequently Asked</h2>
+            <h2>Frequently asked questions</h2>
             <p>Answers for {person.nav.toLowerCase()}.</p>
             <Link className="wl-text-link" href={enquiryFor(person)}>
               Contact TalentGro <ArrowRight size={15} aria-hidden="true" />

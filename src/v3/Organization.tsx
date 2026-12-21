@@ -1,10 +1,11 @@
+import {accessLabel} from "./availability";
+import {Journey,Preview} from "./Journey";
 import { FinderFriends } from "./FinderFriends";
 import { RouteLines } from "./RouteLines";
 import { useState } from "react";
 import { ArrowRight, ArrowUpRight, Check, Plus, Search } from "lucide-react";
 import {
   aboutService,
-  accessLabel,
   audiences,
   enquiryFor,
   homeFor,
@@ -34,248 +35,6 @@ import {
   WhiteboardFdpIcon,
 } from "./CustomIcons";
 
-/* ---------- Interactive Feature Mockups (Cobalt Blue / Indigo / Mint) ---------- */
-
-function SchoolFeatureMockup() {
-  const [tab, setTab] = useState(0);
-  const tabs = [
-    {
-      label: "HPC Solution",
-      tag: "PARAKH-NCERT",
-      rows: [
-        ["Foundational", "Up to Class 2", "Holistic Progress Card"],
-        ["Preparatory", "Classes 3–5", "Teacher, parent & student views"],
-        ["Middle Stage", "Classes 6–8", "HPC + TG Career SPACE"],
-        ["Secondary", "Classes 9–12", "HPC + Career Counselling"],
-      ],
-      href: "/holistic-progress-card",
-    },
-    {
-      label: "Faculty FDPs",
-      tag: "Live workshops",
-      rows: [
-        ["AI Tools for Educators", "Hands-on", "Lesson plans & review"],
-        ["Classroom Pedagogy", "Mentor-led", "Practical activity design"],
-        ["Digital Literacy", "Staff cohort", "Everyday school workflows"],
-        ["Progress Observation", "Workshop", "Evidence-based reporting"],
-      ],
-      href: "/faculty-development",
-    },
-    {
-      label: "Career SPACE",
-      tag: "Classes 6–12",
-      rows: [
-        ["Strengths Report", "12 dimensions", "Natural student strengths"],
-        ["Personality Profile", "Holistic view", "Working & learning style"],
-        ["Career Interests", "2 study paths", "India or study abroad"],
-        ["Group Counselling", "Guided call", "Stream & subject choices"],
-      ],
-      href: "/group-assessments",
-    },
-  ] as const;
-
-  const active = tabs[tab]!;
-
-  return (
-    <div className="wl-mock-card">
-      <div className="wl-mock-head">
-        <div
-          className="wl-mock-tabs"
-          role="tablist"
-          aria-label="School program previews"
-        >
-          {tabs.map((t, i) => (
-            <button
-              key={t.label}
-              type="button"
-              role="tab"
-              aria-selected={i === tab}
-              className={i === tab ? "is-active" : ""}
-              onClick={() => setTab(i)}
-            >
-              {t.label}
-            </button>
-          ))}
-        </div>
-        <span className="wl-mock-pill wl-pill-blue">{active.tag}</span>
-      </div>
-      <div className="wl-mock-rows" key={tab}>
-        {active.rows.map(([left, mid, right]) => (
-          <div className="wl-mock-row" key={left}>
-            <span className="wl-mock-dot wl-dot-blue" aria-hidden="true" />
-            <strong>{left}</strong>
-            <span className="wl-mock-meta">{mid}</span>
-            <span className="wl-mock-val">{right}</span>
-          </div>
-        ))}
-      </div>
-      <div className="wl-mock-foot">
-        <span>School Platform · school.talentg.io</span>
-        <Link href={aboutService(people[3], active.href)}>
-          Open {active.label} <ArrowUpRight size={13} aria-hidden="true" />
-        </Link>
-      </div>
-    </div>
-  );
-}
-
-function CampusFeatureMockup() {
-  const [tab, setTab] = useState(0);
-  const tabs = [
-    {
-      label: "Vocational Courses",
-      badge: "Mentor-led",
-      items: [
-        ["AI & Automation", "Live projects", "Available now"],
-        ["Digital Marketing", "Campaign labs", "Available now"],
-        ["Data Visualization", "Portfolio work", "Available now"],
-        ["Master Communication", "Interview prep", "Available now"],
-      ],
-      href: "/universities",
-    },
-    {
-      label: "Group Internships",
-      badge: "14 fields · 3 formats",
-      items: [
-        ["Online Cohorts", "Mentor reviews", "Group format"],
-        ["Hybrid Projects", "Campus + remote", "Group format"],
-        ["In-Person Batches", "Placement-ready", "Group format"],
-        ["Project Showcase", "Employer-ready", "Portfolio proof"],
-      ],
-      href: "/internship",
-    },
-    {
-      label: "Startup Launchpad",
-      badge: "Entrepreneurship",
-      items: [
-        ["Customer Discovery", "Problem framing", "Available now"],
-        ["Prototype Sprint", "Mentor feedback", "Available now"],
-        ["Pitch Deck Review", "Panel practice", "Available now"],
-        ["Alumni Network", "Peer showcase", "Completed cohorts"],
-      ],
-      href: "/courses/startup-launchpad",
-    },
-  ] as const;
-
-  const active = tabs[tab]!;
-
-  return (
-    <div className="wl-mock-card">
-      <div className="wl-mock-head">
-        <div
-          className="wl-mock-tabs"
-          role="tablist"
-          aria-label="Campus program previews"
-        >
-          {tabs.map((t, i) => (
-            <button
-              key={t.label}
-              type="button"
-              role="tab"
-              aria-selected={i === tab}
-              className={i === tab ? "is-active" : ""}
-              onClick={() => setTab(i)}
-            >
-              {t.label}
-            </button>
-          ))}
-        </div>
-        <span className="wl-mock-pill wl-pill-blue">{active.badge}</span>
-      </div>
-      <div className="wl-mock-rows" key={tab}>
-        {active.items.map(([title, sub, status]) => (
-          <div className="wl-mock-row" key={title}>
-            <span className="wl-mock-dot wl-dot-indigo" aria-hidden="true" />
-            <strong>{title}</strong>
-            <span className="wl-mock-meta">{sub}</span>
-            <span className="wl-mock-badge">{status}</span>
-          </div>
-        ))}
-      </div>
-      <div className="wl-mock-foot">
-        <span>Campus Platform · campus.talentg.io</span>
-        <Link href={aboutService(people[4], active.href)}>
-          Open {active.label} <ArrowUpRight size={13} aria-hidden="true" />
-        </Link>
-      </div>
-    </div>
-  );
-}
-
-function ScopeFeatureMockup() {
-  const [preset, setPreset] = useState(0);
-  const presets = [
-    {
-      label: "Corporate Team",
-      person: people[5],
-      href: "/corporates",
-      steps: [
-        ["Role focus", "Leadership & AI readiness"],
-        ["Delivery", "Workshops & hands-on practice"],
-        ["Practice tasks", "Real workplace exercises"],
-        ["Review", "Team output & next steps"],
-      ],
-    },
-    {
-      label: "Public Institutions",
-      person: people[6],
-      href: "/government-teachers",
-      steps: [
-        ["Audience", "School or college educators"],
-        ["Topic", "Teaching methods & digital tools"],
-        ["Format", "Batch workshops by district"],
-        ["Schedule", "Confirm dates & cohort size"],
-      ],
-    },
-  ] as const;
-
-  const active = presets[preset]!;
-
-  return (
-    <div className="wl-mock-card">
-      <div className="wl-mock-head">
-        <div
-          className="wl-mock-tabs"
-          role="tablist"
-          aria-label="Workforce & public institution presets"
-        >
-          {presets.map((p, i) => (
-            <button
-              key={p.label}
-              type="button"
-              role="tab"
-              aria-selected={i === preset}
-              className={i === preset ? "is-active" : ""}
-              onClick={() => setPreset(i)}
-            >
-              {p.label}
-            </button>
-          ))}
-        </div>
-        <span className="wl-mock-pill wl-pill-blue">Tailored scope</span>
-      </div>
-      <div className="wl-mock-rows" key={preset}>
-        {active.steps.map(([k, v], idx) => (
-          <div className="wl-mock-row" key={k}>
-            <span className="wl-mock-index">0{idx + 1}</span>
-            <strong>{k}</strong>
-            <span className="wl-mock-val">{v}</span>
-          </div>
-        ))}
-      </div>
-      <div className="wl-mock-foot">
-        <span>Scoped to your group</span>
-        <Link href={aboutService(active.person, active.href)}>
-          Open {active.label.toLowerCase()}{" "}
-          <ArrowUpRight size={13} aria-hidden="true" />
-        </Link>
-      </div>
-    </div>
-  );
-}
-
-/* ---------- Organizations Landing Page (Executive Blue Primary) ---------- */
-
 export function WavelengthOrgPage({
   person,
   onSelectAudience,
@@ -291,12 +50,11 @@ export function WavelengthOrgPage({
   ) => void;
 }) {
   const orgGroups = audiences(true);
-  const [bentoRole, setBentoRole] = useState(0);
+  const [profile, setProfile] = useState(0);
   const [activeWalkStep, setActiveWalkStep] = useState(0);
   const [compareIdx, setCompareIdx] = useState(0);
   const [openFaq, setOpenFaq] = useState<number>(0);
 
-  const bentoPerson = orgGroups[bentoRole] ?? orgGroups[0]!;
   const personServices = services(person);
   const walk = walks[person.id];
   const safeWalkIdx = Math.min(activeWalkStep, walk.steps.length - 1);
@@ -349,17 +107,10 @@ export function WavelengthOrgPage({
           <div className="wl-hero-stage">
             <FinderFriends organization />
             <div className="wl-hero-copy">
-              <h1>
-                Skills training for{" "}
-                <span className="wl-org-highlight">your organization</span>
-              </h1>
-              <p>
-                Explore school reporting tools, faculty workshops, vocational courses and group internships.
-              </p>
+              <h1>What can your students <span className="wl-org-highlight">do next?</span></h1>
+              <p>Plan faculty workshops, skills training and internships around the needs of your students.</p>
               <div className="wl-hero-actions">
-                <Link className="wl-btn-blue" href={enquiryFor(person)}>
-                  Plan a program <ArrowRight size={16} aria-hidden="true" />
-                </Link>
+                <a className="wl-btn-blue" href="#preview">Explore the platform <ArrowRight size={16}/></a>
                 <button
                   type="button"
                   className="wl-btn-outline"
@@ -373,18 +124,7 @@ export function WavelengthOrgPage({
             </div>
           </div>
 
-          {/* Centerpiece Hero Program Dashboard */}
-          <HeroServiceTable
-            organization={true}
-            activePerson={person}
-            onSelectAudience={(next) => {
-              onSelectAudience(next);
-              setActiveWalkStep(0);
-              setCompareIdx(0);
-              setOpenFaq(0);
-            }}
-            onQuickFinish={onQuickFinish}
-          />
+          <Journey person={person} select={next=>{onSelectAudience(next);setActiveWalkStep(0);setCompareIdx(0);setOpenFaq(0);}}/>
         </div>
       </section>
 
@@ -413,255 +153,21 @@ export function WavelengthOrgPage({
         </div>
       </section>
 
-      {/* 3. THREE FOCUSED INSTITUTIONAL PILLARS */}
-      <section className="wl-section wl-container" id="institution-programs">
-        <div className="wl-sec-header">
-          <h2>
-            Programs built for <strong>every institution type</strong>
-          </h2>
-          <p>
-            Inspect live deliverables for schools, colleges, and workplace
-            teams.
-          </p>
-        </div>
-
-        <div className="wl-feature-stack">
-          <article className="wl-feature-card">
-            <div className="wl-feature-visual wl-bg-blue-panel">
-              <SchoolFeatureMockup />
-            </div>
-            <div className="wl-feature-body">
-              <div className="wl-feature-tag">
-                <span className="wl-tag-svg">
-                  <HpcCardIcon size={22} />
-                </span>
-                <span>Schools · PARAKH-NCERT</span>
-              </div>
-              <h3>Progress cards and faculty workshops</h3>
-              <p>
-                Run Holistic Progress Cards for every class and mentor-led
-                Faculty Development Programs teachers apply immediately.
-              </p>
-              <div className="wl-feature-links">
-                <Link href={aboutService(people[3], "/holistic-progress-card")}>
-                  Holistic Progress Cards{" "}
-                  <ArrowRight size={15} aria-hidden="true" />
-                </Link>
-                <Link href={aboutService(people[3], "/faculty-development")}>
-                  Faculty FDPs <ArrowUpRight size={14} aria-hidden="true" />
-                </Link>
-              </div>
-            </div>
-          </article>
-
-          <article className="wl-feature-card wl-feature-reverse">
-            <div className="wl-feature-body">
-              <div className="wl-feature-tag">
-                <span className="wl-tag-svg">
-                  <CollegeFinderIcon size={22} />
-                </span>
-                <span>Colleges &amp; Universities</span>
-              </div>
-              <h3>Vocational courses and group internships</h3>
-              <p>
-                Combine AI, marketing, and communication training with
-                mentor-guided group projects students explain in interviews.
-              </p>
-              <div className="wl-feature-links">
-                <Link href={aboutService(people[4], "/colleges")}>
-                  Campus programs <ArrowRight size={15} aria-hidden="true" />
-                </Link>
-                <Link href={aboutService(people[4], "/internship")}>
-                  Group internships{" "}
-                  <ArrowUpRight size={14} aria-hidden="true" />
-                </Link>
-              </div>
-            </div>
-            <div className="wl-feature-visual wl-bg-slate-panel">
-              <CampusFeatureMockup />
-            </div>
-          </article>
-
-          <article className="wl-feature-card">
-            <div className="wl-feature-visual wl-bg-sky-panel">
-              <ScopeFeatureMockup />
-            </div>
-            <div className="wl-feature-body">
-              <div className="wl-feature-tag">
-                <span className="wl-tag-svg">
-                  <CorporateOfficeIcon size={22} />
-                </span>
-                <span>Employers &amp; Public Institutions</span>
-              </div>
-              <h3>Training scoped to your team</h3>
-              <p>
-                Share your group size, role goals, and schedule. TalentGro
-                aligns mentors, practice work, and review milestones.
-              </p>
-              <div className="wl-feature-links">
-                <Link href={aboutService(people[5], "/corporates")}>
-                  Corporate training <ArrowRight size={15} aria-hidden="true" />
-                </Link>
-                <Link href={aboutService(people[6], "/government-teachers")}>
-                  Public institutions{" "}
-                  <ArrowUpRight size={14} aria-hidden="true" />
-                </Link>
-              </div>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      {/* 4. CLEAN 4-CARD BENTO OVERVIEW */}
-      <section className="wl-section wl-container">
-        <div className="wl-sec-header wl-sec-centered">
-          <h2>How institutions use TalentGro</h2>
-          <p>Switch roles, inspect assessments, or follow our 90-day rollout.</p>
-        </div>
-
-        <div className="wl-bento-grid">
-          <div className="wl-bento-card wl-span-3">
-            <div className="wl-bento-top">
-              <span className="wl-tag-svg">
-                <SchoolCampusIcon size={22} />
-              </span>
-              <h3>Programs by Organization</h3>
-              <p>Jump straight to eligible programs for your institution.</p>
-            </div>
-            <div className="wl-bento-ui wl-bento-ui-pane">
-              <div
-                className="wl-mini-tab-bar"
-                role="tablist"
-                aria-label="Preview by organization type"
-              >
-                {orgGroups.map((g, i) => (
-                  <button
-                    key={g.id}
-                    type="button"
-                    role="tab"
-                    aria-selected={bentoRole === i}
-                    className={bentoRole === i ? "is-active" : ""}
-                    onClick={() => setBentoRole(i)}
-                  >
-                    {g.id === "campus" ? "Colleges" : g.nav}
-                  </button>
-                ))}
-              </div>
-              <div className="wl-mini-service-list" key={bentoPerson.id}>
-                {services(bentoPerson)
-                  .slice(0, 3)
-                  .map((s) => (
-                    <Link
-                      key={s.href}
-                      href={aboutService(bentoPerson, s.href)}
-                      onClick={() => remember(bentoPerson)}
-                    >
-                      <div>
-                        <strong>{s.name}</strong>
-                        <span>{s.goal}</span>
-                      </div>
-                      <ArrowUpRight size={14} aria-hidden="true" />
-                    </Link>
-                  ))}
-              </div>
-            </div>
-          </div>
-
-          <div className="wl-bento-card wl-span-2">
-            <div className="wl-bento-top">
-              <span className="wl-tag-svg">
-                <CareerCompassIcon size={22} />
-              </span>
-              <h3>TG Career SPACE</h3>
-              <p>Strengths, personality, and career-interest reports in bulk.</p>
-            </div>
-            <div className="wl-bento-ui wl-bento-ui-accent">
-              <div className="wl-accent-chrome">
-                <span className="wl-accent-pill">Cohort Reports</span>
-                <span>Class 6–12 &amp; College</span>
-              </div>
-              <div className="wl-accent-body">
-                <div className="wl-insight-line">
-                  <Check size={14} aria-hidden="true" />
-                  <span>12-dimension strengths mapping</span>
-                </div>
-                <div className="wl-insight-line">
-                  <Check size={14} aria-hidden="true" />
-                  <span>Study in India &amp; abroad paths</span>
-                </div>
-                <Link
-                  className="wl-bento-inline-link"
-                  href={aboutService(people[3], "/group-assessments")}
-                >
-                  Explore assessments <ArrowRight size={13} aria-hidden="true" />
-                </Link>
-              </div>
-            </div>
-          </div>
-
-          <div className="wl-bento-card wl-span-2">
-            <div className="wl-bento-top">
-              <span className="wl-tag-svg">
-                <WhiteboardFdpIcon size={22} />
-              </span>
-              <h3>Dedicated Platforms</h3>
-              <p>Separate sign-in environments for schools and campuses.</p>
-            </div>
-            <div className="wl-bento-ui wl-bento-ui-inbox">
-              <div className="wl-inbox-chips wl-inbox-single">
-                {platforms.slice(1).map(([name, desc, url]) => (
-                  <a
-                    key={url}
-                    href={url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    <span>
-                      <strong>{name}</strong>
-                      <small>{desc}</small>
-                    </span>
-                    <ArrowUpRight size={14} aria-hidden="true" />
-                  </a>
-                ))}
-              </div>
-            </div>
-          </div>
-
-          <div className="wl-bento-card wl-span-3">
-            <div className="wl-bento-top">
-              <span className="wl-tag-svg">
-                <InternshipBriefcaseIcon size={22} />
-              </span>
-              <h3>90-Day Campus Rollout</h3>
-              <p>Prepare faculty, run a pilot cohort, then expand cleanly.</p>
-            </div>
-            <div className="wl-bento-ui wl-bento-ui-table">
-              <div className="wl-rollout-rows">
-                <div>
-                  <span className="wl-check-box is-done" aria-hidden="true">
-                    <Check size={11} />
-                  </span>
-                  <span>Days 1–30 · Prepare educators</span>
-                  <span className="wl-state-chip is-done">Step 01</span>
-                </div>
-                <div>
-                  <span className="wl-check-box is-progress" aria-hidden="true" />
-                  <span>Days 31–60 · Run a pilot cohort</span>
-                  <span className="wl-state-chip is-progress">Step 02</span>
-                </div>
-                <div>
-                  <span className="wl-check-box" aria-hidden="true" />
-                  <span>Days 61–90 · Review projects &amp; scale</span>
-                  <Link href="/docs/skill-programs">
-                    Read guide <ArrowUpRight size={12} aria-hidden="true" />
-                  </Link>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
+      <Preview person={person} index={profile} choose={setProfile}/>
+      <details className="wl-container journey-full" id="institution-programs">
+        <summary>Compare all programs</summary>
+          <HeroServiceTable
+            organization={true}
+            activePerson={person}
+            onSelectAudience={(next) => {
+              onSelectAudience(next);
+              setActiveWalkStep(0);
+              setCompareIdx(0);
+              setOpenFaq(0);
+            }}
+            onQuickFinish={onQuickFinish}
+          />
+      </details>
       {/* 5. ROLE-BASED SERVICE DIRECTORY & DECISION HELPER */}
       <section className="wl-section wl-container" id="our-solutions">
         <div className="wl-dir-head">
@@ -748,7 +254,7 @@ export function WavelengthOrgPage({
                     href={aboutService(person, s.href)}
                     onClick={() => remember(person)}
                   >
-                    {s.action} <ArrowRight size={14} aria-hidden="true" />
+                    View details <ArrowRight size={14} aria-hidden="true" />
                   </Link>
                   <button
                     type="button"
@@ -870,49 +376,6 @@ export function WavelengthOrgPage({
         </div>
       </section>
 
-      {/* 6. DARK INSTITUTIONAL CREDIBILITY BAND */}
-      <section className="wl-section wl-container">
-        <div className="wl-scale-band wl-scale-org">
-          <div className="wl-scale-inner">
-            <h2>Built for institutional scale</h2>
-            <p>
-              PARAKH-NCERT certified assessments, 15+ years mentoring educators,
-              and dedicated school and campus platforms.
-            </p>
-            <Link className="wl-btn-blue" href={enquiryFor(person)}>
-              Plan a campus program <ArrowRight size={16} aria-hidden="true" />
-            </Link>
-
-            <div className="wl-scale-panel">
-              <div className="wl-scale-col">
-                <span className="wl-scale-num">01</span>
-                <h3>15+ Years Mentoring</h3>
-                <p>
-                  Workshops across 1,000+ schools and active university
-                  collaborations across India.
-                </p>
-              </div>
-              <div className="wl-scale-col">
-                <span className="wl-scale-num">02</span>
-                <h3>PARAKH-NCERT Certified</h3>
-                <p>
-                  Holistic Progress Cards and structured student assessments
-                  aligned to national school stages.
-                </p>
-              </div>
-              <div className="wl-scale-col">
-                <span className="wl-scale-num">03</span>
-                <h3>Three Dedicated Platforms</h3>
-                <p>
-                  Separate environments for independent learners, licensed
-                  schools, and college campuses.
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
       {/* 7. OUTCOMES, CAMPUS PHOTOS & GUIDES */}
       <section className="wl-section wl-container">
         <div className="wl-sec-header wl-sec-split">
@@ -996,7 +459,7 @@ export function WavelengthOrgPage({
       <section className="wl-section wl-container">
         <div className="wl-faq-layout">
           <div className="wl-faq-intro">
-            <h2>Frequently Asked</h2>
+            <h2>Frequently asked questions</h2>
             <p>Answers for {person.nav.toLowerCase()}.</p>
             <Link className="wl-text-link" href={enquiryFor(person)}>
               Contact TalentGro <ArrowRight size={15} aria-hidden="true" />

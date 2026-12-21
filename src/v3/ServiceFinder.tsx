@@ -1,3 +1,4 @@
+import {accessLabel} from "./availability";
 import { Tabs, TabsList, TabsPanel, TabsTab } from "@ui-sdk/react/tabs";
 import { usePanelMotion, type PanelSource } from "./usePanelMotion";
 import { useLayoutEffect, useEffect, useMemo, useRef, useState } from "react";
@@ -11,7 +12,6 @@ import {
 } from "lucide-react";
 import {
   aboutService,
-  accessLabel,
   audiences,
   enquiryFor,
   homeFor,
@@ -296,7 +296,7 @@ export function HeroServiceTable({
 
   return (
     <div
-      id="service-finder"
+      id="full-service-finder"
       className={`wl-app-window ${organization ? "wl-window-org" : "wl-window-ind"}`}
       role="region"
       aria-label={
@@ -519,16 +519,14 @@ export function HeroServiceTable({
                     <td className="wl-cell-action">
                       <span
                         className={`wl-status-tag ${
-                          row.isFree ||
-                          statusText === "Available now" ||
-                          statusText === "Apply directly"
+                          statusText === "Available now"
                             ? "is-live"
                             : statusText === "Available for groups"
                               ? "is-group"
                               : "is-enquiry"
                         }`}
                       >
-                        {row.isFree ? "Free" : row.priceOrFormat}
+                        {statusText}
                       </span>
                       <Link
                         href={aboutService(row.person, row.service.href)}

@@ -1,3 +1,4 @@
+import {accessLabel} from "./availability";
 import { usePanelMotion, type PanelSource } from "./usePanelMotion";
 import { RouteLines } from "./RouteLines";
 import { useEffect, useRef, useState } from "react";
@@ -13,7 +14,6 @@ import {
 } from "lucide-react";
 import {
   aboutService,
-  accessLabel,
   enquiryFor,
   homeFor,
   people,
@@ -128,7 +128,7 @@ export function QuickFinishModal({
 
           {/* Direct 1-click finish options */}
           <div className="wl-quick-direct">
-            <a
+            {(status==="Available now"||status==="Available for groups") && <a
               className={isOrg ? "wl-btn-blue" : "wl-btn-primary"}
               href={service.source}
               target="_blank"
@@ -136,7 +136,7 @@ export function QuickFinishModal({
             >
               {service.action} on TalentGro{" "}
               <ArrowUpRight size={15} aria-hidden="true" />
-            </a>
+            </a>}
             <Link
               className="wl-btn-outline"
               href={aboutService(person, service.href)}
@@ -225,6 +225,7 @@ export function WavelengthFooter({
     <footer className={`wl-closing ${org ? "wl-org-theme" : "wl-hubspot"}`}>
       {home ? <RouteLines footer={true} /> : null}
       <div className="wl-closing-cta wl-container">
+        {home && <div className="journey-end" aria-hidden="true">{[0,1].map(side=><svg key={side} viewBox="0 0 300 42" preserveAspectRatio="none" fill="none">{["#ff8059","#ffcc69","#9b98ff","#75aaff","#52ccba"].map((color,i)=><path key={color} stroke={color} strokeWidth="2" d={`M0 ${5+i*8} H170 C230 ${5+i*8} 232 21 300 21`}/>)}</svg>)}<span className="journey-mark"><BrandMark/></span></div>}
         <div className="wl-closing-copy">
           {home ? (
             org ? (
@@ -235,12 +236,11 @@ export function WavelengthFooter({
                   ?
                 </h2>
                 <p className="wl-closing-sub">
-                  Share your group size, program goals, and dates — our team
-                  will propose a clear rollout plan.
+                  Tell us who the program is for, what they need to learn and when you want to start.
                 </p>
                 <div className="wl-closing-actions">
                   <Link className="wl-btn-blue" href={enquiryFor(person)}>
-                    Plan a program <ArrowRight size={16} aria-hidden="true" />
+                    Discuss a program <ArrowRight size={16} aria-hidden="true" />
                   </Link>
                   <Link className="wl-btn-charcoal" href="/contact-us#enquiry">
                     Contact Us

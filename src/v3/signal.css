@@ -3005,3 +3005,54 @@ body:has(.tg3[data-signal="true"]) {
 @media(max-width:374px){
  .tg3[data-signal=true] .tg-bar .tg-action {font-size:12px;padding:8px 6px}
 }
+
+@media (max-width: 1060px) {
+  .tg3 .tg-bar :is(.tg-menu, .wl-nav-search, .tg-login summary),
+  .tg3 .wl-audience-tabs .t-tab {
+    min-height: 44px;
+    min-width: 44px;
+  }
+  .tg3 .tg-bar .tg-menu {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .tg3 .tg-bar .tg-login > div,
+  .tg3[data-signal=true] .tg-links[data-open=true] {
+    max-height: calc(100dvh - 140px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  .tg3 :is(.wl-search-box input, input[type=email], input[type=tel], textarea, select) {
+    font-size: 16px;
+  }
+  .tg3 :is(.wl-service-card-actions, .wl-compare-links, .wl-selected-actions,
+    .wl-strip-links, .journey-next, .journey-path, .wl-cell-action,
+    .wl-intent-chips, .wl-app-workspace) :is(a, button),
+  .tg3 .wl-text-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+}
+@media (max-width: 680px) {
+  .tg3 .tg-bar .tg-login > div,
+  .tg3[data-signal=true] .tg-links[data-open=true] {
+    max-height: calc(100dvh - 190px);
+  }
+  .tg3 .wl-hero-actions {
+    display: grid;
+    grid-template-columns: minmax(0, 320px);
+    justify-content: center;
+    margin-inline: auto;
+  }
+  .tg3 .wl-hero-actions > :is(a, button) {
+    width: 100%;
+    justify-content: center;
+  }
+  .tg3 .wl-announce a { flex-shrink: 0; }
+}
+@media (max-width: 374px) {
+  .tg3[data-signal=true] .tg-bar { gap: 4px; }
+  .tg3 .tg-brand-home { font-size: 17px; }
+}
