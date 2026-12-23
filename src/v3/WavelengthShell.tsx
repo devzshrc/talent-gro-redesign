@@ -1,6 +1,6 @@
+import { serviceName } from "./serviceName";
 import { accessLabel } from "./availability";
 import { usePanelMotion, type PanelSource } from "./usePanelMotion";
-import { RouteLines } from "./RouteLines";
 import { useEffect, useRef, useState } from "react";
 import {
   ArrowRight,
@@ -133,7 +133,7 @@ export function QuickFinishModal({
         if (e.target === e.currentTarget) onClose("backdrop");
       }}
     >
-      <div className={`wl-quick-modal ${isOrg ? "" : "wl-hubspot"}`}>
+      <div className={`wl-quick-modal ${isOrg ? "wl-org-theme" : "wl-hubspot"}`}>
         <div className="wl-quick-head">
           <div className="wl-quick-title-group">
             <div className="wl-quick-meta">
@@ -142,7 +142,7 @@ export function QuickFinishModal({
                 {status}
               </span>
             </div>
-            <h2 id="wl-quick-title">{service.name}</h2>
+            <h2 id="wl-quick-title">{serviceName(service)}</h2>
           </div>
           <button
             ref={closeRef}
@@ -258,35 +258,8 @@ export function WavelengthFooter({
 
   return (
     <footer className={`wl-closing ${org ? "wl-org-theme" : "wl-hubspot"}`}>
-      {home ? <RouteLines footer={true} /> : null}
       <div className="wl-closing-cta wl-container">
-        {home && (
-          <div className="journey-end" aria-hidden="true">
-            {[0, 1].map((side) => (
-              <svg
-                key={side}
-                viewBox="0 0 300 42"
-                preserveAspectRatio="none"
-                fill="none"
-              >
-                {["#ff8059", "#ffcc69", "#9b98ff", "#75aaff", "#52ccba"].map(
-                  (color, i) => (
-                    <path
-                      key={color}
-                      stroke={color}
-                      strokeWidth="2"
-                      d={`M0 ${5 + i * 8} H170 C230 ${5 + i * 8} 232 21 300 21`}
-                    />
-                  ),
-                )}
-              </svg>
-            ))}
-            <span className="journey-mark">
-              <BrandMark />
-            </span>
-          </div>
-        )}
-        <div className={`wl-closing-copy ${home ? "is-centered" : ""}`}>
+        <div className={`wl-closing-copy ${home ? "landing-close" : ""}`}>
           {home ? (
             org ? (
               <>

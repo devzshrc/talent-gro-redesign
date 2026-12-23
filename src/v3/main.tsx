@@ -14,12 +14,13 @@ import { DirectoryPage } from "../Directory";
 import { Library } from "../Library";
 import { useEditionPage } from "../useEditionPage";
 import { SiteLink as Link, siteBase } from "../SiteLink";
-import { homeFor, platforms, remember, type Person } from "../discovery";
+import { homeFor, platforms, remember, searchable, type Person } from "../discovery";
 
 import { WavelengthOrgPage } from "./Organization";
 import { WavelengthIndividualsPage } from "./Individuals";
 import { NavServiceMenu, ServiceCommandModal } from "./ServiceFinder";
-import { traceAudienceChange } from "./RouteLines";
+import { flushSync } from "react-dom";
+import { reduced, revealBrand } from "./intro";
 import { AudienceTabs } from "./AudienceTabs";
 import {
   QuickFinishModal,
@@ -29,6 +30,10 @@ import {
 import { Studio } from "./Studio";
 import "./signal.css";
 import "./motion.css";
+import "./refine.css";
+import "./serviceDetail.css";
+import "./mobile.css";
+import { serviceName } from "./serviceName";
 
 import { art } from "./Guide";
 
@@ -117,6 +122,7 @@ function Login({
 function Edition() {
   const { home, person, entry, requested, library, refresh } =
     useEditionPage();
+  const [showNotice, setShowNotice] = useState(true);
   const [menu, toggle] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
   const [loginOpen, setLoginOpen] = useState(false);
@@ -141,11 +147,39 @@ function Edition() {
   useEffect(() => {
     const mq = window.matchMedia("(min-width: 1061px)");
     const onChange = () => {
-      if (mq.matches) toggle(false);
+      toggle(false);
+      setServicesOpen(false);
+      setLoginOpen(false);
     };
     mq.addEventListener("change", onChange);
     return () => mq.removeEventListener("change", onChange);
   }, []);
+
+  // Keep the background still while the compact navigation is expanded.
+  useLayoutEffect(() => {
+    if (!menu) return;
+    const root = document.documentElement;
+    const overflow = root.style.overflow;
+    root.style.overflow = "hidden";
+    const panel = document.getElementById("navigation");
+    const bar = panel?.parentElement;
+    const fitMenu = () => {
+      if (!bar || !panel) return;
+      panel.style.setProperty("--menu-top", bar.getBoundingClientRect().bottom + 8 + "px");
+    };
+    fitMenu();
+    if (panel) panel.scrollTop = 0;
+    window.addEventListener("resize", fitMenu);
+    return () => {
+      root.style.overflow = overflow;
+      window.removeEventListener("resize", fitMenu);
+      panel?.style.removeProperty("--menu-top");
+    };
+  }, [menu]);
+
+  useLayoutEffect(() => {
+    if (menu) document.querySelector<HTMLElement>("#navigation .wl-mega-trigger")?.focus({preventScroll:true});
+  }, [menu]);
 
   // Global keyboard shortcuts: ⌘K / Ctrl+K and / open command palette instantly (0ms).
   useEffect(() => {
@@ -183,54 +217,16 @@ function Edition() {
     return () => window.removeEventListener("keydown", onKey);
   }, [cmdOpen, quickTarget]);
 
-  const previousMode = useRef(org);
-  const stage = useRef<HTMLDivElement>(null);
-
   useLayoutEffect(() => {
-    const changed = previousMode.current !== org;
-    previousMode.current = org;
-    const root = stage.current;
-    if (
-      !changed ||
-      !root ||
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    )
-      return;
+    if (home) return revealBrand();
+  }, [home]);
 
-    // Move only the changed copy. Keep layout frame and controls grounded.
-    const direction = org ? 1 : -1;
-    const easing =
-      getComputedStyle(root).getPropertyValue("--page-slide-ease").trim() ||
-      "cubic-bezier(0.22, 1, 0.36, 1)";
-    const animations: Animation[] = [];
-    function reveal(
-      selector: string,
-      distance: number,
-      delay: number,
-      opacity = 0,
-    ) {
-      root?.querySelectorAll(selector).forEach((node) => {
-        animations.push(
-          node.animate(
-            [
-              {
-                opacity,
-                transform: `translate3d(${distance * direction}px, 0, 0)`,
-              },
-              { opacity: 1, transform: "translate3d(0, 0, 0)" },
-            ],
-            { duration: 240, delay, easing, fill: "backwards" },
-          ),
-        );
-      });
-    }
-    reveal(".wl-hero-copy h1", 14, 0);
-    reveal(".wl-hero-copy p", 10, 24);
-    reveal(".wl-hero-actions", 8, 44);
-
-    animations.push(...traceAudienceChange(root, org));
-    return () => animations.forEach((animation) => animation.cancel());
-  }, [org]);
+  // The audience pages remount. Keep the clouds on the same timeline.
+  useLayoutEffect(() => {
+    if (!home || reduced()) return;
+    const clouds = document.querySelector<HTMLElement>(".sky-clouds");
+    clouds?.style.setProperty("--sky-offset", `-${performance.now()}ms`);
+  }, [home, org]);
 
   function openSearchFromPointer() {
     setServicesOpen(false);
@@ -250,10 +246,28 @@ function Edition() {
     toggle(false);
     setServicesOpen(false);
     setLoginOpen(false);
-    refresh();
     window.scrollTo({ top: 0, behavior: "instant" });
+    const old = document.querySelector(".portrait-strip");
+    if (reduced() || !old) return refresh();
+    const previous = old.cloneNode(true) as HTMLElement;
+    previous.removeAttribute("id");
+    previous.querySelector(".switch-out")?.remove();
+    previous.inert = true;
+    previous.classList.add("switch-out");
+    flushSync(refresh);
+    const next = document.querySelector(".portrait-strip");
+    if (!next) return;
+    next.append(previous);
+    const fade = previous.animate([{opacity:1},{opacity:0}], {
+      duration:300, easing:"ease-in-out", fill:"forwards",
+    });
+    fade.onfinish = () => previous.remove();
+    document.querySelector(".wl-hero-copy")?.animate([{opacity:0},{opacity:1}], {duration:220});
   }
 
+  const service = entry && searchable(person).find(item => item.href === entry.path);
+  const serviceTitle = service ? serviceName(service) : entry?.title;
+  const detail = library || !!entry;
   const AudiencePage = org ? WavelengthOrgPage : WavelengthIndividualsPage;
 
   return (
@@ -272,31 +286,23 @@ function Edition() {
         Skip to main content
       </a>
 
-      <div className="wl-announce">
-        {org ? (
-          <>
-            <span>PARAKH-NCERT certified · 1,000+ schools</span>
-            <Link href="/collaborations">
-              Collaborations <ArrowRight size={13} aria-hidden="true" />
-            </Link>
-          </>
-        ) : (
-          <>
-            <span>Explore careers &amp; skills from Class 6+</span>
-            <Link href="/courses">
-              Browse courses <ArrowRight size={13} aria-hidden="true" />
-            </Link>
-          </>
-        )}
-      </div>
-
+      {(home || detail) && showNotice && (
+        <div className="landing-notice">
+          <Link href="/collaborations">
+            <span>Workshops in 1,000+ schools · </span>Meet our partners <ArrowRight size={14} aria-hidden="true" />
+          </Link>
+          <button type="button" aria-label="Dismiss announcement" onClick={() => setShowNotice(false)}>
+            <X size={15} aria-hidden="true" />
+          </button>
+        </div>
+      )}
       <div className="wl-nav-shell">
         <div
           className="tg-bar tg-bound"
           role="navigation"
           aria-label="Primary navigation"
           onKeyDown={(e) => {
-            if (e.key === "Escape" && menu) {
+            if (e.key === "Escape" && menu && !servicesOpen) {
               e.preventDefault();
               toggle(false);
               setServicesOpen(false);
@@ -314,6 +320,14 @@ function Edition() {
             className="tg-links"
             id="navigation"
             data-open={menu}
+            onBlur={event => {
+              if (menu && event.relatedTarget &&
+                  !event.currentTarget.contains(event.relatedTarget) &&
+                  !event.relatedTarget.closest(".tg-menu")) {
+                toggle(false);
+                setServicesOpen(false);
+              }
+            }}
             onClick={(e) => {
               if ((e.target as Element).closest("a")) {
                 toggle(false);
@@ -343,7 +357,6 @@ function Edition() {
           >
             <Search size={15} aria-hidden="true" />
             <span>Search</span>
-            <kbd>⌘K</kbd>
           </button>
           <Login
             open={loginOpen}
@@ -404,17 +417,16 @@ function Edition() {
       />
 
       {library ? (
-        <main id="main-content" className="wl-subpage">
-          <div className="wl-container wl-library-shell">
+        <main id="main-content" className="wl-subpage service-detail">
+          <div className="wl-container wl-directory-shell">
             <Library />
           </div>
         </main>
       ) : home ? (
-        <div className="wl-mode-stage" ref={stage}>
+        <div className="wl-mode-stage">
           <AudiencePage
             person={person}
             onSelectAudience={selectAudience}
-            onOpenSearch={openSearchFromPointer}
             onQuickFinish={(p, s) => {
               setServicesOpen(false);
               setLoginOpen(false);
@@ -424,15 +436,16 @@ function Edition() {
           />
         </div>
       ) : entry ? (
-        <main id="main-content" className="wl-subpage">
+        <div id="main-content" tabIndex={-1} className="wl-subpage service-detail">
           <div className="wl-container wl-directory-shell">
             <DirectoryPage
               entry={entry}
+              serviceTitle={serviceTitle}
               audience={requested}
               illustration={<Studio path={entry.path} kind={art(entry.path)} />}
             />
           </div>
-        </main>
+        </div>
       ) : (
         <main id="main-content" className="wl-subpage">
           <div className="wl-container wl-not-found">

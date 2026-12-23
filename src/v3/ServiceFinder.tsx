@@ -1,3 +1,13 @@
+import { serviceName } from "./serviceName";
+import {
+  NavigationMenu, NavigationMenuContent, NavigationMenuItem, NavigationMenuLink,
+  NavigationMenuList, NavigationMenuTrigger,
+} from "@ui-sdk/react/navigation-menu";
+import {
+  type LucideIcon, Compass, MessagesSquare, Globe, Rocket, Landmark, BriefcaseBusiness,
+  BookOpen, FileUser, ChartNoAxesColumn, School, ClipboardCheck, Presentation,
+  Monitor, GraduationCap, Wrench, Network, Users, TrendingUp, Building2, PencilRuler,
+} from "lucide-react";
 import {accessLabel} from "./availability";
 import { Tabs, TabsList, TabsPanel, TabsTab } from "@ui-sdk/react/tabs";
 import { usePanelMotion, type PanelSource } from "./usePanelMotion";
@@ -600,9 +610,32 @@ export function HeroServiceTable({
   );
 }
 
-/**
- * Simplified Navbar Service Mega-Menu with custom SVG icons.
- */
+const menuNotes: Record<string, string> = {
+  "/leadership-training": "Coaching and communication skills for managers",
+  "/staff-upskilling": "Practical AI and digital skills for employees",
+  "/corporates": "Custom workshops for your organization",
+  "/government-teachers": "Professional development for public school teachers",
+  "/government-skilling": "Skills programs for students in your district",
+};
+
+const serviceSymbols: Record<string, LucideIcon> = {
+  "/assessments": Compass, "/career-counselling": MessagesSquare,
+  "/study-abroad": Globe, "/school-courses": Rocket, "/university-finder": Landmark,
+  "/internship": BriefcaseBusiness, "/courses/startup-launchpad": Rocket,
+  "/resume-builder": FileUser, "/holistic-progress-card": ChartNoAxesColumn,
+  "/schools": School, "/group-assessments": ClipboardCheck,
+  "/group-counselling": MessagesSquare, "/faculty-development": Presentation,
+  "/vocational-basket": Monitor, "/colleges": GraduationCap, "/universities": Wrench,
+  "/alumni-network": Network, "/leadership-training": Users,
+  "/staff-upskilling": TrendingUp, "/corporates": Building2,
+  "/government-teachers": Presentation, "/government-skilling": PencilRuler,
+};
+
+function ServiceSymbol({ href }: { href: string }) {
+  const Icon = serviceSymbols[href.split("?")[0]!] ?? BookOpen;
+  return <Icon size={17} strokeWidth={1.7} aria-hidden="true" />;
+}
+
 export function NavServiceMenu({
   organization,
   activePerson,
@@ -616,6 +649,13 @@ export function NavServiceMenu({
   open?: boolean;
   onOpenChange?: (next: boolean) => void;
 }) {
+  const [desktop, setDesktop] = useState(() => matchMedia("(min-width:1061px)").matches);
+  useEffect(() => {
+    const query = matchMedia("(min-width:1061px)");
+    const update = () => setDesktop(query.matches);
+    query.addEventListener("change", update);
+    return () => query.removeEventListener("change", update);
+  }, []);
   const [internalOpen, setInternalOpen] = useState(false);
   const open = controlledOpen ?? internalOpen;
   const setOpen = (next: boolean | ((prev: boolean) => boolean)) => {
@@ -632,9 +672,10 @@ export function NavServiceMenu({
   }, [organization]);
 
   useEffect(() => {
-    if (!open) return;
+    if (desktop || !open) return;
     const onPointer = (e: PointerEvent) => {
-      if (ref.current && !ref.current.contains(e.target as Node)) {
+      // Keep sibling links in place until the tap has completed.
+      if (ref.current && !ref.current.closest("#navigation")?.contains(e.target as Node)) {
         setOpen(false);
       }
     };
@@ -652,9 +693,143 @@ export function NavServiceMenu({
       document.removeEventListener("keydown", onKey);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [open]);
+  }, [desktop, open]);
 
   const groups = audiences(organization);
+
+  const [preview, setPreview] = useState<string>(activePerson.id);
+  const hoverTimer = useRef<number | undefined>(undefined);
+  const origin = useRef<{ x: number; y: number } | null>(null);
+  const pending = useRef<string | null>(null);
+  function cancelPreview() {
+    pending.current = null;
+    window.clearTimeout(hoverTimer.current);
+  }
+  useEffect(() => {
+    origin.current = null;
+    setPreview(activePerson.id);
+    return cancelPreview;
+  }, [activePerson.id, open]);
+
+  const directory = (
+    <div className="service-directory">
+      <Tabs
+        className="directory-layout"
+        orientation="vertical"
+        value={preview}
+        onValueChange={value => {
+          cancelPreview();
+          if (!value) return;
+          setPreview(value);
+          const menu = ref.current?.closest("#navigation");
+          if (menu) menu.scrollTop = 0;
+        }}
+      >
+        <TabsList
+          className="directory-tabs"
+          aria-label={organization ? "Organization type" : "Career stage"}
+          onPointerLeave={() => {
+            origin.current = null;
+            cancelPreview();
+          }}
+        >
+          {groups.map(group => (
+            <TabsTab
+              key={group.id}
+              value={group.id}
+              aria-label={group.nav}
+              onPointerMove={event => {
+                if (event.pointerType !== "mouse" || !open) return;
+                const { clientX: x, clientY: y } = event;
+                if (group.id === preview) {
+                  origin.current = { x, y };
+                  cancelPreview();
+                  return;
+                }
+
+                // Protect the triangle from the selected tab to the near edge
+                // of the service panel, including the gaps between tabs.
+                const start = origin.current;
+                let crossing = false;
+                if (start && x > start.x) {
+                  const rail = event.currentTarget.parentElement!.getBoundingClientRect();
+                  const progress = (x - start.x) / (rail.right - start.x);
+                  crossing = y >= start.y + (rail.top - start.y) * progress - 10 &&
+                    y <= start.y + (rail.bottom - start.y) * progress + 10;
+                }
+                if (!crossing && pending.current === group.id) return;
+                cancelPreview();
+                pending.current = crossing ? null : group.id;
+                hoverTimer.current = window.setTimeout(() => {
+                  origin.current = { x, y };
+                  pending.current = null;
+                  setPreview(group.id);
+                }, crossing ? 260 : 65);
+              }}
+              onPointerLeave={cancelPreview}
+              onPointerDown={cancelPreview}
+            >
+              {desktop ? group.nav : group.id === "school" ? "School" :
+                group.id === "college" ? "College" : group.id === "campus" ? "Higher education" : group.nav}
+            </TabsTab>
+          ))}
+        </TabsList>
+        {groups.map(group => (
+          <TabsPanel key={group.id} value={group.id}>
+            <div className="directory-links">
+              {services(group).sort((a, b) => serviceName(a).localeCompare(serviceName(b))).map(service => {
+                const href = aboutService(group, service.href);
+                const note = menuNotes[service.href];
+                const label = (
+                  <>
+                    <span className="directory-icon"><ServiceSymbol href={service.href} /></span>
+                    <span>{serviceName(service)}{note && <small>{note}</small>}</span>
+                    {note && <ArrowRight size={16} aria-hidden="true" />}
+                  </>
+                );
+                return desktop ? (
+                  <NavigationMenuLink key={service.href} href={siteBase() + href}
+                    onClick={() => remember(group)}>{label}</NavigationMenuLink>
+                ) : (
+                  <Link key={service.href} href={href}
+                    onClick={() => { remember(group); setOpen(false); }}>{label}</Link>
+                );
+              })}
+            </div>
+          </TabsPanel>
+        ))}
+      </Tabs>
+      <button type="button" className="directory-search" onClick={() => {
+        setOpen(false);
+        requestAnimationFrame(onOpenSearch);
+      }}>
+        <Search size={17} aria-hidden="true" /> Search all services
+        <ArrowRight size={15} aria-hidden="true" />
+      </button>
+    </div>
+  );
+
+  if (desktop) return (
+    <NavigationMenu
+      className="service-nav"
+      aria-label="Services"
+      delay={90}
+      closeDelay={180}
+      value={open ? "services" : null}
+      onValueChange={value => setOpen(value === "services")}
+    >
+      <NavigationMenuList>
+        <NavigationMenuItem value="services">
+          <NavigationMenuTrigger className={`wl-mega-trigger ${open ? "is-open" : ""}`}>
+            Services <ChevronDown size={14} aria-hidden="true" />
+          </NavigationMenuTrigger>
+          <NavigationMenuContent className="service-popup" align="center" sideOffset={12} collisionPadding={20}>
+            {directory}
+          </NavigationMenuContent>
+        </NavigationMenuItem>
+      </NavigationMenuList>
+    </NavigationMenu>
+  );
 
   return (
     <div className="wl-mega-wrap" ref={ref}>
@@ -663,7 +838,7 @@ export function NavServiceMenu({
         type="button"
         className={`wl-mega-trigger ${open ? "is-open" : ""}`}
         aria-expanded={open}
-        aria-haspopup="true"
+        aria-controls="mobile-services"
         onClick={() => setOpen((o) => !o)}
       >
         <span>Services</span>
@@ -673,83 +848,14 @@ export function NavServiceMenu({
       <div
         data-open={open}
         inert={!open}
+        id="mobile-services"
         className={`wl-mega-panel ${organization ? "wl-mega-org" : "wl-mega-ind"}`}
         role="region"
         aria-label={
           organization ? "Organization services" : "Individual services"
         }
       >
-        <div className="wl-mega-inner">
-          <Tabs
-            key={activePerson.id}
-            orientation="vertical"
-            defaultValue={activePerson.id}
-            className="wl-service-browser"
-          >
-            <TabsList
-              className="wl-service-groups"
-              aria-label={organization ? "Organization type" : "Career stage"}
-            >
-              <span className="wl-mega-col-label" aria-hidden="true">
-                {organization ? "Organization" : "Learner stage"}
-              </span>
-              {groups.map((group) => (
-                <TabsTab key={group.id} value={group.id}>
-                  <GroupSvgIcon id={group.id} />
-                  <span>{group.nav}</span>
-                  <span className="wl-mega-count">{services(group).length}</span>
-                </TabsTab>
-              ))}
-            </TabsList>
-            {groups.map((group) => (
-              <TabsPanel
-                key={group.id}
-                value={group.id}
-                className="wl-group-services"
-              >
-                {services(group).map((service) => (
-                  <Link
-                    key={service.href}
-                    href={aboutService(group, service.href)}
-                    onClick={() => {
-                      remember(group);
-                      setOpen(false);
-                    }}
-                  >
-                    <span className="wl-mega-item-icon">
-                      <ServiceSvgIcon href={service.href} size={16} />
-                    </span>
-                    <span className="wl-mega-item-name">{service.name}</span>
-                    <ArrowUpRight size={14} aria-hidden="true" />
-                  </Link>
-                ))}
-                <Link
-                  className="wl-group-all"
-                  href={homeFor(group) + "#our-solutions"}
-                  onClick={() => {
-                    remember(group);
-                    setOpen(false);
-                  }}
-                >
-                  View all for {group.nav.toLowerCase()}{" "}
-                  <ArrowRight size={14} aria-hidden="true" />
-                </Link>
-              </TabsPanel>
-            ))}
-          </Tabs>
-          <button
-            type="button"
-            className="wl-mega-search-btn"
-            onClick={() => {
-              setOpen(false);
-              onOpenSearch();
-            }}
-          >
-            <Search size={15} aria-hidden="true" />
-            <span>Search all {organization ? "programs" : "services"}</span>
-            <kbd>⌘K</kbd>
-          </button>
-        </div>
+        <div className="wl-mega-inner">{directory}</div>
       </div>
     </div>
   );
@@ -893,14 +999,10 @@ export function ServiceCommandModal({
             enterKeyHint="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder={
-              organization
-                ? "Search organization programs…"
-                : "Search individual services…"
-            }
+            placeholder="Search services…"
             aria-label={
               organization
-                ? "Search organization programs"
+                ? "Search organization services"
                 : "Search individual services"
             }
           />
@@ -971,10 +1073,10 @@ export function ServiceCommandModal({
                   }}
                 >
                   <span className="wl-custom-icon-box">
-                    <ServiceSvgIcon href={product.href} size={18} />
+                    <ServiceSymbol href={product.href} />
                   </span>
                   <span className="wl-cmd-text">
-                    <strong>{product.name}</strong>
+                    <strong>{serviceName(product)}</strong>
                     <small>{product.goal}</small>
                   </span>
                   <span

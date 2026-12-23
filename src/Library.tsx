@@ -1,10 +1,9 @@
-import { AudienceSwitch } from "./AudienceSwitch";
 import { SiteLink, siteBase } from "./SiteLink";
 import { MorphLabel } from "./MorphLabel";
-import { Progress, NextStep, Ink } from "./Details";
+import { NextStep, Ink } from "./Details";
 import { useEffect, useState, useRef } from "react";
 import {
-  ArrowLeft,
+  ChevronRight,
   ArrowRight,
   Check,
   Copy,
@@ -15,7 +14,7 @@ import {
 } from "lucide-react";
 import { Friend } from "./Friend";
 import { pages, type Page } from "./articles";
-import logo from "./logo.svg";
+
 import "./library.css";
 
 import { individualArt, organizationArt, reading, writing } from "./ink";
@@ -132,16 +131,57 @@ function Index({ current }: { current: Page }) {
 }
 export function Library() {
   const path = location.pathname.slice(siteBase().length).replace(/\/$/, "");
-  const page =
-    pages.find((p) => p.path === path) ?? pages[path === "/blog" ? 4 : 0]!;
+  const page = pages.find(item => item.path === path);
+  return page ? <Article page={page} /> : <Resources guides={path === "/docs"} />;
+}
+
+function ResourceHero({ page, guides }: { page?: Page; guides?: boolean }) {
+  return (
+    <div className="localHero">
+      <div className="sky-clouds" aria-hidden="true" />
+      <div>
+        <SiteLink href="/">TalentGro</SiteLink> <ChevronRight size={14} />
+        {page || guides ? <SiteLink href="/blog">Resources</SiteLink> : "Resources"}
+        <h1>{page?.title ?? (guides ? "Guides" : "Resources")}</h1>
+        <p>{page?.intro ?? "Explore career choices, prepare for internships and plan skills training with TalentGro guides and articles."}</p>
+      </div>
+      <img className="resource-art" src={page ? sketches[pages.indexOf(page)] : reading} alt="" />
+    </div>
+  );
+}
+
+function Resources({ guides }: { guides: boolean }) {
+  useEffect(() => {
+    document.title = (guides ? "Guides" : "Resources") + " | TalentGro Global";
+  }, [guides]);
+  const groups = guides ? ["Individuals", "Organizations"] : ["Individuals", "Organizations", "Blog"];
+  return (
+    <div className="directory">
+      <ResourceHero guides={guides} />
+      <div id="content">
+        {groups.map(group => (
+          <section className="localPart" key={group}>
+            <h2>{group === "Blog" ? "Articles" : "Guides for " + group.toLowerCase()}</h2>
+            <div className="resource-grid">
+              {pages.filter(item => item.group === group).map(item => (
+                <SiteLink key={item.path} href={item.path}>
+                  <h3>{item.title}<ArrowRight size={18} /></h3>
+                  <p>{item.intro}</p>
+                </SiteLink>
+              ))}
+            </div>
+          </section>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function Article({ page }: { page: Page }) {
   const next = pages[(pages.indexOf(page) + 1) % pages.length]!;
   const [active, select] = useState(0);
   const [copied, copy] = useState("");
   const drawer = useRef<HTMLDialogElement>(null);
-  const home =
-    page.group === "Organizations" || page.path === "/blog/mentor-feedback"
-      ? "/organizations"
-      : "/";
   useEffect(() => {
     document.title =
       page.title + " | TalentGro " + (page.group === "Blog" ? "Blog" : "Docs");
@@ -179,46 +219,19 @@ export function Library() {
     }
   }
   return (
-    <>
-    <AudienceSwitch organization={home === "/organizations"} />
     <div className="library">
-      <div className={page.group === "Blog" ? "docBar blogBar" : "docBar"}>
-        {page.group !== "Blog" && <Progress />}
-        <SiteLink href={home} className="brand">
-          <img src={logo} alt="" />
-          TalentGro
-        </SiteLink>
-        <SiteLink
-          href="/docs"
-          aria-current={page.group !== "Blog" ? "page" : undefined}
-        >
-          Docs
-        </SiteLink>
-        <SiteLink
-          href="/blog"
-          aria-current={page.group === "Blog" ? "page" : undefined}
-        >
-          Blog
-        </SiteLink>
-        <SiteLink className="docBack" href={home}>
-          <ArrowLeft size={15} />
-          Back to TalentGro
-        </SiteLink>
-        <button
-          aria-label="Open library"
-          onClick={() => drawer.current?.showModal()}
-        >
-          <Menu />
-        </button>
-      </div>
+      <div className="directory"><ResourceHero page={page} /></div>
       <div className="docLayout">
         <Index current={page} />
         <article className="docBody">
           <div className="docMeta">
+            <button className="browse-library" onClick={() => drawer.current?.showModal()}>
+              <Menu size={16} /> Browse resources
+            </button>
             <SiteLink href={page.group === "Blog" ? "/blog" : "/docs"}>
               {page.group === "Blog" ? "Blog" : "Docs"}
             </SiteLink>{" "}
-            / {page.group === "Blog" ? "Insights" : page.group}
+            <span className="resource-group">/ {page.group === "Blog" ? "Insights" : page.group}</span>
             <button
               onClick={() =>
                 share(
@@ -247,8 +260,6 @@ export function Library() {
                 ? "Section link copied"
                 : ""}
           </div>
-          <h1>{page.title}</h1>
-          <p>{page.intro}</p>
           <div className="docPath">
             {page.steps.map(([heading, label], i) => (
               <SiteLink
@@ -304,7 +315,7 @@ export function Library() {
           <NextStep page={page} />
           <SiteLink className="docNext" href={next.path}>
             <span>
-              <small>Next article</small>
+              <small>Next resource</small>
               {next.title}
             </span>
             <ArrowRight />
@@ -333,6 +344,5 @@ export function Library() {
         <Index current={page} />
       </dialog>
     </div>
-    </>
   );
 }

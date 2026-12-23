@@ -21,3 +21,8 @@ declare module "*.webp" {
   const path: string;
   export default path;
 }
+
+declare module "*.jpg" {
+  const src: string;
+  export default src;
+}

@@ -112,6 +112,7 @@ const names: Record<string, string> = {
   "/government": "Government",
   "/corporates": "Corporate training",
   "/collaborations": "Collaborations",
+  "/trust-centre#report-a-problem": "Report a problem",
 };
 export function Drawing({ path }: { path: string }) {
   if (siteBase()) return <div className="localSketch"><ProgramArt href={path} /></div>;
@@ -393,14 +394,23 @@ function Fold({ title, rows }: { title: string; rows: string[][] }) {
 function Policy({ entry }: { entry: Entry }) {
   return (
     <div className="policyLayout">
-      <div className="pageIndex">
+      <select
+        className="policyJump"
+        aria-label="Jump to a section"
+        value=""
+        onChange={event => { location.hash = event.currentTarget.value; }}
+      >
+        <option value="" disabled>Jump to a section</option>
+        {entry.parts.map(part => <option key={part.id} value={part.id}>{part.name}</option>)}
+      </select>
+      <nav className="pageIndex" aria-label="On this page">
         <b>On this page</b>
         {entry.parts.map((p) => (
           <SiteLink href={"#" + p.id} key={p.id}>
             {p.name}
           </SiteLink>
         ))}
-      </div>
+      </nav>
       <div>
         {entry.parts.map((p) => (
           <article id={p.id} className="localPart" key={p.id}>
@@ -521,7 +531,7 @@ const destinations: Record<string, string[]> = {
   "/join-as-mentor": ["/courses", "/internship"],
   "/contact-us": ["/complaints-and-grievances", "/privacy-policy"],
 };
-export function DirectoryPage({ entry: p, audience: requested, illustration }: { entry: Entry; illustration?: React.ReactNode; audience?: Person }) {
+export function DirectoryPage({ entry: p, audience: requested, illustration, serviceTitle }: { entry: Entry; serviceTitle?: string; illustration?: React.ReactNode; audience?: Person }) {
   const path = p.path,
     org = requested ? "planner" in requested : institutions.includes(path),
     course = path.startsWith("/courses/");
@@ -586,15 +596,16 @@ export function DirectoryPage({ entry: p, audience: requested, illustration }: {
   const syllabus = p.links["Published course details"];
   useEffect(() => {
     if (new URLSearchParams(location.search).has("audience")) remember(person);
-    document.title = (product?.name ?? p.title) + " | TalentGro Global";
+    document.title = (serviceTitle ?? product?.name ?? p.title) + " | TalentGro Global";
     if (location.hash)
       document
         .getElementById(location.hash.slice(1))
         ?.scrollIntoView({ behavior: "instant" });
-  }, [p, person]);
+  }, [p, person, serviceTitle]);
   return (
     <main className="directory">
       <div className="localHero">
+        {serviceTitle && <div className="sky-clouds" aria-hidden="true" />}
         <div>
           <SiteLink href={homeFor(person)}>TalentGro</SiteLink> <ChevronRight size={14} />{" "}
           {product || (contact && requested) ? (
@@ -608,7 +619,7 @@ export function DirectoryPage({ entry: p, audience: requested, illustration }: {
           ) : (
             names[path] || "Resources"
           )}
-          <h1>{product?.name ?? p.title}</h1>
+          <h1>{serviceTitle ?? product?.name ?? p.title}</h1>
           {product && <span className="serviceState" data-live={product.status==="Available now"}>{accessLabel(person,product)}</span>}
           <p>{brief?.[0] ?? p.intro}</p>
           {!p.legal && (
@@ -621,7 +632,7 @@ export function DirectoryPage({ entry: p, audience: requested, illustration }: {
               {path === "/verified-credentials" && <a className="serviceExample" href="https://talentg.io/verified-credentials">View the certificates <ArrowUpRight size={15} /></a>}
               {path === "/pricing" && <a className="serviceExample" href="https://talentg.io/pricing">Check current prices <ArrowUpRight size={15} /></a>}
               {!official && path === "/alumni-network" && <a className="serviceExample" href="https://talentg.io/alumni-network">Browse all alumni <ArrowUpRight size={15} /></a>}
-              {brief?.[2] && (
+              {!serviceTitle && brief?.[2] && (
                 <SiteLink className="serviceExample" href={exampleFor(person)}>
                   {brief[2]} <ArrowRight size={15} aria-hidden="true" />
                 </SiteLink>

@@ -9,7 +9,7 @@ import path from "node:path";
 const outdir = path.join(process.cwd(), "dist");
 await rm(outdir, { recursive: true, force: true });
 
-const entrypoints = [...new Bun.Glob("src/**/*.html").scanSync()];
+const entrypoints = ["src/index.html"];
 
 const result = await Bun.build({
   entrypoints,
@@ -78,16 +78,11 @@ for (const { file, title } of routes) {
   );
 }
 
-// Keep direct links in their own edition.
-for (const edition of ["v2", "v3", "v4", "v5"]) {
-  const entry = path.join(outdir, edition + ".html");
-  const alternate = await Bun.file(entry).text();
-  await Bun.write(path.join(outdir, edition, "index.html"), alternate);
-  for (const { file, title } of routes) {
-    const page = alternate.replace(/<title>.*?<\/title>/, () =>
-      "<title>" + title.replaceAll("&", "&amp;").replaceAll("<", "&lt;") + "</title>"
-    );
-    await Bun.write(path.join(outdir, edition, file), page);
-  }
-  await rm(entry);
+// Preserve existing v3 links while serving the same site at the root.
+await Bun.write(path.join(outdir, "v3/index.html"), html);
+for (const { file, title } of routes) {
+  const page = html.replace(/<title>.*?<\/title>/, () =>
+    "<title>" + title.replaceAll("&", "&amp;").replaceAll("<", "&lt;") + "</title>"
+  );
+  await Bun.write(path.join(outdir, "v3", file), page);
 }

@@ -3,7 +3,7 @@ import type { ComponentProps } from "react";
 export function siteBase() {
   return typeof location === "undefined"
     ? ""
-    : location.pathname.match(/^\/v[2345](?=\/|$)/)?.[0] ?? "";
+    : location.pathname.match(/^\/v3(?=\/|$)/)?.[0] ?? "";
 }
 
 export function SiteLink({ href, ...props }: ComponentProps<"a">) {

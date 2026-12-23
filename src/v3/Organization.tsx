@@ -1,9 +1,10 @@
+import { serviceName } from "./serviceName";
 import { Journey } from "./Journey";
-import { RouteLines } from "./RouteLines";
-import { ProductExplorer, SectionJumpBar } from "./ProductExplorer";
+
+import { ProductExplorer } from "./ProductExplorer";
 import { FaqSpotIllustration } from "./VisualScenes";
 import { useEffect, useState } from "react";
-import { ArrowDown, ArrowRight, ArrowUpRight, Plus, Search } from "lucide-react";
+import { ArrowDown, ArrowRight, ArrowUpRight, Plus } from "lucide-react";
 import {
   aboutService,
   enquiryFor,
@@ -20,12 +21,10 @@ import { SiteLink as Link } from "../SiteLink";
 export function WavelengthOrgPage({
   person,
   onSelectAudience,
-  onOpenSearch,
   onQuickFinish,
 }: {
   person: Person;
   onSelectAudience: (next: Person) => void;
-  onOpenSearch: () => void;
   onQuickFinish: (
     p: Person,
     s: ReturnType<typeof services>[number],
@@ -55,50 +54,36 @@ export function WavelengthOrgPage({
     {
       story: learners[3]!,
       badge: "Educator Feedback",
-      accent: "#2563eb",
     },
     {
       story: learners[0]!,
       badge: "Campus Skilling",
-      accent: "#6366f1",
     },
     {
       story: learners[2]!,
       badge: "Internship Cohort",
-      accent: "#10b981",
     },
   ];
 
-  const institutionLogos = photos.slice(0, 14);
+  const institutionLogos = photos.slice(0, 10);
 
   return (
     <main id="main-content" className="wl-page wl-org-theme">
-      <RouteLines />
-      {/* 1. PIXEL-LOCKED EXECUTIVE HERO (IDENTICAL GEOMETRY TO INDIVIDUALS) */}
+
       <section className="wl-hero" aria-label="Organizations program finder">
         <div className="wl-hero-frame">
           <div className="wl-hero-stage">
+            <div className="sky-clouds" aria-hidden="true" />
             <div className="wl-hero-copy">
-              <h1>
-                Shape what{" "}
-                <span className="wl-org-highlight">comes next.</span>
-              </h1>
-              <p>
-                Workshops, progress cards and cohort skills.
-              </p>
+              <h1>Build skills across{" "}<span className="wl-org-highlight">your organization.</span></h1>
+              <p>Plan teacher workshops, student assessments or team training.</p>
               <div className="wl-hero-actions">
-                <a className="wl-btn-blue" href="#our-solutions">
+                <Link className="wl-btn-blue" href={enquiryFor(person)}>
+                  Request a demo <ArrowRight size={16} aria-hidden="true" />
+                </Link>
+                <a className="wl-text-link" href="#our-solutions">
                   Explore programs <ArrowDown size={16} aria-hidden="true" />
                 </a>
-                <button
-                  type="button"
-                  className="wl-btn-outline"
-                  onClick={onOpenSearch}
-                >
-                  <Search size={15} aria-hidden="true" />
-                  Search all
-                  <kbd>⌘K</kbd>
-                </button>
               </div>
             </div>
           </div>
@@ -107,43 +92,20 @@ export function WavelengthOrgPage({
         </div>
       </section>
 
-      {/* 2. TRUSTED INSTITUTIONS MARQUEE */}
-      <section className="wl-trusted" aria-label="Collaborating institutions">
-        <div className="wl-trusted-center wl-container">
-          <div className="wl-trusted-head">
-            <span>Collaborations across Indian schools &amp; universities</span>
-            <Link href="/collaborations">
-              All collaborations <ArrowUpRight size={14} aria-hidden="true" />
-            </Link>
-          </div>
-          <div className="wl-marquee">
-            <div className="wl-marquee-track">
-              {[...institutionLogos, ...institutionLogos].map((p, i) => (
-                <img
-                  key={p.src + "-" + i}
-                  src={p.src}
-                  alt={i < institutionLogos.length ? p.alt : ""}
-                  aria-hidden={i >= institutionLogos.length}
-                  loading="lazy"
-                />
-              ))}
-            </div>
-          </div>
-        </div>
+      <section className="wl-trusted" aria-label="Collaborating schools and universities">
+        <Link href="/collaborations" className="partner-grid" aria-label="Explore all collaborations">
+          {institutionLogos.map(logo => (
+            <img key={logo.src} src={logo.src} alt={logo.alt} loading="lazy" />
+          ))}
+        </Link>
       </section>
 
-      {/* 3. INTUITIVE 1-TAP SECTION JUMP BAR */}
-      <SectionJumpBar organization={true} />
-
-      {/* 4. UNIFIED CATEGORY + VISUAL PROGRAM EXPLORER + WALKTHROUGH */}
       <ProductExplorer
         person={person}
         onSelectAudience={onSelectAudience}
-        onOpenSearch={onOpenSearch}
         onQuickFinish={onQuickFinish}
       />
 
-      {/* 5. OUTCOMES, CAMPUS PHOTOS & GUIDES */}
       <section className="wl-section wl-container" id="stories">
         <div className="wl-sec-header wl-sec-split">
           <h2>Outcomes across campuses</h2>
@@ -153,13 +115,8 @@ export function WavelengthOrgPage({
         </div>
 
         <div className="wl-quote-grid">
-          {featuredStories.map(({ story, badge, accent }) => (
+          {featuredStories.map(({ story, badge }) => (
             <article className="wl-quote-card" key={story.name}>
-              <div
-                className="wl-quote-bar"
-                style={{ backgroundColor: accent }}
-                aria-hidden="true"
-              />
               <div className="wl-quote-brand">
                 <span>{badge}</span>
               </div>
@@ -221,7 +178,6 @@ export function WavelengthOrgPage({
         </div>
       </section>
 
-      {/* 6. 2-COLUMN ILLUSTRATED FAQ */}
       <section className="wl-section wl-container" id="faq">
         <div className="wl-faq-layout">
           <div className="wl-faq-intro">
@@ -263,7 +219,7 @@ export function WavelengthOrgPage({
                           href={aboutService(person, s.href)}
                           onClick={() => remember(person)}
                         >
-                          Open {s.name}{" "}
+                          Open {serviceName(s)}{" "}
                           <ArrowRight size={14} aria-hidden="true" />
                         </Link>
                       </div>

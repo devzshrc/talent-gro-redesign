@@ -1,0 +1,93 @@
+/* Fit the compact menu below the visible header, even in landscape. */
+@media(max-width:1060px){
+  .tg3[data-signal=true] #navigation {
+    max-height:calc(100dvh - var(--menu-top,150px) - max(12px,env(safe-area-inset-bottom)));
+    scroll-padding:10px;
+  }
+  .tg3 #navigation .directory-links a {min-height:44px}
+  .tg3 #navigation .directory-tabs {
+    position:sticky;
+    top:0;
+    align-self:start;
+  }
+  .tg3 #navigation .wl-mega-inner {overflow:clip}
+  .tg3 #navigation .wl-mega-panel[data-open=true] {overflow:visible}
+  .tg3 #navigation .directory-layout {background:linear-gradient(to right,#f7f8fa clamp(106px,32%,170px),white 0)}
+  .tg3 :is(input,textarea,select):not([type=checkbox]) {font-size:16px}
+}
+@media(max-width:760px){
+  .tg3 .wl-hero-stage {padding-block:38px 24px}
+  .tg3 .wl-hero-copy h1 {line-height:1.08;margin-bottom:14px}
+  .tg3 .wl-hero-copy p {font-size:clamp(15px,4vw,17px);text-wrap:pretty}
+  .tg3 .wl-hero .wl-hero-actions a {min-height:44px}
+  .tg3 .portrait-grid .portrait-link {
+    grid-template-rows:1fr 1fr;
+    grid-template-columns:32% minmax(0,1fr);
+  }
+  .tg3 .portrait-grid .portrait-link span {gap:5px;margin:8px 14px 3px}
+  .tg3 .portrait-grid .portrait-link small {margin:2px 14px 8px}
+  .tg3 .portrait-link svg {color:var(--accent-text)}
+  .tg3 .wl-page .wl-sec-header,.tg3 .wl-page .wl-strip-head {gap:8px;margin-bottom:18px}
+  .tg3 .wl-page .wl-service-card-body {padding:18px 16px 10px}
+  .tg3 #our-solutions .wl-card-primary {min-height:44px}
+  .tg3 .wl-page .wl-photo-caption {padding-inline:14px}
+  .tg3 .wl-page .wl-faq-trigger {line-height:1.35}
+  .tg3 .wl-footer-cols {width:100%;column-gap:16px;grid-template-columns:1.12fr 1fr}
+  .tg3 .wl-footer-cols > div {gap:0}
+  .tg3[data-signal=true] footer.wl-closing .wl-footer-cols a {
+    display:flex;align-items:center;min-height:44px;line-height:1.4;
+  }
+  .tg3 .wl-footer-body {padding-bottom:max(32px,env(safe-area-inset-bottom))}
+  #edition .service-detail .directory .localHero {padding-block:32px 20px;gap:12px}
+  #edition .service-detail .localHero .tg-poster {max-height:172px;max-width:220px}
+  .service-detail .localHero .tg-poster svg {max-height:172px}
+  #edition .service-detail .directory .localHero h1 {margin:12px 0;line-height:1.1}
+  #edition .service-detail .directory .actions {margin-top:18px}
+  #edition .service-detail .directory :is(.localLinks,.localFilters,.decision) :is(a,button),
+  #edition .service-detail :is(.serviceReturn,.docMeta button,.docIndex a,.draftActions button) {
+    min-height:44px;
+  }
+  #edition .service-detail .directory .localLinks,
+  #edition .service-detail .directory #cities .localFilters {
+    display:grid;
+    grid-template-columns:minmax(0,1fr);
+    gap:0;
+    border-bottom:var(--detail-divider);
+  }
+  #edition .service-detail .directory :is(.localLinks,#cities .localFilters) a {
+    display:flex;align-items:center;justify-content:space-between;
+    padding:12px;
+    border:var(--detail-divider);
+    border-bottom:0;
+    min-height:48px;
+  }
+  #edition .service-detail .directory .localLinks svg {flex:none}
+  #edition .service-detail .directory .episodeList button {text-align:left;line-height:1.4}
+  #edition .service-detail .directory .enquire textarea,
+  #edition .service-detail .directorySearch input,
+  #edition .docIndex input {font-size:16px}
+}
+@media(max-width:480px){
+  .tg3 .wl-hero .wl-hero-actions a {flex:1;padding-inline:6px}
+  .tg3 .wl-hero .wl-hero-actions .wl-text-link {flex:1.1}
+  .tg3 .wl-hero .wl-hero-actions svg {display:none}
+  #edition .service-detail .directory .localHero h1 {font-size:clamp(28px,8vw,38px)}
+}
+@media(max-width:760px){
+  #edition .service-detail #content :is(.enquire,.foldTitle) h2 {margin:0}
+  #edition .service-detail .foldTitle {flex-wrap:wrap;gap:12px}
+  #edition .service-detail .foldTitle button {min-height:44px}
+  #edition .service-detail .localPart .foldTitle h2 {text-wrap:balance}
+  .tg3 .wl-cmd-esc {min-height:44px;min-width:44px}
+}
+@media(max-width:760px){
+  .tg3 :is(.wl-quick-modal,.wl-cmd-box) {
+    max-height:calc(100dvh - max(12px,env(safe-area-inset-top)) - max(16px,env(safe-area-inset-bottom)));
+  }
+  .tg3 .wl-quick-close {width:44px;height:44px;flex:none}
+  .tg3 .wl-clear-btn {width:40px;height:40px;flex:none}
+  .tg3 .wl-quick-head {gap:10px;padding:14px 16px}
+}
+@media(max-width:760px) and (min-height:540px){
+  .tg3 .wl-quick-head {position:sticky;top:0;z-index:1}
+}

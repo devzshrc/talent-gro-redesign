@@ -14,8 +14,10 @@ export function useEditionPage() {
   const params = new URLSearchParams(location.search);
   const home = !path || path === "/organizations";
   const explicit = people.find((p) => p.id === params.get("audience"));
+  const article = pages.find(page => page.path === path);
   const preferred = current(
-    path === "/organizations" || institutions.includes(path),
+    path === "/organizations" || institutions.includes(path) ||
+      article?.group === "Organizations" || path === "/blog/mentor-feedback",
   );
   const route =
     path === "/career-counselling" &&
@@ -51,6 +53,6 @@ export function useEditionPage() {
         ?.scrollIntoView({ behavior: "instant" });
   }, [home, person, explicit, dark]);
   const library =
-    path === "/docs" || path === "/blog" || pages.some((p) => p.path === path);
+    path === "/docs" || path === "/blog" || !!article;
   return { refresh, home, person, entry, requested, contact, dark, library };
 }

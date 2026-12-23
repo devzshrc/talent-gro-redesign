@@ -1,8 +1,14 @@
-import { useRef } from "react";
-import { ChevronLeft, ChevronRight, ArrowUpRight } from "lucide-react";
+
+import { ArrowUpRight } from "lucide-react";
 import { audiences, homeFor, type Person } from "../discovery";
 import { SiteLink } from "../SiteLink";
-import { Garden, Room, Skyline } from "./Office";
+import student from "./student.jpg";
+import college from "./college.jpg";
+import professional from "./professional.jpg";
+import school from "./school.jpg";
+import campus from "./campus.jpg";
+import team from "./team.jpg";
+import training from "./training.jpg";
 import "./journey.css";
 
 export function Journey({
@@ -13,40 +19,27 @@ export function Journey({
   select: (person: Person) => void;
 }) {
   const org = "planner" in person;
-  const floor = useRef<HTMLDivElement>(null);
-  function move(direction: number) {
-    const el = floor.current;
-    if (!el) return;
-    const count = el.children.length;
-    const current = Math.round(el.scrollLeft / el.clientWidth);
-    el.scrollTo({
-      left: ((current + direction + count) % count) * el.clientWidth,
-    });
-  }
+  const images = org ? [school, campus, team, training] : [student, college, professional];
+  const captions = org
+    ? ["Teacher training and assessments", "Internships and placement support", "Leadership and team training", "Public sector skills training"]
+    : ["Find subjects and careers that fit you", "Try an internship and build new skills", "Plan your next career move"];
   return (
     <>
       <div
         role="group"
         id="service-finder"
-        className="wl-journey"
+        className="portrait-strip"
         data-org={org}
         aria-label={
           org ? "Programs by organization" : "Services by learner stage"
         }
       >
-        <Skyline org={org} />
-        <div className="office-sign" aria-hidden="true">
-          <svg width="25" height="20" viewBox="0 0 25 20" fill="currentColor">
-            <path d="M2 1H25L23 6H14L9 19H3L8 6H0ZM16 8H22L18 19H12Z" />
-          </svg>
-          TalentGro
-        </div>
-        <Garden />
-        <div className="office-floor" ref={floor}>
+        <div className="portrait-grid">
           {audiences(org).map((group, index) => (
             <SiteLink
               key={group.id}
-              className="office-door"
+              className="portrait-link"
+              aria-current={group.id === person.id ? "true" : undefined}
               href={homeFor(group) + "#our-solutions"}
               onClick={(event) => {
                 if (
@@ -66,38 +59,15 @@ export function Journey({
                 });
               }}
             >
-              <Room kind={group.id} index={index} />
+              <div className="portrait"><img src={images[index]} alt="" /></div>
               <span>
                 {group.nav}
                 <ArrowUpRight size={17} aria-hidden="true" />
               </span>
+              <small>{captions[index]}</small>
             </SiteLink>
           ))}
         </div>
-        <button
-          className="office-prev"
-          aria-label="Previous room"
-          onClick={() => move(-1)}
-        >
-          <ChevronLeft size={20} />
-        </button>
-        <button
-          className="office-next"
-          aria-label="Next room"
-          onClick={() => move(1)}
-        >
-          <ChevronRight size={20} />
-        </button>
-      </div>
-      <div className="journey-proof" aria-label="Credentials">
-        {[
-          "15+ years mentoring educators",
-          "Workshops in 1,000+ schools",
-          "PARAKH-NCERT certified",
-          "PHDCCI Campus to Corporate Award",
-        ].map((t) => (
-          <span key={t}>{t}</span>
-        ))}
       </div>
     </>
   );
