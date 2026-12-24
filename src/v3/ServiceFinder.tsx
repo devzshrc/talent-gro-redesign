@@ -801,7 +801,7 @@ export function NavServiceMenu({
       </Tabs>
       <button type="button" className="directory-search" onClick={() => {
         setOpen(false);
-        requestAnimationFrame(onOpenSearch);
+        onOpenSearch();
       }}>
         <Search size={17} aria-hidden="true" /> Search all services
         <ArrowRight size={15} aria-hidden="true" />
@@ -907,7 +907,7 @@ export function ServiceCommandModal({
     return defaults.slice(0, 10);
   }, [activePerson, organization, query]);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (open) {
       setActiveIndex(0);
       inputRef.current?.focus({ preventScroll: true });
@@ -939,12 +939,10 @@ export function ServiceCommandModal({
         pointerSelection.current = false;
         setActiveIndex((i) => Math.max(i - 1, 0));
       } else if (e.key === "Enter" && items[activeIndex]) {
-        const chosen = items[activeIndex]!;
-        remember(chosen.person);
-        const link = document.querySelector<HTMLAnchorElement>(
+        e.preventDefault();
+        overlay.current?.querySelector<HTMLAnchorElement>(
           `[data-cmd-index="${activeIndex}"]`,
-        );
-        if (link) link.click();
+        )?.click();
       }
     };
     window.addEventListener("keydown", onKey);
@@ -1058,6 +1056,7 @@ export function ServiceCommandModal({
                 <Link
                   key={`${person.id}-${product.href}-${idx}`}
                   role="option"
+                  tabIndex={-1}
                   aria-selected={idx === activeIndex}
                   id={`service-option-${idx}`}
                   data-cmd-index={idx}

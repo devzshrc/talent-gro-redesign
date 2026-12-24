@@ -9,6 +9,7 @@ import {
   accessLabel,
   orgPaths,
   searchable,
+  services,
   current,
   remember,
   aboutService,
@@ -17,6 +18,7 @@ import {
   people,
 } from "./discovery";
 import { serviceBrief, exampleFor, suggestedQuestion } from "./serviceBrief";
+import { serviceName } from "./v3/serviceName";
 import { MorphLabel } from "./MorphLabel";
 import { useEffect, useRef, useState } from "react";
 import {
@@ -273,7 +275,19 @@ function Enquiry({ topic, audience }: { topic: string; audience?: keyof typeof e
   const [notice, inform] = useState("");
   const email = "contact@talentgroglobal.com";
   const person = people.find(p => p.id === audience);
-  const [message, set] = useState(() => person ? draftQuestion(person,topic,new URLSearchParams(location.search).get("choice")) ?? suggestedQuestion(person, topic) : "");
+  const [message, set] = useState(() => {
+    if (!person) return "";
+    const params = new URLSearchParams(location.search);
+    if ("planner" in person) {
+      const selected = new Set(params.getAll("program"));
+      const programs = services(person).filter(service => selected.has(service.href));
+      if (programs.length) {
+        const list = programs.map(service => "- " + serviceName(service)).join("\n");
+        return "Hello TalentGro,\n\nI’d like to discuss these programs for my organization:\n" + list;
+      }
+    }
+    return draftQuestion(person, topic, params.get("choice")) ?? suggestedQuestion(person, topic);
+  });
   return (
     <form
       className="enquire"

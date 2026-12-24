@@ -2,7 +2,7 @@ export const reduced = () => matchMedia("(prefers-reduced-motion: reduce)").matc
 
 // Move the image as a single texture. Its visible window changes independently
 // so that faces never stretch between the viewport and the card crop.
-function crop(img: HTMLImageElement, rect: DOMRect, align: number, focusX = .5) {
+function crop(img: HTMLImageElement, rect: DOMRect, align: number, focusX = .5, radius = 0) {
   const scale = Math.max(rect.width / img.naturalWidth, rect.height / img.naturalHeight);
   const spareX = img.naturalWidth - rect.width / scale;
   const x = spareX * focusX;
@@ -10,7 +10,7 @@ function crop(img: HTMLImageElement, rect: DOMRect, align: number, focusX = .5) 
   const y = spare * align;
   return {
     transform: `translate3d(${rect.x - x*scale}px,${rect.y - y*scale}px,0) scale(${scale})`,
-    clipPath: `inset(${y}px ${spareX-x}px ${spare-y}px ${x}px)`,
+    clipPath: `inset(${y}px ${spareX-x}px ${spare-y}px ${x}px round ${radius / scale}px)`,
   };
 }
 
@@ -69,7 +69,7 @@ export function revealBrand() {
         return img.animate([
           // Keep the speaker in frame in the narrow government panel.
           crop(img, full, stacked ? .32 : align, i === 3 ? .1 : .5),
-          crop(img, target, align),
+          crop(img, target, align, .5, parseFloat(getComputedStyle(originals[i]!.parentElement!).borderTopLeftRadius)),
         ], settle);
       });
       // Expand the actual logo silhouette into the full-bleed gallery.

@@ -147,7 +147,7 @@
   background: var(--surface);
   color: inherit;
   padding: 9px;
-  border-radius: 9px;
+  border-radius: var(--corner-control);
   text-overflow: ellipsis;
 }
 .stepForm .btn {

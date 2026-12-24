@@ -28,7 +28,7 @@
   padding: 10px 15px;
   background: transparent;
   border: 1px solid var(--line);
-  border-radius: 24px;
+  border-radius: var(--corner-panel);
   min-height: 44px;
   font:
     500 15px/1.25 Inter,
@@ -45,7 +45,7 @@
 }
 .directory .decisionAdvice {
   padding: 24px;
-  border-radius: 16px;
+  border-radius: var(--corner-card);
   color: var(--decision-ink);
   background: var(--decision-bg);
   align-content: center;
@@ -81,7 +81,7 @@
   --decision-bg: #f5f8fc;
 }
 #edition .decision :is(button, .decisionAdvice) {
-  border-radius: 7px;
+  border-radius: var(--corner-detail);
 }
 #edition .decisionAdvice {
   border: 1px solid var(--decision-rule);
@@ -106,7 +106,7 @@
 .timeBudget i {
   height: 9px;
   flex: 1;
-  border-radius: 2px;
+  border-radius: var(--corner-detail);
   background: var(--scene-ink);
 }
 .timeBudget i[data-part="learn"] {

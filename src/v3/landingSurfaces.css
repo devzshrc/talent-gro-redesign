@@ -1,0 +1,44 @@
+/* Section frames contain a collection or an interactive tool. */
+.wl-page :is(.partner-cloud, .program-shortlist, .collaboration-map-layout) {
+  padding: var(--landing-panel-pad);
+  border: 1px solid var(--landing-panel-line);
+  border-radius: var(--corner-panel);
+}
+
+/* Program and evidence cards use the same surface at every breakpoint. */
+.wl-page :is(.program-example-card, .school-evidence-card, .program-shortlist, .collaboration-map-layout),
+.tg3 #our-solutions.program-explorer .wl-service-cards > .wl-service-card {
+  background: var(--landing-panel-tint);
+}
+
+.wl-page :is(.program-example-card, .school-evidence-card),
+.tg3 #our-solutions.program-explorer .wl-service-cards > .wl-service-card {
+  padding: var(--landing-panel-pad);
+  border: 1px solid var(--landing-panel-line);
+  border-radius: var(--corner-card);
+}
+
+/* White inset surfaces separate the example from the surrounding copy. */
+.wl-page :is(.program-card-preview, .program-example-preview, .school-evidence-sample,
+  .program-shortlist-option, .collaboration-map-detail) {
+  background: white;
+  border: 1px solid var(--landing-panel-line);
+  border-radius: var(--corner-control);
+}
+
+.wl-page :is(.collaboration-map-stage, .school-evidence-session img) {
+  border-radius: var(--corner-control);
+}
+
+/* The map needs room for the city labels at the narrowest widths. */
+@media (max-width: 760px) {
+  .wl-page .collaboration-map-layout {
+    padding: 10px;
+  }
+}
+
+@media (max-width: 540px) {
+  .tg3 #our-solutions.program-explorer .wl-service-cards > .wl-service-card {
+    padding: 10px 12px 10px 10px;
+  }
+}

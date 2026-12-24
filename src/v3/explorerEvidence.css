@@ -1,0 +1,131 @@
+.explore-goals {
+  margin-bottom: var(--landing-heading-gap);
+}
+
+.explore-goals h3 {
+  margin: 0 0 10px;
+  font: 560 16px/1.3 Gellix, sans-serif;
+}
+
+.explore-goal-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.explore-goal-options button {
+  min-height: 44px;
+  padding: 6px 12px;
+  border: 1px solid var(--landing-panel-line);
+  border-radius: var(--corner-control);
+  background: white;
+  line-height: 1.3;
+  font-size: 14px;
+  text-align: left;
+}
+
+.explore-goal-options button:is(:hover, [aria-pressed="true"]) {
+  border-color: var(--accent-text);
+  color: var(--accent-text);
+}
+
+.explore-goal-options button[aria-pressed="true"] {
+  background: var(--paper);
+  font-weight: 600;
+}
+
+.school-evidence {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--grid-gap);
+  margin-top: var(--landing-heading-gap);
+}
+
+.school-evidence-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  min-width: 0;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.school-evidence-heading h3 {
+  margin: 0 0 4px;
+  font: 600 var(--landing-card-title)/1.2 Gellix, sans-serif;
+  letter-spacing: -.025em;
+}
+
+.school-evidence-heading p,
+.school-evidence-session p {
+  margin: 0;
+  color: var(--wl-muted);
+}
+
+.school-evidence-sample {
+  align-self: stretch;
+  padding: 0 12px;
+  margin: 0;
+}
+
+.school-evidence-sample div {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: 8px;
+  padding-block: 7px;
+}
+
+.school-evidence-sample div + div {
+  border-top: 1px solid var(--landing-panel-line);
+}
+
+.school-evidence-sample dt {
+  font-weight: 600;
+  color: var(--wl-ink);
+}
+
+.school-evidence-sample dd {
+  margin: 0;
+  color: var(--wl-muted);
+}
+
+.school-evidence-session {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  align-items: start;
+  gap: 12px;
+}
+
+.school-evidence-session img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.school-evidence-card .wl-text-link {
+  min-height: 44px;
+  margin-top: auto;
+}
+
+@media (max-width: 700px) {
+  .school-evidence {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .explore-goal-options {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 420px) {
+  .school-evidence-session {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .school-evidence-session img {
+    aspect-ratio: 2;
+  }
+}

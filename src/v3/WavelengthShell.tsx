@@ -1,7 +1,7 @@
 import { serviceName } from "./serviceName";
 import { accessLabel } from "./availability";
 import { usePanelMotion, type PanelSource } from "./usePanelMotion";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -65,8 +65,9 @@ export function QuickFinishModal({
     false,
   );
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (!target) return;
+    if (copyTimer.current !== null) window.clearTimeout(copyTimer.current);
     const { person, service } = target;
     const topic = `${person.name} · ${service.name}`;
     const preset =
@@ -206,7 +207,10 @@ export function QuickFinishModal({
               id="wl-quick-draft"
               rows={3}
               value={draft}
-              onChange={(e) => setDraft(e.target.value)}
+              onChange={(e) => {
+                setDraft(e.target.value);
+                setCopied(false);
+              }}
             />
             <div className="wl-quick-enquiry-actions">
               <a className="wl-mini-cta" href={mailto}>

@@ -31,7 +31,7 @@
 #edition [data-dark="true"] .localSketch {
   mix-blend-mode: normal;
   background: #fafafa;
-  border-radius: 8px;
+  border-radius: var(--corner-detail);
 }
 
 #edition .campusGallery {
@@ -72,7 +72,7 @@
   grid-column: 1/-1;
   aspect-ratio: 3/2;
   overflow: hidden;
-  border-radius: 9px;
+  border-radius: var(--corner-control);
   background: #8881;
 }
 
@@ -119,7 +119,7 @@
   display: grid;
   place-items: center;
   overflow: hidden;
-  border-radius: 8px;
+  border-radius: var(--corner-detail);
   flex: none;
 }
 .programArt svg {

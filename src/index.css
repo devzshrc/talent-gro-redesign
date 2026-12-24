@@ -1,6 +1,12 @@
 @layer ui-sdk;
 @import "./colors.css";
 :root {
+  /* Details, controls, cards, and panels share the same corner scale. */
+  --corner-detail: 8px;
+  --corner-control: 12px;
+  --corner-card: 18px;
+  --corner-panel: 24px;
+  --corner-pill: 999px;
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --settle: cubic-bezier(0.2, 0, 0, 1);
   --motion-quick: 150ms;

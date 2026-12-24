@@ -51,14 +51,13 @@
   #edition .service-detail .directory #cities .localFilters {
     display:grid;
     grid-template-columns:minmax(0,1fr);
-    gap:0;
-    border-bottom:var(--detail-divider);
+    gap:8px;
   }
   #edition .service-detail .directory :is(.localLinks,#cities .localFilters) a {
     display:flex;align-items:center;justify-content:space-between;
     padding:12px;
     border:var(--detail-divider);
-    border-bottom:0;
+    border-radius:var(--corner-control);
     min-height:48px;
   }
   #edition .service-detail .directory .localLinks svg {flex:none}
@@ -90,4 +89,46 @@
 }
 @media(max-width:760px) and (min-height:540px){
   .tg3 .wl-quick-head {position:sticky;top:0;z-index:1}
+}
+
+@media (max-width: 1060px) {
+  .tg3 .wl-cmd-backdrop {
+    top: var(--panel-viewport-top, 0px);
+    bottom: auto;
+    height: var(--panel-viewport-height, 100dvh);
+    padding-block: max(12px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-bottom));
+  }
+
+  .tg3 .wl-cmd-backdrop > :is(.wl-cmd-box, .wl-quick-modal) {
+    max-height: calc(var(--panel-viewport-height, 100dvh) - max(12px, env(safe-area-inset-top)) - max(16px, env(safe-area-inset-bottom)));
+  }
+
+  .tg3 .wl-nav-search,
+  .tg3 .tg-menu {
+    width: 44px;
+    height: 44px;
+  }
+
+  .tg3[data-signal="true"] .tg-bar .tg-action {
+    height: 44px;
+  }
+}
+
+@media (max-width: 680px) {
+  .tg3 .wl-audience-tabs .t-tab {
+    height: 44px;
+  }
+
+  .tg3 .tg-login-panel a {
+    min-height: 44px;
+  }
+}
+
+.tg3 .wl-cmd-list {
+  position: relative;
+}
+
+.tg3 .wl-cmd-text,
+.tg3 .wl-cmd-empty {
+  overflow-wrap: anywhere;
 }

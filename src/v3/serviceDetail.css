@@ -44,6 +44,7 @@
   border:var(--detail-divider);
   color:var(--wl-muted);
   padding:4px 9px;
+  border-radius:var(--corner-pill);
 }
 .tg3[data-signal=true] .service-detail .directory .actions {
   gap:10px;
@@ -58,6 +59,7 @@
   padding:8px 14px;
   background:white;
   border:1px solid #dedfe1;
+  border-radius:var(--corner-control);
   color:#232529;
   font:520 13px/1.4 "Navbar Geist",sans-serif;
   text-decoration:none;
@@ -93,17 +95,17 @@
 #edition .service-detail #content > .localLinks + .localLinks {margin-top:20px;padding-top:0;border:0}
 .service-detail .programOutline ul,
 .service-detail .featureList,
-.service-detail .recordGrid {gap:0;border-left:var(--detail-divider);border-top:var(--detail-divider)}
+.service-detail .recordGrid {gap:14px}
 #edition .service-detail .directory :is(.programOutline li,.featureList > div,.recordGrid > article) {
-  border:0;
-  border-bottom:var(--detail-divider);
-  border-right:var(--detail-divider);
+  border:var(--detail-divider);
+  border-radius:var(--corner-card);
   background:white;
   padding:clamp(18px,2.1vw,28px);
 }
 .tg3[data-signal=true] .service-detail .programOutline li svg {
   color:var(--accent-text);
   background:var(--paper);
+  border-radius:var(--corner-control);
   width:40px;height:40px;
   padding:9px;
 }
@@ -149,14 +151,15 @@
 .resource-grid {
   display:grid;
   grid-template-columns:repeat(2,minmax(0,1fr));
-  border:var(--detail-divider);
+  gap:14px;
 }
 .resource-grid a {
   padding:clamp(20px,2.4vw,32px);
   color:inherit;
   text-decoration:none;
+  border:var(--detail-divider);
+  border-radius:var(--corner-card);
 }
-.resource-grid a + a {border-left:var(--detail-divider)}
 .resource-grid a:is(:hover,:focus-visible) {background:var(--paper)}
 #edition .resource-grid h3 {
   display:flex;
@@ -177,15 +180,14 @@
 #edition .service-detail .docBody p {font-size:16px;line-height:1.65}
 #edition .service-detail .docMeta .browse-library {display:none;margin:0}
 .service-detail .docMeta {gap:6px}
-#edition .service-detail .directory .photoWall {gap:1px;background:#fff}
-#edition .service-detail .photoWall button {padding:0}
+#edition .service-detail .directory .photoWall {gap:14px;background:#fff}
+#edition .service-detail .photoWall button {padding:0;border-radius:var(--corner-card);overflow:hidden}
 #edition .service-detail .photoWall img {display:block;width:100%}
-#edition .service-detail .directory .courseList {gap:0;border-top:var(--detail-divider);border-left:var(--detail-divider)}
+#edition .service-detail .directory .courseList {gap:14px}
 #edition .service-detail .directory .courseList > a {
   background:white;
-  border:0;
-  border-bottom:var(--detail-divider);
-  border-right:var(--detail-divider);
+  border:var(--detail-divider);
+  border-radius:var(--corner-card);
 }
 @media(max-width:850px){
   #edition .service-detail .docMeta .browse-library {display:inline-flex}
@@ -194,7 +196,6 @@
 @media(max-width:760px){
   .service-detail .resource-art {height:140px}
   .resource-grid {grid-template-columns:1fr}
-  .resource-grid a + a {border:0;border-top:var(--detail-divider)}
 }
 
 #edition .service-detail #content > .localPart + .localPart {
@@ -257,6 +258,7 @@
     background:white;
     color:var(--wl-ink);
     border:1px solid var(--wl-border);
+    border-radius:var(--corner-control);
     font:500 16px "Navbar Geist",sans-serif;
     padding:12px;
   }

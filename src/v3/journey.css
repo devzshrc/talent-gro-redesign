@@ -67,7 +67,7 @@
   --frame: #fff8ec;
   position: relative;
   isolation: isolate;
-  border-radius: 22px;
+  border-radius: var(--corner-panel);
   overflow: hidden;
   background: linear-gradient(#c8e4f3, #fff3db 40%);
   width: 100%;
@@ -101,7 +101,7 @@
   height: 46px;
   padding-inline: 22px;
   background: var(--frame);
-  border-radius: 12px 12px 0 0;
+  border-radius: var(--corner-control) var(--corner-control) 0 0;
   color: #242a34;
   font:
     700 22px/1 "Navbar Geist",
@@ -128,7 +128,7 @@
   background: var(--frame);
   height: 12px;
   box-shadow: 0 5px 0 #27354c20;
-  border-radius: 4px;
+  border-radius: var(--corner-detail);
 }
 [data-org="true"] > .office-floor {
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -209,7 +209,7 @@
 }
 @media (max-width: 680px) {
   .tg3 .wl-journey {
-    border-radius: 16px;
+    border-radius: var(--corner-card);
   }
   .office-sign,
   .office-garden,
@@ -393,16 +393,24 @@
   margin: auto;
   width:100%;
   scroll-margin-top: 100px;
-  border-radius: 22px;
-  overflow: hidden;
-  background: white;
-  box-shadow: 0 10px 36px #172d5210, 0 0 0 1px #172d520c;
+  border-radius: var(--corner-panel);
+
 }
-.portrait-grid {display:grid;grid-template-columns:repeat(3,1fr)}
-[data-org=true] > .portrait-grid {grid-template-columns:repeat(4,1fr)}
+.portrait-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.4vw,18px)}
+[data-org=true] > .portrait-grid {grid-template-columns:repeat(4,minmax(0,1fr))}
 .portrait-grid .portrait-link {min-width:0;text-align:left;color:#192235;text-decoration:none;padding-bottom:22px}
-.portrait-link + .portrait-link {box-shadow:inset 1px 0 #e7eaf0}
-.portrait {overflow:hidden;height:min(31vw,348px)}
+.portrait-grid .portrait-link {
+  border:1px solid var(--wl-border);
+  border-radius:var(--corner-card);
+  background:white;
+  overflow:hidden;
+}
+.portrait {
+  overflow:hidden;
+  height:min(31vw,348px);
+  margin:8px;
+  border-radius:var(--corner-control);
+}
 .portrait img {width:100%;height:100%;object-fit:cover;display:block}
 [data-org=false] > .portrait-grid img {object-position: center 24%}
 .portrait-link span {display:flex;justify-content:space-between;align-items:center;margin:18px 16px 6px;font-size:17px;font-weight:650;letter-spacing:-.035em;line-height:1.2}
@@ -422,7 +430,7 @@
 }
 @media(max-width:760px){
   .portrait-strip > .portrait-grid {display:grid;grid-template-columns:1fr;grid-auto-rows:1fr;min-height:clamp(396px,108vw,456px)}
-  .portrait-grid .portrait-link {display:grid;grid-template-columns:32% 1fr;padding:0;box-shadow:inset 0 1px #eee}
+  .portrait-grid .portrait-link {display:grid;grid-template-columns:32% 1fr;padding:0}
   .portrait-grid .portrait {grid-row:1/3;height:auto;position:relative}
   .portrait-grid img {position:absolute;inset:0}
   .portrait-grid .portrait-link span {align-self:end;font-size:16px;margin:8px 12px 4px}

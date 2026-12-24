@@ -34,7 +34,7 @@
 #edition .indexRow .programArt:has(.serviceIllustration) {
   background: var(--scene-base);
   border: 1px solid var(--scene-shade);
-  border-radius: 7px;
+  border-radius: var(--corner-detail);
 }
 #edition .indexRow .serviceIllustration {
   width: 100%;

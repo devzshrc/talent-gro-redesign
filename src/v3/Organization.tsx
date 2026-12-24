@@ -2,6 +2,9 @@ import { serviceName } from "./serviceName";
 import { Journey } from "./Journey";
 
 import { ProductExplorer } from "./ProductExplorer";
+import { ProgramExamples } from "./ProgramExamples";
+import { ProgramShortlist } from "./ProgramShortlist";
+import { CollaborationMap } from "./CollaborationMap";
 import { FaqSpotIllustration } from "./VisualScenes";
 import { useEffect, useState } from "react";
 import { ArrowDown, ArrowRight, ArrowUpRight, Plus } from "lucide-react";
@@ -14,7 +17,7 @@ import {
 } from "../discovery";
 import { pages } from "../articles";
 import { learners } from "../learnerStories";
-import { photos } from "../photos";
+import { PartnerLogos } from "./PartnerLogos";
 import { press } from "../press";
 import { SiteLink as Link } from "../SiteLink";
 
@@ -65,10 +68,8 @@ export function WavelengthOrgPage({
     },
   ];
 
-  const institutionLogos = photos.slice(0, 10);
-
   return (
-    <main id="main-content" className="wl-page wl-org-theme">
+    <main id="main-content" tabIndex={-1} className="wl-page wl-org-theme">
 
       <section className="wl-hero" aria-label="Organizations program finder">
         <div className="wl-hero-frame">
@@ -92,19 +93,16 @@ export function WavelengthOrgPage({
         </div>
       </section>
 
-      <section className="wl-trusted" aria-label="Collaborating schools and universities">
-        <Link href="/collaborations" className="partner-grid" aria-label="Explore all collaborations">
-          {institutionLogos.map(logo => (
-            <img key={logo.src} src={logo.src} alt={logo.alt} loading="lazy" />
-          ))}
-        </Link>
-      </section>
+      <PartnerLogos />
 
       <ProductExplorer
         person={person}
         onSelectAudience={onSelectAudience}
         onQuickFinish={onQuickFinish}
       />
+
+      <ProgramExamples person={person} />
+      {"planner" in person && <ProgramShortlist person={person} />}
 
       <section className="wl-section wl-container" id="stories">
         <div className="wl-sec-header wl-sec-split">
@@ -137,6 +135,8 @@ export function WavelengthOrgPage({
             </article>
           ))}
         </div>
+
+        <CollaborationMap />
 
         <div className="wl-campus-strip">
           <div className="wl-strip-head">

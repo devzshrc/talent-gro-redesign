@@ -33,6 +33,8 @@ import "./motion.css";
 import "./refine.css";
 import "./serviceDetail.css";
 import "./mobile.css";
+import "./organizationPrograms.css";
+import "./landingSurfaces.css";
 import { serviceName } from "./serviceName";
 
 import { art } from "./Guide";
@@ -77,13 +79,22 @@ function Login({
   }, [open, onOpenChange]);
 
   return (
-    <div className="tg-login" ref={ref}>
+    <div className="tg-login" ref={ref} onKeyDown={event => {
+      if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
+      const links = Array.from(event.currentTarget.querySelectorAll("a"));
+      if (!links.length) return;
+      event.preventDefault();
+      const index = links.indexOf(event.target as HTMLAnchorElement);
+      const next = event.key === "ArrowDown" ? (index + 1) % links.length :
+        index <= 0 ? links.length - 1 : index - 1;
+      if (!open) onOpenChange(true);
+      requestAnimationFrame(() => links[next]?.focus());
+    }}>
       <button
         ref={triggerRef}
         type="button"
         className={`tg-action ${open ? "is-open" : ""}`}
         aria-expanded={open}
-        aria-haspopup="menu"
         aria-controls="tg-login-menu"
         onClick={() => onOpenChange(!open)}
       >
@@ -93,7 +104,7 @@ function Login({
       <div
         id="tg-login-menu"
         className="tg-login-panel"
-        role="menu"
+        role="group"
         aria-label="Choose your TalentGro login portal"
         data-open={open}
         inert={!open}
@@ -101,7 +112,6 @@ function Login({
         {platforms.map(([name, desc, url]) => (
           <a
             key={name}
-            role="menuitem"
             href={url}
             target="_blank"
             rel="noopener noreferrer"
@@ -229,11 +239,14 @@ function Edition() {
   }, [home, org]);
 
   function openSearchFromPointer() {
-    setServicesOpen(false);
-    setLoginOpen(false);
-    toggle(false);
-    setCmdInstant(false);
-    setCmdOpen(true);
+    // Focus the search input during the tap so mobile browsers can open the keyboard.
+    flushSync(() => {
+      setServicesOpen(false);
+      setLoginOpen(false);
+      toggle(false);
+      setCmdInstant(false);
+      setCmdOpen(true);
+    });
   }
 
   function selectAudience(next: Person) {
@@ -399,6 +412,7 @@ function Edition() {
         onClick={() => {
           toggle(false);
           setServicesOpen(false);
+          document.querySelector<HTMLButtonElement>(".tg-menu")?.focus({ preventScroll: true });
         }}
       />
 

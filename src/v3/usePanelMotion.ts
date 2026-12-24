@@ -37,6 +37,17 @@ export function usePanelMotion(
       source?.element ?? (document.activeElement as HTMLElement | null);
     closeReason.current = "external";
 
+    const layer = overlay.current;
+    const viewport = window.visualViewport;
+    const fitViewport = () => {
+      if (!layer || !viewport) return;
+      layer.style.setProperty("--panel-viewport-height", viewport.height + "px");
+      layer.style.setProperty("--panel-viewport-top", viewport.offsetTop + "px");
+    };
+    fitViewport();
+    viewport?.addEventListener("resize", fitViewport);
+    viewport?.addEventListener("scroll", fitViewport);
+
     const doc = document.documentElement;
     const scrollbar = window.innerWidth - doc.clientWidth;
     const prevOverflow = doc.style.overflow;
@@ -47,6 +58,8 @@ export function usePanelMotion(
     }
 
     return () => {
+      viewport?.removeEventListener("resize", fitViewport);
+      viewport?.removeEventListener("scroll", fitViewport);
       doc.style.overflow = prevOverflow;
       doc.style.paddingRight = prevPadding;
 
@@ -57,6 +70,7 @@ export function usePanelMotion(
         const target =
           trigger?.isConnected &&
           trigger.getClientRects().length &&
+          getComputedStyle(trigger).visibility === "visible" &&
           !trigger.closest("[inert]")
             ? trigger
             : document.querySelector<HTMLElement>(".wl-nav-search");
@@ -90,11 +104,17 @@ export function usePanelMotion(
     if (!panel) return;
     const onTab = (e: KeyboardEvent) => {
       if (e.key !== "Tab") return;
-      const controls = panel.querySelectorAll<HTMLElement>(
-        'input:not(:disabled),textarea:not(:disabled),button:not(:disabled),a[href],[tabindex]:not([tabindex="-1"])',
+      const controls = Array.from(panel.querySelectorAll<HTMLElement>(
+        "input,textarea,select,button,a[href],[tabindex]",
+      )).filter(control =>
+        control.tabIndex >= 0 &&
+        !control.matches(":disabled") &&
+        !control.closest("[inert]") &&
+        control.getClientRects().length > 0 &&
+        getComputedStyle(control).visibility === "visible",
       );
       const first = controls[0];
-      const last = controls[controls.length - 1];
+      const last = controls.at(-1);
       if (!first || !last) return;
       if (e.shiftKey && document.activeElement === first) {
         e.preventDefault();
