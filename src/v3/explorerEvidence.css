@@ -24,12 +24,13 @@
   text-align: left;
 }
 
-.explore-goal-options button:is(:hover, [aria-pressed="true"]) {
-  border-color: var(--accent-text);
-  color: var(--accent-text);
+@media (hover: hover) and (pointer: fine) {
+  .explore-goal-options button:hover {border-color: var(--accent-text); color: var(--accent-text)}
 }
 
 .explore-goal-options button[aria-pressed="true"] {
+  border-color: var(--accent-text);
+  color: var(--accent-text);
   background: var(--paper);
   font-weight: 600;
 }

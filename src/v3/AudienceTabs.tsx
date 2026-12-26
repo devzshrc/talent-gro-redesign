@@ -59,7 +59,11 @@ export function AudienceTabs({
                 )
                   return;
                 event.preventDefault();
-                if (org === organization) return;
+                if (org === organization) {
+                  window.scrollTo({ top: 0, behavior: "auto" });
+                  document.getElementById("main-content")?.focus({ preventScroll: true });
+                  return;
+                }
                 history.pushState(null, "", siteBase() + homeFor(next));
                 onSwitch(next);
               }}

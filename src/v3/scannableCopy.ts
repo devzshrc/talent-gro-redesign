@@ -13,7 +13,7 @@ const byPath: Record<string, ConciseServiceCopy> = {
     meta: "₹2,400 + GST",
   },
   "/career-counselling": {
-    oneLiner: "45-min mentor video call to pick your next path.",
+    oneLiner: "Discuss your options with a mentor in a 45-minute video call.",
     meta: "₹3,100–₹5,500 + GST",
   },
   "/study-abroad": {
@@ -21,7 +21,7 @@ const byPath: Record<string, ConciseServiceCopy> = {
     meta: "1-on-1 guidance",
   },
   "/school-courses": {
-    oneLiner: "Build a student prototype and pitch it to mentors.",
+    oneLiner: "Build a prototype and pitch your idea to mentors.",
     meta: "Classes 6–12",
   },
   "/university-finder": {
@@ -45,11 +45,11 @@ const byPath: Record<string, ConciseServiceCopy> = {
     meta: "Free PDF",
   },
   "/courses/startup-launchpad": {
-    oneLiner: "Validate a problem, prototype and prepare a pitch.",
+    oneLiner: "Test a business idea, build a prototype and pitch it.",
     meta: "Founder track",
   },
   "/holistic-progress-card": {
-    oneLiner: "PARAKH-NCERT views for teachers, students and parents.",
+    oneLiner: "Share student progress with teachers, learners and families.",
     meta: "Classes 1–12",
   },
   "/schools": {
@@ -57,15 +57,15 @@ const byPath: Record<string, ConciseServiceCopy> = {
     meta: "School bundle",
   },
   "/group-assessments": {
-    oneLiner: "Visual strength reports for class-wide study choices.",
+    oneLiner: "Help students compare study options using their strengths.",
     meta: "School cohorts",
   },
   "/group-counselling": {
-    oneLiner: "Counsellor sessions backed by student strength reports.",
+    oneLiner: "Discuss assessment results with a career counsellor.",
     meta: "Class cohorts",
   },
   "/faculty-development": {
-    oneLiner: "Mentor-led workshops on pedagogy, digital and AI tools.",
+    oneLiner: "Explore teaching methods and practise using AI in class.",
     meta: "Mentor-led FDP",
   },
   "/vocational-basket": {
@@ -93,15 +93,15 @@ const byPath: Record<string, ConciseServiceCopy> = {
     meta: "Team cohorts",
   },
   "/corporates": {
-    oneLiner: "Custom training scoped around your organization.",
+    oneLiner: "Plan training around your team’s goals and skill gaps.",
     meta: "Custom scope",
   },
   "/government-teachers": {
-    oneLiner: "Faculty workshops scoped for public institutions.",
+    oneLiner: "Plan workshops for teachers at public institutions.",
     meta: "Public sector",
   },
   "/government-skilling": {
-    oneLiner: "Regional skills training scoped for public cohorts.",
+    oneLiner: "Arrange skills training for students in your region.",
     meta: "Public sector",
   },
 };
@@ -112,9 +112,15 @@ export function conciseCopyFor(
   fallbackDetails: string,
 ): ConciseServiceCopy {
   const path = href.split("?")[0]!;
+  if (path === "/assessments" && person.id !== "school") {
+    return {
+      ...byPath[path]!,
+      oneLiner: "Explore careers that match your strengths and interests.",
+    };
+  }
   if (path === "/internship" && "planner" in person) {
     return {
-      oneLiner: "Arrange credit-ready group internships with mentors.",
+      oneLiner: "Arrange a mentored internship for a group of students.",
       meta: "For groups",
     };
   }

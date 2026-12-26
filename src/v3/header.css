@@ -1,0 +1,73 @@
+.tg3 .landing-notice {
+  min-height: 44px;
+  padding-inline: 48px;
+}
+.tg3 .landing-notice button {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--corner-control);
+}
+.tg3 .landing-notice :is(a, button):focus-visible {
+  outline: 2px solid white;
+  outline-offset: -2px;
+}
+.tg3 .landing-notice a:focus-visible {
+  outline-offset: 4px;
+  border-radius: var(--corner-detail);
+}
+.tg3 .tg-bar :is(a, button):focus-visible {
+  outline: 2px solid #2358bb;
+  outline-offset: 2px;
+}
+.tg3 #navigation > a[aria-current="page"],
+.tg3 .tg-menu[aria-expanded="true"] {
+  color: #194ba7;
+  background: #edf4ff;
+}
+.tg3 #navigation > a > svg {
+  color: #687384;
+}
+@media (min-width: 1061px) {
+  .tg3 #navigation > a > svg { display: none; }
+}
+@media (max-width: 1320px), (pointer: coarse) {
+  .tg3 .wl-nav-search kbd { display: none; }
+}
+@media (max-width: 1060px) {
+  .tg3[data-signal="true"] #navigation > a {
+    border-top: none;
+    min-height: 48px;
+  }
+  .tg3 #navigation :is(a, button):focus-visible {
+    outline-offset: -2px;
+  }
+  .tg3 #navigation > a:active { background: #edf4ff; }
+}
+@media (hover: hover) {
+  .tg3 .landing-notice a:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .tg3 .landing-notice button:hover { background: rgb(255 255 255 / 10%); }
+}
+
+/* Anchor the dropdown below both rows when the audience switch wraps. */
+.tg3 .tg-login-panel {
+  max-height: calc(100dvh - 124px - env(safe-area-inset-bottom));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scroll-padding: 6px;
+}
+.tg3 .tg-login-panel a:focus-visible {
+  background: #f4f7fc;
+  outline-offset: -2px;
+}
+@media (max-width: 680px) {
+  .tg3 .tg-login { position: static; }
+  .tg3 .tg-login-panel {
+    top: calc(100% + 8px);
+    right: 0;
+    width: min(100%, 340px);
+    max-height: calc(100dvh - 184px - env(safe-area-inset-bottom));
+  }
+}

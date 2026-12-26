@@ -21,8 +21,8 @@ export function Journey({
   const org = "planner" in person;
   const images = org ? [school, campus, team, training] : [student, college, professional];
   const captions = org
-    ? ["Teacher training and assessments", "Internships and placement support", "Leadership and team training", "Public sector skills training"]
-    : ["Find subjects and careers that fit you", "Try an internship and build new skills", "Plan your next career move"];
+    ? ["Teacher workshops and student assessments", "Internships and placement support", "Leadership and team training", "Training for teachers and students"]
+    : ["Choose subjects and explore careers", "Find internships and build job skills", "Compare courses and plan a career change"];
   return (
     <>
       <div
@@ -51,11 +51,14 @@ export function Journey({
                 )
                   return;
                 event.preventDefault();
+                // Keep keyboard focus and the visible section together, even
+                // when the browser is still scrolling to the focused card.
+                const behavior = event.detail === 0 ? "instant" : "auto";
                 if (person.id !== group.id) select(group);
                 requestAnimationFrame(() => {
                   const section = document.getElementById("our-solutions");
                   section?.focus({ preventScroll: true });
-                  section?.scrollIntoView({ block: "start" });
+                  section?.scrollIntoView({ block: "start", behavior });
                 });
               }}
             >

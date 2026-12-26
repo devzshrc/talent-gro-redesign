@@ -1,3 +1,5 @@
+import { LandingHeading } from "./LandingHeading";
+import "./landingStories.css";
 import { serviceName } from "./serviceName";
 import { Journey } from "./Journey";
 
@@ -5,7 +7,7 @@ import { ProductExplorer } from "./ProductExplorer";
 import { ProgramExamples } from "./ProgramExamples";
 import { FaqSpotIllustration } from "./VisualScenes";
 import { useEffect, useState } from "react";
-import { ArrowDown, ArrowRight, ArrowUpRight, Plus } from "lucide-react";
+import { ArrowDown, ArrowRight, ArrowUpRight, ChevronDown } from "lucide-react";
 import {
   aboutService,
   enquiryFor,
@@ -16,7 +18,7 @@ import {
 import { pages } from "../articles";
 import { learners } from "../learnerStories";
 import { PartnerLogos } from "./PartnerLogos";
-import { press } from "../press";
+import { SessionGallery } from "./SessionGallery";
 import { SiteLink as Link } from "../SiteLink";
 
 export function WavelengthIndividualsPage({
@@ -31,40 +33,17 @@ export function WavelengthIndividualsPage({
     s: ReturnType<typeof services>[number],
   ) => void;
 }) {
-  const [openFaq, setOpenFaq] = useState<number>(0);
+  const [openFaqs, setOpenFaqs] = useState<number[]>([0]);
 
   useEffect(() => {
-    setOpenFaq(0);
+    setOpenFaqs([0]);
   }, [person.id]);
 
   const personServices = services(person);
 
-  const campusPhotos = [
-    ["School", "Student workshops", press.find(([t]) => t === "School")![1]],
-    ["College", "Campus sessions", press.find(([t]) => t === "College")![1]],
-    [
-      "Internship",
-      "Internship projects",
-      press.find(([t]) => t === "Internship")![1],
-    ],
-  ] as const;
-
   const learnerResources = [pages[0]!, pages[1]!, pages[4]!];
 
-  const featuredStories = [
-    {
-      story: learners[0]!,
-      badge: "Digital Marketing Internship",
-    },
-    {
-      story: learners[2]!,
-      badge: "Internship Experience",
-    },
-    {
-      story: learners[5]!,
-      badge: "Learner Outcome",
-    },
-  ];
+  const featuredStories = [learners[0]!, learners[1]!, learners[3]!];
 
   return (
     <main id="main-content" tabIndex={-1} className="wl-page wl-hubspot">
@@ -79,7 +58,7 @@ export function WavelengthIndividualsPage({
                 <span className="wl-hs-highlight">Choose your next step.</span>
               </h1>
               <p>
-                Explore careers, try an internship or learn a new skill with a mentor.
+                Compare career paths, find an internship or build skills for your next role.
               </p>
               <div className="wl-hero-actions">
                 <a className="wl-btn-primary" href="#our-solutions">
@@ -107,19 +86,15 @@ export function WavelengthIndividualsPage({
       <ProgramExamples person={person} />
 
       <section className="wl-section wl-container" id="stories">
-        <div className="wl-sec-header wl-sec-split">
-          <h2>Learner stories</h2>
+        <LandingHeading title="Learner stories">
           <Link className="wl-text-link" href="/reviews">
             All reviews <ArrowUpRight size={16} aria-hidden="true" />
           </Link>
-        </div>
+        </LandingHeading>
 
         <div className="wl-quote-grid">
-          {featuredStories.map(({ story, badge }) => (
+          {featuredStories.map((story) => (
             <article className="wl-quote-card" key={story.name}>
-              <div className="wl-quote-brand">
-                <span>{badge}</span>
-              </div>
               <blockquote>“{story.quote.trim()}”</blockquote>
               <div className="wl-quote-author">
                 <span className="wl-quote-avatar" aria-hidden="true">
@@ -138,33 +113,18 @@ export function WavelengthIndividualsPage({
           ))}
         </div>
 
+        <SessionGallery />
+
         <div className="wl-campus-strip">
           <div className="wl-strip-head">
-            <h3>Sessions &amp; student guides</h3>
+            <h3>Student guides</h3>
             <div className="wl-strip-links">
-              <Link href="/gallery">
-                Gallery <ArrowUpRight size={15} aria-hidden="true" />
-              </Link>
               <Link href="/blog">
                 All guides <ArrowUpRight size={15} aria-hidden="true" />
               </Link>
             </div>
           </div>
           <div className="wl-media-row">
-            {campusPhotos.map(([category, label, src]) => (
-              <Link
-                key={category}
-                className="wl-photo-tile"
-                href={"/gallery?category=" + category + "#content"}
-              >
-                <span className="wl-photo-frame">
-                  <img loading="lazy" src={src} alt={label} />
-                </span>
-                <span className="wl-photo-caption">
-                  {label} <ArrowUpRight size={14} aria-hidden="true" />
-                </span>
-              </Link>
-            ))}
             {learnerResources.map((page) => (
               <Link key={page.path} className="wl-guide-tile" href={page.path}>
                 <strong>{page.title}</strong>
@@ -182,7 +142,7 @@ export function WavelengthIndividualsPage({
         <div className="wl-faq-layout">
           <div className="wl-faq-intro">
             <h2>Frequently asked questions</h2>
-            <p>Answers for {person.nav.toLowerCase()}.</p>
+            <p>Service details for {person.nav.toLowerCase()}.</p>
             <Link className="wl-text-link" href={enquiryFor(person)}>
               Contact TalentGro <ArrowRight size={15} aria-hidden="true" />
             </Link>
@@ -191,7 +151,7 @@ export function WavelengthIndividualsPage({
 
           <div className="wl-faq-list">
             {personServices.slice(0, 4).map((s, i) => {
-              const isOpen = openFaq === i;
+              const isOpen = openFaqs.includes(i);
               return (
                 <div
                   className={`wl-faq-item ${isOpen ? "is-open" : ""}`}
@@ -202,10 +162,16 @@ export function WavelengthIndividualsPage({
                     className="wl-faq-trigger"
                     aria-expanded={isOpen}
                     aria-controls={`wl-ind-faq-${i}`}
-                    onClick={() => setOpenFaq(isOpen ? -1 : i)}
+                    onClick={() =>
+                      setOpenFaqs((current) =>
+                        current.includes(i)
+                          ? current.filter((index) => index !== i)
+                          : [...current, i],
+                      )
+                    }
                   >
                     <span>{s.goal}</span>
-                    <Plus size={18} aria-hidden="true" />
+                    <ChevronDown size={18} aria-hidden="true" />
                   </button>
                   <div
                     id={`wl-ind-faq-${i}`}
@@ -219,7 +185,7 @@ export function WavelengthIndividualsPage({
                           href={aboutService(person, s.href)}
                           onClick={() => remember(person)}
                         >
-                          Open {serviceName(s)}{" "}
+                          {serviceName(s)}{" "}
                           <ArrowRight size={14} aria-hidden="true" />
                         </Link>
                       </div>

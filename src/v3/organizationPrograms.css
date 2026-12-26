@@ -1,35 +1,9 @@
-.tg3[data-signal="true"] .wl-page #our-solutions.org-programs > h2 {
-  text-align: center;
-  text-wrap: balance;
-}
-
-.org-programs-intro {
-  color: var(--wl-muted);
-  margin: 10px auto 0;
-  text-align: center;
-  line-height: 1.55;
-  text-wrap: balance;
-}
-
-.org-programs-intro p {
-  margin: 0;
-}
-
-.org-programs-intro a {
-  min-height: 44px;
-}
-
-.org-programs .explore-tabs {
-  margin-inline: auto;
-  margin-block: 10px var(--landing-heading-gap);
-}
-
 .tg3 #our-solutions.program-explorer .wl-service-cards {
   --program-columns: 3;
   --program-gap: var(--grid-gap);
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
+  justify-content: flex-start;
   gap: var(--program-gap);
 }
 
@@ -53,8 +27,8 @@
 .program-card-preview {
   display: grid;
   grid-template-rows: 1fr auto;
-  padding: clamp(12px, 1.5vw, 18px);
-  min-height: clamp(158px, 15vw, 196px);
+  padding: clamp(10px, 1vw, 14px);
+  min-height: clamp(144px, 13vw, 168px);
 }
 
 .program-card-preview .service-sketch {
@@ -64,7 +38,7 @@
 }
 
 .program-card-preview .service-sketch svg {
-  width: min(192px, 100%);
+  width: min(180px, 100%);
   height: auto;
 }
 
@@ -107,19 +81,83 @@
 
 .tg3 #our-solutions.program-explorer .wl-card-primary {
   min-height: 44px;
+  padding-inline: 8px;
+  margin-inline-start: -8px;
+  border-radius: var(--corner-detail);
+}
+
+/* Finish a partial row without leaving a blank slot beside the final card. */
+@media (min-width: 961px) {
+  .tg3 #our-solutions.program-explorer .wl-service-cards:has(> :nth-child(5):last-child) > :nth-last-child(-n+2) {
+    --program-columns: 2;
+  }
+}
+
+@media (min-width: 961px) and (max-width: 1159px) {
+  .tg3 #our-solutions.program-explorer .wl-service-cards:has(> :nth-child(8):last-child) > :nth-last-child(-n+2) {
+    --program-columns: 2;
+  }
+}
+
+@media (min-width: 541px) and (max-width: 960px) {
+  .tg3 #our-solutions.program-explorer .wl-service-cards > .wl-service-card:last-child:nth-child(odd) {
+    --program-columns: 1;
+    display: grid;
+    grid-template-columns: minmax(132px, 36%) 1fr;
+    gap: var(--grid-gap);
+    align-items: center;
+  }
+
+  .tg3 #our-solutions.program-explorer .wl-service-card:last-child:nth-child(odd) .wl-service-card-body {
+    padding-top: 0;
+  }
+}
+
+/* Match the grid to the result count when a goal narrows the list. */
+@media (min-width: 541px) {
+  .tg3 #our-solutions.program-explorer .wl-service-cards:has(> :only-child) {
+    --program-columns: 1;
+  }
+
+  .tg3 #our-solutions.program-explorer .wl-service-cards > .wl-service-card:only-child {
+    display: grid;
+    grid-template-columns: minmax(128px, 28%) 1fr;
+    align-items: center;
+    gap: var(--grid-gap);
+  }
+
+  .tg3 #our-solutions.program-explorer .wl-service-card:only-child .wl-service-card-body {
+    padding-top: 0;
+  }
+
+  .tg3 #our-solutions.program-explorer .wl-service-cards:has(> :nth-child(2):last-child),
+  .tg3 #our-solutions.program-explorer .wl-service-cards:has(> :nth-child(4):last-child) {
+    --program-columns: 2;
+  }
+}
+
+/* Two complete rows for the college and campus catalogues. */
+@media (min-width: 1160px) {
+  .tg3 #our-solutions.program-explorer .wl-service-cards:has(> :is(:nth-child(4), :nth-child(8)):last-child) {
+    --program-columns: 4;
+    --landing-panel-pad: 18px;
+    --landing-card-title: 21px;
+  }
+}
+
+@media (min-width: 541px) {
+  .org-program-preview {
+    grid-template-rows: 104px auto;
+    align-content: center;
+    min-height: 196px;
+  }
+
+  .org-program-preview .service-sketch svg {max-height: 104px}
 }
 
 @media (max-width: 960px) {
   .tg3 #our-solutions.program-explorer .wl-service-cards {
     --program-columns: 2;
-  }
-}
-
-@media (max-width: 760px) {
-  .tg3[data-signal="true"] .wl-page #our-solutions.org-programs > h2,
-  .org-programs-intro {
-    text-align: left;
-    text-wrap: pretty;
   }
 }
 

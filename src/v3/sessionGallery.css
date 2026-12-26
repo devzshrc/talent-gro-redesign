@@ -1,0 +1,149 @@
+.session-photos {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--grid-gap);
+}
+
+.session-photos button {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  text-align: left;
+  color: var(--wl-ink);
+  border-radius: var(--corner-card);
+  cursor: zoom-in;
+}
+
+.session-image {
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  border-radius: inherit;
+  background: var(--landing-panel-tint);
+}
+
+.session-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.session-caption {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-content: start;
+  gap: 4px 10px;
+  padding: 12px 0 0;
+}
+
+.session-caption strong, .session-controls strong {
+  display: block;
+  font: 600 clamp(17px, 1.5vw, 20px)/1.25 Gellix, sans-serif;
+  letter-spacing: -.025em;
+}
+
+.session-caption span, .session-controls span {
+  color: var(--wl-muted);
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.session-caption svg {
+  grid-area: 1 / 2;
+  margin-top: 3px;
+  color: var(--accent-text);
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .session-image img {transition: transform 260ms cubic-bezier(.23,1,.32,1)}
+  .session-photos button:hover img {transform: scale(1.025)}
+}
+
+.session-pages {display: none}
+
+@media (max-width: 700px) {
+  .session-photos {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 100%;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+  .session-photos button {scroll-snap-align: start}
+  .wl-page #stories .session-photos button:focus-visible {outline-offset: -3px}
+  .session-pages {display: flex; justify-content: center}
+  .session-pages button {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: var(--corner-control);
+    cursor: pointer;
+  }
+  .session-pages button::after {
+    content: "";
+    width: 20px;
+    height: 4px;
+    border-radius: 4px;
+    background: var(--wl-border);
+  }
+  .session-pages button[aria-current]::after {background: var(--accent-text)}
+}
+
+@media (max-width: 700px) and (prefers-reduced-motion: no-preference) {
+  .session-photos {scroll-behavior: smooth}
+  .session-pages button::after {transition: transform 160ms ease-out, background-color 160ms}
+  .session-pages button[aria-current]::after {transform: scaleX(1.45)}
+}
+
+html:has(.session-viewer[open]) {overflow: hidden}
+.session-viewer {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  padding: 0;
+  border: 0;
+  background: white;
+  color: var(--wl-ink);
+  width: min(1040px, calc(100vw - 32px), 112dvh);
+  max-height: calc(100dvh - 24px);
+  border-radius: var(--corner-panel);
+  overscroll-behavior: contain;
+}
+.session-viewer::backdrop {background: rgb(12 16 22 / 78%)}
+.session-content {position: relative; overflow: hidden}
+@media (prefers-reduced-motion: no-preference) {
+  .session-content > img {transition: translate 180ms cubic-bezier(.23, 1, .32, 1)}
+}
+.session-content > img {
+  display: block;
+  width: 100%;
+  height: min(66dvh, 64vw, 680px, calc(100dvh - 124px));
+  touch-action: pan-y pinch-zoom;
+  object-fit: contain;
+  background: #151617;
+}
+.session-viewer button {
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  width: 44px;
+  height: 44px;
+  flex: none;
+  background: white;
+  border: 1px solid var(--wl-border);
+  border-radius: 50%;
+  color: var(--wl-ink);
+}
+.session-viewer button:hover {background: var(--landing-panel-tint)}
+.session-close {position: absolute; z-index: 1; top: 12px; right: 12px}
+.session-controls {display: flex; align-items: center; gap: 8px; padding: 16px}
+.session-controls div {margin-right: auto}
+.session-controls span {display: block; margin-top: 4px}
+@media (max-width: 480px) {
+  .session-controls {padding: 12px; gap: 6px}
+  .session-controls strong {font-size: 16px}
+  .session-controls span {font-size: 13px}
+}

@@ -3,32 +3,14 @@
   gap: var(--landing-heading-gap);
 }
 
-.program-shortlist-intro {
-  text-align: center;
-}
-
-.tg3[data-signal="true"] .wl-page .program-shortlist-intro h2 {
-  text-align: center;
-  text-wrap: balance;
-}
-
-.program-shortlist-intro p {
-  margin: 10px 0 0;
-  color: var(--wl-muted);
-  line-height: 1.55;
-}
-
 .program-shortlist-options {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  --shortlist-gap: clamp(10px, 1.15vw, 14px);
-  gap: var(--shortlist-gap);
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  grid-auto-rows: 1fr;
+  gap: clamp(10px, 1.15vw, 14px);
 }
 
 .program-shortlist-option {
-  --option-width: max(124px, calc((100% - 7 * var(--shortlist-gap)) / 8));
-  flex: 0 0 var(--option-width);
   position: relative;
   display: flex;
   flex-direction: column;
@@ -44,13 +26,14 @@
   line-height: 1.35;
 }
 
-.wl-page .program-shortlist-option:hover {
-  border-color: var(--accent-text);
+@media (hover: hover) and (pointer: fine) {
+  .wl-page .program-shortlist-option:hover {border-color: var(--accent-text)}
 }
 
 .wl-page .program-shortlist-option:has(:checked) {
   border-color: var(--accent-text);
-  background: var(--paper);
+  background: color-mix(in srgb, var(--accent-text) 6%, white);
+  box-shadow: inset 0 0 0 1px var(--accent-text);
 }
 
 .program-shortlist-option:has(:focus-visible) {
@@ -61,8 +44,8 @@
 .program-shortlist-option input {
   position: absolute;
   inset: 8px 8px auto auto;
-  width: 16px;
-  height: 16px;
+  width: 18px;
+  height: 18px;
   margin: 0;
   accent-color: var(--accent-text);
   cursor: pointer;
@@ -83,7 +66,7 @@
 .program-shortlist-actions {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
+  justify-content: space-between;
   align-items: center;
   gap: 10px 20px;
   padding-top: var(--grid-gap);
@@ -100,7 +83,7 @@
   min-height: 44px;
 }
 
-.program-shortlist-actions button:disabled {
+.program-shortlist-actions .wl-btn-blue:disabled {
   background: #e0e8f5;
   border-color: #d3def0;
   color: #42546c;
@@ -109,9 +92,8 @@
 }
 
 @media (max-width: 540px) {
-  .program-shortlist-option {
-    --option-width: calc((100% - var(--shortlist-gap)) / 2);
-  }
+  .program-shortlist-options {grid-template-columns: repeat(2, minmax(0, 1fr))}
+  .program-shortlist-options > :last-child:nth-child(odd) {grid-column: 1 / -1}
 
   .program-shortlist-actions {
     flex-direction: column;
@@ -119,15 +101,13 @@
 }
 
 .tg3[data-signal="true"] .wl-org-theme > #program-shortlist {
-  padding-top: 0;
   scroll-margin-top: 120px;
-  border-top: 0;
 }
 
 .program-shortlist-summary {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
+  justify-content: space-between;
   align-items: center;
   gap: 0 12px;
 }
@@ -137,28 +117,14 @@
   font-size: 13px;
 }
 
-.program-shortlist-clear[aria-disabled="true"] {
+.program-shortlist-actions .program-shortlist-clear:disabled {
   color: var(--wl-muted);
   cursor: default;
 }
 
-.program-shortlist-clear[aria-disabled="false"]:hover {
+.program-shortlist-clear:enabled:hover {
   text-decoration: underline;
   text-underline-offset: 3px;
-}
-
-@media (min-width: 761px) {
-  .program-shortlist-actions {
-    justify-content: space-between;
-  }
-}
-
-@media (max-width: 760px) {
-  .program-shortlist-intro,
-  .tg3[data-signal="true"] .wl-page .program-shortlist-intro h2 {
-    text-align: left;
-    text-wrap: pretty;
-  }
 }
 
 @media (max-width: 540px) {
@@ -174,5 +140,31 @@
 
   .program-shortlist-actions :is(.wl-btn-blue, .program-shortlist-clear) {
     min-height: 44px;
+  }
+}
+
+
+/* Keep the six- and eight-option sets in complete rows. */
+@media (min-width: 541px) and (max-width: 960px) {
+  .program-shortlist-options:has(> :nth-child(6):last-child) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 541px) and (max-width: 600px) {
+  .program-shortlist-options:has(> :nth-child(8):last-child) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 601px) and (max-width: 1200px) {
+  .program-shortlist-options:has(> :nth-child(8):last-child) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .program-shortlist-option {
+    transition: background-color 160ms, border-color 160ms, box-shadow 160ms;
   }
 }

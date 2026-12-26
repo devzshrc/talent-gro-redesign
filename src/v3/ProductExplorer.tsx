@@ -1,3 +1,4 @@
+import { LandingHeading } from "./LandingHeading";
 import { useState } from "react";
 import { serviceName } from "./serviceName";
 import { Tabs, TabsIndicator, TabsList, TabsPanel, TabsTab } from "@ui-sdk/react/tabs";
@@ -9,17 +10,18 @@ import { ServiceArt } from "./ServiceArt";
 import { OrganizationProgramPreview } from "./OrganizationProgramPreview";
 import { SchoolProgramEvidence } from "./SchoolProgramEvidence";
 import "./explorerEvidence.css";
+import "./discoveryPolish.css";
 
 const goalsByAudience = {
   school: [
     { label: "Choose subjects", paths: ["/assessments", "/career-counselling"] },
     { label: "Compare colleges", paths: ["/study-abroad", "/university-finder"] },
-    { label: "Start a business", paths: ["/school-courses"] },
+    { label: "Explore startups", paths: ["/school-courses"] },
   ],
   college: [
     { label: "Find an internship", paths: ["/internship", "/resume-builder"] },
     { label: "Build a skill", paths: ["/college-courses", "/courses/startup-launchpad"] },
-    { label: "Plan my next step", paths: ["/assessments", "/career-counselling", "/university-finder", "/study-abroad"] },
+    { label: "Explore career paths", paths: ["/assessments", "/career-counselling", "/university-finder", "/study-abroad"] },
   ],
   professional: [
     { label: "Build a skill", paths: ["/professional-courses", "/courses/startup-launchpad"] },
@@ -42,18 +44,19 @@ export function ProductExplorer({
   const relevantServices = services(person).filter(service => !selection || selection.paths.includes(service.href));
   return (
     <section className={`wl-section wl-container program-explorer${org ? " org-programs" : ""}`} id="our-solutions" tabIndex={-1}>
-      <h2>{org ? "Explore programs for your organization" : "Explore services"}</h2>
-      {org && (
-        <div className="org-programs-intro">
-          <p>Find programs for students, educators, and teams.</p>
+      <LandingHeading
+        title={org ? "Explore programs" : "Explore services"}
+        description={org ? "Choose your organization type to compare options." : undefined}
+      >
+        {org && (
           <a className="wl-text-link" href="#program-shortlist">
             Shortlist programs <ArrowDown size={15} aria-hidden="true" />
           </a>
-        </div>
-      )}
+        )}
+      </LandingHeading>
       <Tabs value={person.id} activation="manual" onValueChange={(id) => {
         const group = groups.find(p => p.id === id);
-        if (group && group !== person) onSelectAudience(group);
+        if (group && group.id !== person.id) onSelectAudience(group);
       }}>
         <TabsList className="explore-tabs" aria-label={org ? "Organization type" : "Career stage"}>
           <TabsIndicator className="explore-marker" />
@@ -101,8 +104,8 @@ export function ProductExplorer({
                       </h3>
                       <p className="wl-service-desc">{conciseCopyFor(s.href, person, s.details).oneLiner}</p>
                       <button className="wl-card-primary" type="button"
-                        aria-label={`Enquire about ${serviceName(s)}`} onClick={() => onQuickFinish(person, s)}>
-                        Enquire
+                        aria-label={`Ask a question about ${serviceName(s)}`} onClick={() => onQuickFinish(person, s)}>
+                        Ask a question
                       </button>
                     </div>
                   </article>

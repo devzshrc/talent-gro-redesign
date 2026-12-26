@@ -5,6 +5,7 @@ import {
   ArrowRight,
   ArrowUpRight,
   ChevronDown,
+  ChevronRight,
   Menu,
   Search,
   X,
@@ -35,6 +36,8 @@ import "./serviceDetail.css";
 import "./mobile.css";
 import "./organizationPrograms.css";
 import "./landingSurfaces.css";
+import "./header.css";
+import "./desktop.css";
 import { serviceName } from "./serviceName";
 
 import { art } from "./Guide";
@@ -80,12 +83,15 @@ function Login({
 
   return (
     <div className="tg-login" ref={ref} onKeyDown={event => {
-      if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
+      if (event.altKey || event.ctrlKey || event.metaKey) return;
+      const boundary = open && (event.key === "Home" || event.key === "End");
+      if (!boundary && event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
       const links = Array.from(event.currentTarget.querySelectorAll("a"));
       if (!links.length) return;
       event.preventDefault();
       const index = links.indexOf(event.target as HTMLAnchorElement);
-      const next = event.key === "ArrowDown" ? (index + 1) % links.length :
+      const next = event.key === "Home" ? 0 : event.key === "End" ? links.length - 1 :
+        event.key === "ArrowDown" ? (index + 1) % links.length :
         index <= 0 ? links.length - 1 : index - 1;
       if (!open) onOpenChange(true);
       requestAnimationFrame(() => links[next]?.focus());
@@ -115,11 +121,15 @@ function Login({
             href={url}
             target="_blank"
             rel="noopener noreferrer"
-            onClick={() => onOpenChange(false)}
+            onClick={() => {
+              onOpenChange(false);
+              triggerRef.current?.focus({ preventScroll: true });
+            }}
           >
             <span>
               <strong>{name}</strong>
               <small>{desc}</small>
+              <span className="sr-only">Opens in a new tab</span>
             </span>
             <ArrowUpRight size={15} aria-hidden="true" />
           </a>
@@ -133,6 +143,8 @@ function Edition() {
   const { home, person, entry, requested, library, refresh } =
     useEditionPage();
   const [showNotice, setShowNotice] = useState(true);
+  const menuButton = useRef<HTMLButtonElement>(null);
+  const path = location.pathname.slice(siteBase().length).replace(/\/$/, "");
   const [menu, toggle] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
   const [loginOpen, setLoginOpen] = useState(false);
@@ -179,17 +191,41 @@ function Edition() {
     };
     fitMenu();
     if (panel) panel.scrollTop = 0;
+    const observer = new ResizeObserver(fitMenu);
+    if (bar) observer.observe(bar);
     window.addEventListener("resize", fitMenu);
     return () => {
       root.style.overflow = overflow;
+      observer.disconnect();
       window.removeEventListener("resize", fitMenu);
       panel?.style.removeProperty("--menu-top");
     };
-  }, [menu]);
+  }, [menu, showNotice]);
 
   useLayoutEffect(() => {
     if (menu) document.querySelector<HTMLElement>("#navigation .wl-mega-trigger")?.focus({preventScroll:true});
   }, [menu]);
+
+  // Keyboard navigation should never wait for pointer feedback to finish.
+  useEffect(() => {
+    const root = document.documentElement;
+    const pointer = () => {
+      delete root.dataset.keyboard;
+      window.removeEventListener("pointerdown", pointer, true);
+      window.removeEventListener("pointermove", pointer, true);
+    };
+    const keyboard = () => {
+      if (root.dataset.keyboard) return;
+      root.dataset.keyboard = "true";
+      window.addEventListener("pointerdown", pointer, true);
+      window.addEventListener("pointermove", pointer, true);
+    };
+    window.addEventListener("keydown", keyboard, true);
+    return () => {
+      window.removeEventListener("keydown", keyboard, true);
+      pointer();
+    };
+  }, []);
 
   // Global keyboard shortcuts: ⌘K / Ctrl+K and / open command palette instantly (0ms).
   useEffect(() => {
@@ -200,7 +236,7 @@ function Edition() {
         (target.tagName === "INPUT" ||
           target.tagName === "TEXTAREA" ||
           target.isContentEditable);
-      if (quickTarget || cmdOpen) return;
+      if (quickTarget || cmdOpen || e.defaultPrevented || e.isComposing || e.altKey) return;
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
         e.preventDefault();
         const searchBtn =
@@ -239,6 +275,10 @@ function Edition() {
   }, [home, org]);
 
   function openSearchFromPointer() {
+    // A search inside the compact directory closes its own trigger.
+    if (menu && menuButton.current && source.current?.element.closest("#navigation")) {
+      source.current = sourceFor(menuButton.current);
+    }
     // Focus the search input during the tap so mobile browsers can open the keyboard.
     flushSync(() => {
       setServicesOpen(false);
@@ -261,7 +301,7 @@ function Edition() {
     setLoginOpen(false);
     window.scrollTo({ top: 0, behavior: "instant" });
     const old = document.querySelector(".portrait-strip");
-    if (reduced() || !old) return refresh();
+    if (reduced() || document.documentElement.dataset.keyboard || !old) return refresh();
     const previous = old.cloneNode(true) as HTMLElement;
     previous.removeAttribute("id");
     previous.querySelector(".switch-out")?.remove();
@@ -272,10 +312,10 @@ function Edition() {
     if (!next) return;
     next.append(previous);
     const fade = previous.animate([{opacity:1},{opacity:0}], {
-      duration:300, easing:"ease-in-out", fill:"forwards",
+      duration:180, easing:"cubic-bezier(.23,1,.32,1)", fill:"forwards",
     });
     fade.onfinish = () => previous.remove();
-    document.querySelector(".wl-hero-copy")?.animate([{opacity:0},{opacity:1}], {duration:220});
+    document.querySelector(".wl-hero-copy")?.animate([{opacity:.4},{opacity:1}], {duration:180,easing:"cubic-bezier(.23,1,.32,1)"});
   }
 
   const service = entry && searchable(person).find(item => item.href === entry.path);
@@ -304,7 +344,10 @@ function Edition() {
           <Link href="/collaborations">
             <span>Workshops in 1,000+ schools · </span>Meet our partners <ArrowRight size={14} aria-hidden="true" />
           </Link>
-          <button type="button" aria-label="Dismiss announcement" onClick={() => setShowNotice(false)}>
+          <button type="button" aria-label="Dismiss announcement" onClick={event => {
+            setShowNotice(false);
+            if (event.detail === 0) document.querySelector<HTMLElement>(".tg-brand-home")?.focus({ preventScroll: true });
+          }}>
             <X size={15} aria-hidden="true" />
           </button>
         </div>
@@ -319,9 +362,7 @@ function Edition() {
               e.preventDefault();
               toggle(false);
               setServicesOpen(false);
-              e.currentTarget
-                .querySelector<HTMLButtonElement>(".tg-menu")
-                ?.focus();
+              menuButton.current?.focus({ preventScroll: true });
             }
           }}
         >
@@ -358,18 +399,28 @@ function Edition() {
               }}
               onOpenSearch={openSearchFromPointer}
             />
-            <Link href="/collaborations">Collaborations</Link>
-            <Link href="/blog">Resources</Link>
-            <Link href="/about-us">About</Link>
+            {([
+              ["/collaborations", "Collaborations"],
+              ["/blog", "Resources"],
+              ["/about-us", "About"],
+            ] as const).map(([href, label]) => (
+              <Link key={href} href={href} aria-current={path === href ? "page" : undefined}>
+                {label}
+                <ChevronRight size={16} aria-hidden="true" />
+              </Link>
+            ))}
           </div>
           <button
             type="button"
             className="wl-nav-search"
             aria-label="Search all TalentGro services"
+            aria-keyshortcuts="Control+k Meta+k /"
+            aria-haspopup="dialog"
             onClick={openSearchFromPointer}
           >
             <Search size={15} aria-hidden="true" />
             <span>Search</span>
+            <kbd aria-hidden="true">/</kbd>
           </button>
           <Login
             open={loginOpen}
@@ -383,6 +434,7 @@ function Edition() {
           />
           <button
             type="button"
+            ref={menuButton}
             className="tg-menu"
             aria-label={
               menu ? "Close navigation menu" : "Open navigation menu"
@@ -412,7 +464,7 @@ function Edition() {
         onClick={() => {
           toggle(false);
           setServicesOpen(false);
-          document.querySelector<HTMLButtonElement>(".tg-menu")?.focus({ preventScroll: true });
+          menuButton.current?.focus({ preventScroll: true });
         }}
       />
 

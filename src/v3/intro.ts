@@ -47,10 +47,10 @@ export function revealBrand() {
   for (const event of ["pointerdown", "keydown", "scroll", "resize", "wheel", "touchstart"]) {
     window.addEventListener(event, finish, { signal: controller.signal, passive: true });
   }
-  const timeout = window.setTimeout(finish, 4000);
+  const timeout = window.setTimeout(finish, 1800);
   controller.signal.addEventListener("abort", () => clearTimeout(timeout));
   const ready = [...originals, ...images].map(img => img.decode());
-  Promise.all([...ready, document.fonts.ready, new Promise(resolve => setTimeout(resolve, 620))])
+  Promise.all([...ready, document.fonts.ready, new Promise(resolve => setTimeout(resolve, 180))])
     .then(() => {
       if (!overlay.isConnected) return;
       const {width, height} = gallery.getBoundingClientRect();
@@ -58,7 +58,7 @@ export function revealBrand() {
       const count = images.length;
       const align = count === 3 ? .24 : .5;
       const targets = originals.map(img => img.getBoundingClientRect());
-      const settle = {delay:800, duration:800, easing:"cubic-bezier(.45,0,.15,1)", fill:"both"} as const;
+      const settle = {delay:400, duration:560, easing:"cubic-bezier(.45,0,.15,1)", fill:"both"} as const;
       const moves = images.map((img, i) => {
         const target = targets[i]!;
         const full = stacked
@@ -79,11 +79,11 @@ export function revealBrand() {
       const frame = "0% 0%,50% 0%,50% 25%,50% 50%,50% 100%,0% 100%,0% 75%,0% 25%,0% 0%,50% 0%,100% 0%,100% 100%,50% 100%,50% 0%,0% 0%";
       gallery.style.visibility = "visible";
       gallery.animate([{clipPath:`polygon(${logo})`},{clipPath:`polygon(${frame})`}],
-        {duration:630,easing:"cubic-bezier(.55,0,.18,1)"});
+        {duration:360,easing:"cubic-bezier(.55,0,.18,1)"});
       mark.animate([{opacity:1},{opacity:0}], {duration:140,fill:"forwards"});
       overlay.animate([{backgroundColor:"white"},{backgroundColor:"transparent"}],
-        {delay:670,duration:120,fill:"forwards"});
-      captions = strip.animate([{opacity:0},{opacity:1}],{delay:1450,duration:150,fill:"both"});
+        {delay:360,duration:100,fill:"forwards"});
+      captions = strip.animate([{opacity:0},{opacity:1}],{delay:820,duration:140,fill:"both"});
       Promise.all(moves.map(move => move.finished)).then(finish, finish);
     }).catch(finish);
   return finish;

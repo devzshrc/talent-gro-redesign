@@ -1,0 +1,74 @@
+/* Keep the controls stationary when filtering changes the result count. */
+.program-explorer .explore-goal-options button {
+  cursor: pointer;
+  font-weight: 550;
+  text-wrap: balance;
+}
+.program-explorer .explore-goal-options button[aria-pressed="true"] {
+  color: white;
+  background: var(--accent-text);
+  font-weight: 550;
+}
+.program-explorer :is(.explore-tabs, .explore-goal-options) button:focus-visible,
+.tg3 .wl-cmd-input-row button:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+.tg3 #our-solutions .wl-service-card:has(h3 a:focus-visible) {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+.tg3 #our-solutions .wl-service-card:has(h3 a:focus-visible) .program-card-preview {
+  outline: none;
+}
+.program-explorer .wl-service-card-body .wl-card-primary {
+  margin-top: auto;
+}
+.program-example-preview[data-format="finding"] .program-example-rows > div {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 4px;
+  padding-block: 14px;
+}
+.program-examples .program-example-rows {
+  grid-auto-rows: auto;
+}
+.program-examples .program-example-copy p,
+.program-explorer .wl-service-desc {
+  text-wrap: pretty;
+}
+@media (hover: hover) {
+  .tg3 #our-solutions .wl-service-cards > .wl-service-card:has(h3 a:hover) {
+    border-color: color-mix(in srgb, var(--accent-text) 36%, white);
+  }
+  .program-explorer h3 a:hover {
+    color: var(--accent-text);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .program-explorer .explore-goal-options button,
+  .program-explorer .wl-service-card {
+    transition: border-color 160ms ease, background-color 160ms ease, color 160ms ease;
+  }
+}
+@media (max-width: 700px) {
+  .program-explorer .explore-goal-options button {
+    padding-inline: 8px;
+    text-align: center;
+  }
+  .program-explorer .explore-goal-options button:first-child:nth-last-child(3) {
+    grid-column: 1 / -1;
+  }
+  .program-explorer .explore-tabs button {
+    min-width: 0;
+    text-wrap: balance;
+  }
+  .program-explorer:not(.org-programs) .explore-tabs {
+    grid-template-columns: 1fr 1fr minmax(min-content, 1.18fr);
+  }
+}
+@media (max-width: 380px) {
+  .program-examples .program-example-rows > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+  }
+}

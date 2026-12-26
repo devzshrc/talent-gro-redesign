@@ -21,13 +21,22 @@
   .tg3 .wl-hero-copy p {font-size:clamp(15px,4vw,17px);text-wrap:pretty}
   .tg3 .wl-hero .wl-hero-actions a {min-height:44px}
   .tg3 .portrait-grid .portrait-link {
-    grid-template-rows:1fr 1fr;
-    grid-template-columns:32% minmax(0,1fr);
+    align-content: center;
+    position: relative;
+    grid-template-rows:auto auto;
+    grid-template-columns:min(32%,152px) minmax(0,1fr);
   }
-  .tg3 .portrait-grid .portrait-link span {gap:5px;margin:8px 14px 3px}
-  .tg3 .portrait-grid .portrait-link small {margin:2px 14px 8px}
+  .tg3 .portrait-grid .portrait {
+    position: absolute;
+    inset: 8px auto 8px 8px;
+    grid-area: auto;
+    width: calc(min(32%, 152px) - 12px);
+    margin: 0;
+  }
+  .tg3 .portrait-grid .portrait-link :is(span, small) {grid-column: 2}
+  .tg3 .portrait-grid .portrait-link span {gap:5px;margin:8px 14px 2px}
+  .tg3 .portrait-grid .portrait-link small {align-self:start;margin:2px 14px 8px;line-height:1.4;text-wrap:pretty}
   .tg3 .portrait-link svg {color:var(--accent-text)}
-  .tg3 .wl-page .wl-sec-header,.tg3 .wl-page .wl-strip-head {gap:8px;margin-bottom:18px}
   .tg3 .wl-page .wl-service-card-body {padding:18px 16px 10px}
   .tg3 #our-solutions .wl-card-primary {min-height:44px}
   .tg3 .wl-page .wl-photo-caption {padding-inline:14px}
@@ -131,4 +140,123 @@
 .tg3 .wl-cmd-text,
 .tg3 .wl-cmd-empty {
   overflow-wrap: anywhere;
+}
+
+/* Keep the brand and both link groups on one row on tablets. */
+@media (min-width: 701px) and (max-width: 960px) {
+  .tg3 .wl-footer-body {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 6fr);
+    gap: 24px;
+  }
+  .tg3 .wl-footer-cols {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    column-gap: 18px;
+    padding-top: 0;
+    border: 0;
+  }
+  .tg3 .wl-footer-cols > div {gap: 0}
+  .tg3[data-signal=true] footer.wl-closing .wl-footer-cols a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    line-height: 1.4;
+  }
+}
+
+/* Keep touch targets intact when a phone rotates into the tablet layout. */
+@media (max-width: 1060px), (pointer: coarse) {
+  .tg3 .tg-brand-home,
+  .tg3 .wl-audience-tabs .t-tab,
+  .tg3 .wl-page a.wl-text-link,
+  .tg3 .wl-page .program-shortlist-clear,
+  .tg3 .wl-footer-logo,
+  .tg3 .wl-clear-btn {
+    min-height: 44px;
+  }
+  .tg3 .wl-clear-btn {min-width: 44px}
+  .tg3 .wl-page :is(a,button,label), .tg3 .tg-bar :is(a,button) {
+    scroll-margin-block: 130px 16px;
+  }
+}
+
+@media (max-height: 480px) and (max-width: 1060px) {
+  .tg3 #navigation .directory-tabs {position: static}
+  .tg3 .wl-page :is(a,button,label) {scroll-margin-top: 76px}
+  .tg3 .wl-hero-stage {padding-block: 24px 20px}
+  .tg3 .wl-hero-copy h1 {font-size: clamp(28px, 5vw, 40px)}
+}
+
+@media (pointer: coarse) {
+  .tg3 :is(.portrait-link, .wl-guide-tile, .program-shortlist-option, .wl-faq-trigger,
+    .explore-goal-options button, .session-photos button, .session-viewer button,
+    .tg-menu, .wl-nav-search, .t-tab, .wl-card-primary, .wl-hero-actions a,
+    .wl-closing-actions a, .program-shortlist-actions button):active:not(:disabled) {
+    opacity: .78;
+  }
+
+  .tg3 .wl-page .wl-service-card:has(h3 a:active),
+  .tg3 .wl-page .program-shortlist-option:active {
+    border-color: var(--accent-text);
+  }
+}
+
+@media (pointer: coarse) and (prefers-reduced-motion: no-preference) {
+  .tg3 :is(.portrait-link, .wl-guide-tile, .program-shortlist-option, .session-photos button,
+    .session-viewer button, .tg-menu, .wl-nav-search, .explore-goal-options button) {
+    transition: scale 150ms cubic-bezier(.23, 1, .32, 1), opacity 140ms, background-color 160ms, border-color 160ms;
+  }
+  .tg3 :is(.portrait-link, .wl-guide-tile, .program-shortlist-option, .session-photos button,
+    .session-viewer button, .tg-menu, .wl-nav-search, .explore-goal-options button):active {
+    scale: .98;
+    transition-duration: 100ms;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .tg3 .program-shortlist-option .service-sketch {
+    transition: transform 160ms cubic-bezier(.23, 1, .32, 1);
+  }
+  .tg3 .program-shortlist-option:has(:checked) .service-sketch {transform: translateY(-2px)}
+  .tg3 .session-content > img {animation: photo-in 140ms ease-out}
+  @keyframes photo-in {from {opacity: .65} to {opacity: 1}}
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tg3 .wl-page :is(.wl-faq-body, .wl-faq-trigger svg, .wl-guide-tile, .session-viewer),
+  .tg3 #navigation .wl-mega-panel {
+    transition: none !important;
+  }
+}
+
+@media (max-width: 1060px) {
+  .tg3[data-signal=true] #navigation {
+    transform-origin: calc(100% - 22px) top;
+    padding-bottom: max(10px, env(safe-area-inset-bottom));
+  }
+  .tg3 #navigation :is(.directory-links a, .directory-search, .directory-tabs button):active {
+    background: var(--menu-tint);
+  }
+  .tg3 .wl-quick-page-link {min-height: 44px}
+  .tg3 .wl-quick-enquiry-head {gap: 0 8px}
+  .tg3 .wl-quick-enquiry textarea {scroll-margin-block: 100px 16px}
+}
+
+@media (max-width: 1060px) and (prefers-reduced-motion: no-preference) {
+  .tg3[data-signal=true] #navigation {
+    transition: opacity 110ms ease, transform 130ms cubic-bezier(.23,1,.32,1), visibility 0s 130ms;
+  }
+  .tg3[data-signal=true] #navigation[data-open=true] {
+    transition: opacity 140ms ease, transform 190ms cubic-bezier(.23,1,.32,1), visibility 0s;
+  }
+  html:not([data-keyboard]) .tg3 .wl-audience-tabs::before {
+    transition: transform 200ms cubic-bezier(.77,0,.175,1);
+  }
+}
+
+@media (max-width: 480px) and (max-height: 740px) {
+  .tg3 .wl-page .wl-hero-stage {padding-block: 24px 20px}
+  .tg3 .wl-hero-copy p {margin-bottom: 16px}
+  .tg3 .portrait-strip > .portrait-grid {min-height: 0}
+  .tg3 .portrait-grid .portrait-link {min-height: 96px}
 }

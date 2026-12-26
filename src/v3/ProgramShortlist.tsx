@@ -1,3 +1,4 @@
+import { LandingHeading } from "./LandingHeading";
 import { useState } from "react";
 import { ArrowRight } from "lucide-react";
 import { services, type Person } from "../discovery";
@@ -23,14 +24,15 @@ export function ProgramShortlist({ person }: { person: Extract<Person, { planner
 
   return (
     <section id="program-shortlist" className="wl-section wl-container" aria-labelledby="shortlist-heading" tabIndex={-1}>
+      <LandingHeading
+        id="shortlist-heading"
+        title="Which programs interest you?"
+        description="Select one or more programs to include in your enquiry."
+      />
       <form className="program-shortlist" action={siteBase() + "/contact-us#enquiry"}>
-        <div className="program-shortlist-intro">
-          <h2 id="shortlist-heading">What would you like to work on first?</h2>
-          <p id="shortlist-instructions">Choose the programs you’d like to discuss with TalentGro.</p>
-        </div>
         <input type="hidden" name="audience" value={person.id} />
         <input type="hidden" name="topic" value={person.name + " · Program enquiry"} />
-        <div className="program-shortlist-options" role="group" aria-labelledby="shortlist-heading" aria-describedby="shortlist-instructions">
+        <div className="program-shortlist-options" role="group" aria-labelledby="shortlist-heading" aria-describedby="shortlist-heading-description">
           {services(person).map((service) => (
             <label className="program-shortlist-option" key={service.href}>
               <input
@@ -51,16 +53,18 @@ export function ProgramShortlist({ person }: { person: Extract<Person, { planner
             <button
               type="button"
               className="program-shortlist-clear wl-text-link"
-              aria-disabled={count === 0}
-              onClick={() => {
-                if (count) setShortlists(previous => ({ ...previous, [person.id]: [] }));
+              disabled={count === 0}
+              onClick={event => {
+                const first = event.currentTarget.form?.querySelector<HTMLInputElement>('input[name="program"]');
+                setShortlists(previous => ({ ...previous, [person.id]: [] }));
+                first?.focus({ preventScroll: true });
               }}
             >
               Clear selection
             </button>
           </div>
           <button className="wl-btn-blue" disabled={count === 0}>
-            Continue to enquiry <ArrowRight size={16} aria-hidden="true" />
+            Review enquiry <ArrowRight size={16} aria-hidden="true" />
           </button>
         </div>
       </form>

@@ -1,5 +1,5 @@
 /* Section frames contain a collection or an interactive tool. */
-.wl-page :is(.partner-cloud, .program-shortlist, .collaboration-map-layout) {
+.wl-page :is(.program-shortlist, .collaboration-map-layout) {
   padding: var(--landing-panel-pad);
   border: 1px solid var(--landing-panel-line);
   border-radius: var(--corner-panel);
@@ -41,4 +41,89 @@
   .tg3 #our-solutions.program-explorer .wl-service-cards > .wl-service-card {
     padding: 10px 12px 10px 10px;
   }
+}
+
+/* Keep headings readable when the available line length changes between columns. */
+.wl-page :is(.program-explorer, #stories, #faq) h2,
+.wl-page :is(.program-example-copy, .school-evidence-card) h3 {
+  text-wrap: balance;
+}
+
+.tg3 #our-solutions.program-explorer .wl-service-desc {
+  max-width: 52ch;
+  font-size: clamp(14px, 1.2vw, 15px);
+  line-height: 1.55;
+}
+
+.landing-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px var(--grid-gap);
+  margin-bottom: var(--landing-heading-gap);
+  text-align: left;
+}
+
+.landing-heading:not(:has(p)) {
+  align-items: center;
+}
+
+.landing-heading > div {
+  flex: 1 1 min(100%, 30rem);
+  min-width: 0;
+}
+
+.landing-heading h2 {
+  max-width: 36ch;
+  text-wrap: balance;
+}
+
+.landing-heading p {
+  margin: 10px 0 0;
+  max-width: 68ch;
+  color: var(--wl-muted);
+  font-size: clamp(15px, 1.2vw, 17px);
+  line-height: 1.55;
+  text-wrap: balance;
+}
+
+.tg3 .wl-page .landing-heading > a {
+  min-height: 44px;
+  flex: none;
+}
+
+.wl-page .program-explorer .explore-tabs {
+  margin-block: 0 var(--landing-heading-gap);
+}
+
+@media (max-width: 700px) {
+  .landing-heading:has(> a) {
+    margin-bottom: 10px;
+    row-gap: 0;
+  }
+  .landing-heading > div {flex-basis: 100%}
+  .landing-heading p {margin-top: 8px}
+}
+
+
+/* Keep nested card copy and inset edges on the same grid. */
+.wl-page #stories :is(.wl-guide-tile, .wl-quote-card blockquote, .wl-quote-author) {
+  padding-inline: var(--landing-panel-pad);
+}
+
+.wl-page #stories .wl-guide-tile {
+  padding-block: var(--landing-panel-pad);
+}
+
+.wl-page #faq :is(.wl-faq-trigger, .wl-faq-inner) {
+  padding-inline: clamp(16px, 1.75vw, 24px);
+}
+
+.tg3:has(.wl-page) .wl-closing-cta {
+  padding-block: clamp(32px, 4vw, 56px);
+}
+
+.tg3:has(.wl-page) .wl-footer-body {
+  padding-top: clamp(32px, 4vw, 56px);
 }

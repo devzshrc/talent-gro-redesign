@@ -88,13 +88,13 @@ export function usePanelMotion(
     }
     if (!present) return;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduced) {
+    if (instant || reduced || closeReason.current === "keyboard") {
       setPresent(false);
       return;
     }
     const timer = window.setTimeout(() => setPresent(false), 180);
     return () => window.clearTimeout(timer);
-  }, [open, present]);
+  }, [open, present, instant]);
 
   // Trap Tab focus inside the open modal dialog.
   useEffect(() => {
@@ -139,7 +139,7 @@ export function usePanelMotion(
     overlay,
     present,
     state: open ? ("open" as const) : ("closing" as const),
-    instant: open && instant,
+    instant,
     onClose,
   };
 }

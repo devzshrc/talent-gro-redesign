@@ -73,7 +73,7 @@ export const walks: Record<Person["id"], Walk> = {
   school: {
     heading: "Which subjects keep your options open?",
     description:
-      "Start with your interests. Compare the subjects and entrance exams you need for courses in India or abroad.",
+      "Compare subject and entrance exam requirements for courses in India and abroad.",
     title: "Study choices",
     source: "https://talentg.io/study-abroad",
     steps: [
@@ -124,7 +124,7 @@ export const walks: Record<Person["id"], Walk> = {
   professional: {
     heading: "Which skill would help you at work?",
     description:
-      "Compare the topics in TalentGro’s course catalogue. Ask which levels and dates are open to working professionals.",
+      "Compare course topics and ask which levels and dates fit your work schedule.",
     title: "Course guide",
     source: "https://talentg.io/courses",
     steps: [
@@ -176,7 +176,7 @@ export const walks: Record<Person["id"], Walk> = {
   schools: {
     heading: "What can your teachers learn?",
     description:
-      "TalentGro runs faculty development programs for school teachers. Choose a focus for your next workshop.",
+      "Choose a focus for your next teacher workshop, from classroom practice to AI tools.",
     title: "School workshops",
     source: "https://talentg.io/schools",
     steps: [
@@ -226,7 +226,7 @@ export const walks: Record<Person["id"], Walk> = {
   campus: {
     heading: "From campus training to an internship",
     description:
-      "Plan a program around the skills your students need. TalentGro works with colleges on training, internships and faculty development.",
+      "Compare skills training, internships and faculty development for your campus.",
     title: "Campus programs",
     source: "https://talentg.io/colleges-and-universities",
     steps: [

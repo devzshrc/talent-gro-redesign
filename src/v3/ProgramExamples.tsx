@@ -1,3 +1,4 @@
+import { LandingHeading } from "./LandingHeading";
 import { ArrowUpRight, ClipboardList } from "lucide-react";
 import type { Person } from "../discovery";
 import { walks, type Visual } from "../walks";
@@ -27,7 +28,7 @@ function previewRows(visual: Visual): [string, string][] {
 
 function ExamplePreview({ visual }: { visual: Visual }) {
   return (
-    <div className="program-example-preview">
+    <div className="program-example-preview" data-format={visual[0]}>
       <div className="program-example-label">
         <ClipboardList size={16} aria-hidden="true" />
         <span>{visual[1]}</span>
@@ -50,10 +51,13 @@ export function ProgramExamples({ person }: { person: Person }) {
 
   return (
     <section className="wl-section wl-container program-examples" aria-labelledby="program-examples-heading">
-      <div className="program-examples-heading">
-        <h2 id="program-examples-heading">{guide.heading}</h2>
-        <p>{guide.description}</p>
-      </div>
+      <LandingHeading id="program-examples-heading" title={guide.heading} description={guide.description}>
+        {!organization && (
+          <a className="wl-text-link" href={guide.source}>
+            {person.exampleLink} <ArrowUpRight size={16} aria-hidden="true" />
+          </a>
+        )}
+      </LandingHeading>
       <div className="program-examples-grid">
         {featuredSteps[person.id].map((index) => {
           const step = guide.steps[index]!;
@@ -68,13 +72,6 @@ export function ProgramExamples({ person }: { person: Person }) {
           );
         })}
       </div>
-      {!organization && (
-        <div className="program-examples-action">
-          <a className="wl-text-link" href={guide.source}>
-            {guide.title} on TalentGro <ArrowUpRight size={16} aria-hidden="true" />
-          </a>
-        </div>
-      )}
     </section>
   );
 }

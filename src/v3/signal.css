@@ -4315,3 +4315,23 @@ body:has(.tg3[data-signal="true"]) {
     --wl-muted: #383732;
   }
 }
+
+.wl-quick-enquiry-actions :is([aria-disabled="true"], :disabled) {
+  opacity: .55;
+  cursor: default;
+}
+.tg3 footer.wl-closing .wl-footer-cols h2 {
+  margin: 0 0 4px;
+  color: white;
+  font: 600 16px/1.4 "Navbar Geist", sans-serif;
+  letter-spacing: -.025em;
+}
+.wl-footer-cols a:focus-visible, .wl-footer-logo:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 3px;
+  border-radius: var(--corner-detail);
+}
+@media (max-width: 760px) {
+  .wl-footer-body {gap: 28px}
+  .wl-footer-cols {border-top: 1px solid #ffffff26; padding-top: 24px}
+}

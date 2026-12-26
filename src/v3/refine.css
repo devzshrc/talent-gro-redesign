@@ -10,10 +10,11 @@
   width:min(calc(100% - clamp(32px,5vw,64px)),1120px);
 }
 .wl-page {
-  --section-space:clamp(48px,6vw,80px);
+  /* Adjacent sections each contribute half the space around a divider. */
+  --section-space:clamp(24px,3.5vw,48px);
+  --group-space:clamp(36px,5vw,64px);
   --grid-gap:clamp(16px,1.6vw,24px);
-  --landing-section-pad:clamp(36px,4.5vw,64px);
-  --landing-heading-gap:clamp(20px,2.5vw,32px);
+  --landing-heading-gap:clamp(18px,2.5vw,28px);
   --landing-panel-pad:clamp(16px,2.25vw,28px);
   --landing-panel-line:var(--wl-border-soft);
   --landing-panel-tint:color-mix(in srgb, white 55%, var(--paper));
@@ -31,7 +32,7 @@
   border-inline:1px solid var(--hero-rule);
 }
 .tg3 .wl-hero-stage {
-  padding:clamp(64px,7vw,104px) var(--hero-pad) clamp(32px,3vw,44px);
+  padding:clamp(52px,5.6vw,84px) var(--hero-pad) clamp(28px,2.5vw,36px);
 }
 .tg3 .wl-hero-copy {max-width:none;text-align:left}
 .tg3 .wl-hero-copy h1 {
@@ -56,15 +57,17 @@
 }
 .tg3 .wl-hero .wl-hero-actions a {
   display:inline-flex;align-items:center;justify-content:center;
-  height:40px;min-height:40px;min-width:0;width:auto;
+  height:auto;min-height:44px;min-width:0;width:auto;
   padding:0 16px;gap:8px;border-radius:var(--corner-detail);
   font-size:14px;font-weight:520;text-decoration:none;
   border:1px solid #191a1c;background:#191a1c;color:white;
   box-shadow:0 1px 3px #1112;
 }
 .tg3 .wl-hero .wl-hero-actions .wl-text-link {background:white;color:#232529;border-color:#dedfe1}
-.tg3 .wl-hero .wl-hero-actions a:hover {background:#34363a}
-.tg3 .wl-hero .wl-hero-actions .wl-text-link:hover {background:#f5f6f7}
+@media (hover:hover) and (pointer:fine) {
+  .tg3 .wl-hero .wl-hero-actions a:hover {background:#34363a}
+  .tg3 .wl-hero .wl-hero-actions .wl-text-link:hover {background:#f5f6f7}
+}
 @media(min-width:761px){
   .portrait-grid .portrait-link {
     display:grid;
@@ -72,18 +75,25 @@
     position:relative;
     padding:0;
   }
-  .portrait-grid .portrait {grid-row:3;height:clamp(230px,26vw,330px)}
+  /* Share the title and caption rows even when just one label wraps. */
+  @supports (grid-template-rows:subgrid) {
+    .portrait-grid .portrait-link {grid-row:span 3;grid-template-rows:subgrid;row-gap:0}
+  }
+  .portrait-grid .portrait {grid-row:3;height:clamp(206px,25vw,344px);margin-top:0}
   .portrait-grid .portrait-link span {
-    margin:0;padding:22px var(--hero-pad) 5px;
+    margin:0;padding:20px clamp(16px,1.7vw,24px) 5px;gap:8px;
     font-size:16px;font-weight:560;min-height:0;align-items:center;
     letter-spacing:-.025em;
   }
   .portrait-grid .portrait-link small {
-    margin:0;padding:0 var(--hero-pad) 18px;min-height:60px;
-    font-size:14px;color:#676b72;
+    margin:0;padding:0 clamp(16px,1.7vw,24px) 18px;min-height:0;
+    font-size:14px;color:#555b65;
   }
   .portrait-grid .portrait-link svg {color:#70757d}
-  .portrait-grid .portrait-link:is(:hover,:focus-visible) {background:#f8f9fa;color:var(--accent-text)}
+  .portrait-grid .portrait-link:focus-visible {background:#f8f9fa;color:var(--accent-text)}
+}
+@media(min-width:761px) and (hover:hover) and (pointer:fine){
+  .portrait-grid .portrait-link:hover {background:#f8f9fa;color:var(--accent-text)}
   .portrait-link:hover svg {color:inherit}
 }
 @media(min-width:761px) and (max-width:1040px){
@@ -94,7 +104,7 @@
 @media(max-width:760px){
   .tg3 .wl-hero-stage {padding:52px 0 28px}
   .tg3 .wl-hero-copy h1 {font-size:clamp(26px,8vw,50px);margin-bottom:16px}
-  .tg3 .wl-hero-copy p {font-size:clamp(14px,4vw,17px);min-height:3em}
+  .tg3 .wl-hero-copy p {font-size:clamp(14px,4vw,17px);min-height:0}
 }
 @media(max-width:480px){
   .tg3 .wl-hero .wl-hero-actions a {font-size:13px;padding-inline:10px;gap:4px}
@@ -106,12 +116,11 @@
 .intro-mark {
   width:86px; height:86px; background:#ed4a16;
   mask:url("../logo.svg") center/contain no-repeat;
-  animation:mark-in 350ms var(--ease-smooth-out);
+  animation:mark-in 170ms var(--ease-smooth-out);
 }
 body:has(.tg3[data-org=true]) .intro-mark {background:#225eda}
 @keyframes mark-in {from {opacity:0;transform:scale(.92)}}
 /* Section hierarchy */
-.tg3 .wl-page .wl-section {padding-block:var(--section-space)}
 .tg3 #our-solutions {scroll-margin-top:72px}
 .tg3[data-signal=true] .wl-page .wl-section h2 {
   font:560 clamp(28px,3.2vw,42px)/1.1 Gellix,sans-serif;
@@ -119,10 +128,15 @@ body:has(.tg3[data-org=true]) .intro-mark {background:#225eda}
   text-align:left;
   margin:0;
 }
-.wl-page .wl-sec-header,.wl-page .wl-strip-head {margin-bottom:28px;align-items:center}
-.wl-page .wl-faq-intro h2 + p {margin-top:16px}
+.wl-page .wl-sec-header,.wl-page .wl-strip-head {margin-bottom:var(--landing-heading-gap);align-items:center}
+.wl-page .wl-faq-intro h2 + p {margin:0}
 .wl-page #faq {border-top:1px solid var(--wl-border-soft)}
-.wl-page .wl-campus-strip {padding-top:0;margin-top:var(--section-space);border:0}
+/* Nested sections and divs share the same vertical rhythm. */
+.wl-page #stories > :is(.wl-campus-strip, .collaboration-map) {
+  margin-block:var(--group-space) 0;
+  padding:0;
+  border:0;
+}
 .wl-page .wl-strip-head h3 {font-size:clamp(23px,2vw,30px)}
 .wl-page :is(.wl-media-row,.wl-quote-grid,.wl-service-cards) {gap:var(--grid-gap)}
 .wl-page .wl-service-card-body {padding:20px 22px 16px;gap:8px}
@@ -142,7 +156,8 @@ body:has(.tg3[data-org=true]) .intro-mark {background:#225eda}
 }
 .explore-tabs button[aria-selected=true] {color:var(--accent-text)}
 .explore-marker {
-  position:absolute;left:var(--active-tab-left);top:var(--active-tab-top);
+  position:absolute;left:0;top:0;
+  transform:translate(var(--active-tab-left),var(--active-tab-top));
   width:var(--active-tab-width);height:var(--active-tab-height);
   border-radius:var(--corner-control);background:white;box-shadow:0 1px 4px #172d5220;
 }
@@ -171,9 +186,8 @@ body:has(.tg3[data-org=true]) .intro-mark {background:#225eda}
   .service-sketch {height:116px}
 }
 @media(prefers-reduced-motion:no-preference){
-  .explore-marker {transition: left 250ms var(--ease-smooth-out),top 250ms var(--ease-smooth-out),width 250ms var(--ease-smooth-out)}
-  .service-sketch path:last-child {transition:transform 250ms var(--ease-smooth-out)}
-  .wl-service-card:is(:hover,:focus-within) .service-sketch path:last-child {transform:translateY(-4px)}
+  .explore-marker {transition:transform 180ms cubic-bezier(.23,1,.32,1)}
+
 }
 
 @media(min-width:701px) and (max-width:1024px){
@@ -186,7 +200,6 @@ body:has(.tg3[data-org=true]) .intro-mark {background:#225eda}
   .wl-page .wl-service-card-body {padding:16px 14px 10px;gap:5px}
   .wl-page .wl-service-desc {font-size:14px;margin:0}
   .wl-page .wl-service-card h3 {font-size:17px}
-  .wl-page .wl-sec-header,.wl-page .wl-strip-head {gap:10px;margin-bottom:20px}
   .wl-page .wl-faq-layout {gap:24px}
   .wl-page .wl-photo-tile {display:grid;grid-template-columns:30% 1fr;align-items:center}
   .wl-page .wl-photo-frame {height:auto;aspect-ratio:1.3}
@@ -221,8 +234,15 @@ body:has(.tg3[data-org=true]) .intro-mark {background:#225eda}
   box-shadow:0 16px 44px #1723381c,0 2px 6px #17233808;
 }
 @media(prefers-reduced-motion:no-preference){
-  .service-popup {transition:opacity 150ms ease}
-  .service-popup:is([data-starting-style],[data-ending-style]) {opacity:0}
+  .service-popup {
+    transform-origin:var(--transform-origin, top center);
+    transition:opacity 140ms ease, transform 180ms cubic-bezier(.23,1,.32,1);
+  }
+  .service-popup:is([data-starting-style],[data-ending-style]) {
+    opacity:0;
+    transform:translateY(-4px) scale(.98);
+  }
+  .service-popup[data-ending-style] {transition-duration:100ms}
 }
 .tg3 .tg-links .service-nav {display:flex;align-items:center;position:static;width:auto;padding:0;margin:0;border:0;box-shadow:none;background:transparent}
 .service-directory {
@@ -347,11 +367,7 @@ body:has(.tg3[data-org=true]) .intro-mark {background:#225eda}
     transition: color 140ms ease, background-color 140ms ease,
       border-color 140ms ease, box-shadow 140ms ease;
   }
-  .directory-links {animation: service-preview 150ms ease-out}
-  @keyframes service-preview {
-    from {opacity:.45}
-    to {opacity:1}
-  }
+
 }
 /* Narrow laptop windows use the compact menu with eight single-column rows. */
 @media (max-width:1060px) and (any-hover:hover) {
@@ -395,16 +411,14 @@ body:has(.tg3[data-org=true]) .intro-mark {background:#225eda}
   padding:var(--section-space) var(--inset);
   border-top:var(--rule);
 }
-.tg3[data-signal=true] .wl-page > :is(.program-examples,#our-solutions,#program-shortlist,#stories) {
-  padding-block:var(--landing-section-pad);
-}
 .tg3[data-signal=true] .wl-page:has(.partner-cloud) > #our-solutions {
   border-top:0;
+  padding-top:var(--group-space);
 }
 .tg3 .wl-page .wl-trusted {
   background:white;
   border:0;
-  padding:var(--landing-heading-gap) var(--inset) 0;
+  padding:var(--group-space) var(--inset) 0;
 }
 .partner-heading {
   display:flex;
@@ -437,11 +451,8 @@ body:has(.tg3[data-org=true]) .intro-mark {background:#225eda}
   object-fit:contain;
 }
 @media(max-width:760px) {
-  .wl-page {
-    --landing-section-pad:clamp(30px,6vw,44px);
-    --landing-heading-gap:18px;
-  }
   .partner-heading {padding-bottom:2px}
+  .partner-grid img {height:clamp(36px,10vw,48px)}
   .partner-grid {
     grid-template-columns:repeat(3,minmax(0,1fr));
     gap:16px 12px;
@@ -449,15 +460,9 @@ body:has(.tg3[data-org=true]) .intro-mark {background:#225eda}
   .partner-heading a {font-size:13px;min-height:44px}
 }
 @media(min-width:761px){
-  .tg3 .wl-hero-stage {padding-top:clamp(86px,11vw,160px);padding-bottom:32px}
   .tg3 .wl-hero-copy h1 {font-size:clamp(48px,4.65vw,68px);line-height:1.09;letter-spacing:-.052em}
-  .tg3 .wl-hero .wl-hero-actions a {min-height:36px;height:36px;font-size:13px;padding-inline:14px}
-  .wl-hero .portrait-link span {padding-top:24px}
-  .wl-hero .portrait-link small {padding-bottom:24px;min-height:68px;}
-  .wl-hero .portrait {margin-top:10px;height:clamp(260px,30vw,396px)}
 }
 @media(max-width:760px){
-  .wl-page .wl-hero-frame {padding-bottom:16px}
   .landing-notice {font-size:11px}
 }
 
@@ -584,7 +589,6 @@ body:has(.tg3[data-org=true]) .intro-mark {background:#225eda}
 }
 @media(max-width:700px){
   .wl-page .wl-media-row,.wl-page .wl-quote-grid {grid-template-columns:1fr}
-  .wl-page .wl-strip-head {align-items:baseline}
   .tg3 .wl-page .wl-hero-actions a {min-height:44px}
   .tg3 .wl-page .wl-text-link {min-height:40px}
   .tg3 .wl-page .wl-photo-caption {gap:8px}

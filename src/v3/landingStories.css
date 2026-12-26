@@ -1,0 +1,141 @@
+.wl-page #stories .wl-quote-card blockquote {
+  margin: 0;
+  padding-block: var(--landing-panel-pad);
+  font-size: clamp(15px, 1.15vw, 17px);
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+
+.wl-page #stories .wl-quote-author {
+  min-height: 82px;
+  align-items: flex-start;
+}
+
+.wl-page #stories .wl-quote-avatar {
+  flex-shrink: 0;
+}
+
+.wl-page #stories .wl-strip-links a,
+.wl-page #faq .wl-faq-inner a {
+  min-height: 44px;
+}
+
+.wl-page #faq .wl-faq-inner {
+  padding-bottom: 10px;
+}
+
+.wl-page #faq .wl-faq-inner p {
+  max-width: 66ch;
+  font-size: 15px;
+  line-height: 1.55;
+  margin-bottom: 4px;
+  text-wrap: pretty;
+}
+
+.wl-page #faq .wl-faq-trigger {
+  min-height: 56px;
+  border-radius: inherit;
+}
+
+.wl-page #faq .wl-faq-item.is-open .wl-faq-trigger svg {
+  transform: rotate(180deg);
+}
+
+.wl-page :is(#faq, #stories) :is(a, button):focus-visible {
+  outline: 2px solid var(--accent-text);
+  outline-offset: 3px;
+}
+
+@media (max-width: 700px) {
+  .wl-page #stories .wl-strip-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+    margin-bottom: 10px;
+  }
+}
+
+.wl-page #stories .wl-quote-author > div span {
+  font-size: 13px;
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+
+.wl-page #stories .wl-strip-head {
+  column-gap: var(--grid-gap);
+  flex-wrap: nowrap;
+}
+
+.wl-page #stories .wl-strip-links {flex: none}
+
+.wl-page #stories .wl-strip-head h3 {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: var(--landing-subheading);
+  line-height: 1.18;
+  text-wrap: balance;
+}
+
+.wl-page #stories .wl-guide-tile strong {
+  font-size: clamp(18px, 1.5vw, 20px);
+  line-height: 1.25;
+  text-wrap: pretty;
+}
+
+.wl-page #stories .wl-guide-tile p {
+  display: block;
+  overflow: visible;
+  font-size: 14px;
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+
+.wl-page #stories .wl-guide-cta {
+  font-size: 14px;
+  margin-top: auto;
+  padding-top: 4px;
+}
+
+.wl-page #faq .wl-faq-trigger span {
+  text-wrap: pretty;
+}
+
+/* Align the author divider and guide links across each row, even when
+   adjacent names, program labels or guide titles wrap. */
+@supports (grid-template-rows: subgrid) {
+  @media (min-width: 701px) {
+    .wl-page #stories .wl-quote-card,
+    .wl-page #stories .wl-guide-tile {
+      display: grid;
+      grid-template-rows: subgrid;
+    }
+
+    .wl-page #stories .wl-quote-card {
+      grid-row: span 2;
+      row-gap: 0;
+    }
+
+    .wl-page #stories .wl-guide-tile {
+      grid-row: span 3;
+      row-gap: 10px;
+    }
+
+    .wl-page #stories .wl-guide-cta {
+      justify-self: start;
+    }
+  }
+}
+
+.wl-page #faq .wl-faq-intro > a {
+  justify-self: start;
+  min-height: 44px;
+}
+
+.wl-page #faq .wl-faq-item {
+  scroll-margin-top: 132px;
+}
+
+@media (max-width: 700px) {
+  .wl-page #stories .wl-guide-tile {gap: 8px}
+  .wl-page #faq .wl-faq-trigger {padding: 16px}
+}

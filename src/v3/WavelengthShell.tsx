@@ -9,7 +9,6 @@ import {
   Copy,
   Mail,
   Phone,
-  Sparkles,
   X,
 } from "lucide-react";
 import {
@@ -52,7 +51,7 @@ export function QuickFinishModal({
   source: PanelSource | null;
 }) {
   const [draft, setDraft] = useState("");
-  const [copied, setCopied] = useState(false);
+  const [copyState, setCopyState] = useState<"idle" | "copied" | "manual">("idle");
   const closeRef = useRef<HTMLButtonElement>(null);
   const copyTimer = useRef<number | null>(null);
   const lastTarget = useRef<QuickServiceTarget | null>(null);
@@ -75,7 +74,7 @@ export function QuickFinishModal({
       decisionFor(person, service.href)?.options[0]?.question ||
       `Hello TalentGro team, I am reaching out regarding ${service.name} for ${person.nav.toLowerCase()}. Could you share next steps, schedule, and eligibility details?`;
     setDraft(preset);
-    setCopied(false);
+    setCopyState("idle");
     closeRef.current?.focus({ preventScroll: true });
   }, [target]);
 
@@ -106,18 +105,21 @@ export function QuickFinishModal({
   const subject = `${person.name} · ${service.name}`;
   const mailto = `mailto:contact@talentgroglobal.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(draft)}`;
 
+  const hasMessage = draft.trim().length > 0;
+
   async function handleCopy() {
     try {
       await navigator.clipboard.writeText(`${subject}\n\n${draft}`);
-      setCopied(true);
+      setCopyState("copied");
       if (copyTimer.current) window.clearTimeout(copyTimer.current);
-      copyTimer.current = window.setTimeout(() => setCopied(false), 2200);
+      copyTimer.current = window.setTimeout(() => setCopyState("idle"), 2200);
     } catch {
       const textarea = document.getElementById(
         "wl-quick-draft",
       ) as HTMLTextAreaElement | null;
       textarea?.focus();
       textarea?.select();
+      setCopyState("manual");
     }
   }
 
@@ -189,15 +191,14 @@ export function QuickFinishModal({
           <div className="wl-quick-enquiry">
             <div className="wl-quick-enquiry-head">
               <span className="wl-quick-step">
-                <Sparkles size={13} aria-hidden="true" />
-                Ready-to-send enquiry
+                Your message
               </span>
               <Link
                 href={enquiryFor(person, service.name)}
                 onClick={() => onClose("external")}
                 className="wl-quick-page-link"
               >
-                Full contact page <ArrowUpRight size={13} aria-hidden="true" />
+                Contact form <ArrowUpRight size={13} aria-hidden="true" />
               </Link>
             </div>
             <label htmlFor="wl-quick-draft" className="sr-only">
@@ -209,20 +210,30 @@ export function QuickFinishModal({
               value={draft}
               onChange={(e) => {
                 setDraft(e.target.value);
-                setCopied(false);
+                setCopyState("idle");
               }}
             />
+            <div role="status" className={copyState === "manual" || !hasMessage ? "wl-quick-summary" : "sr-only"}>
+              {!hasMessage ? "Write a message to continue." : copyState === "manual"
+                ? "Automatic copying is unavailable. Copy the selected text from the message box."
+                : copyState === "copied" ? "Message copied." : ""}
+            </div>
             <div className="wl-quick-enquiry-actions">
-              <a className="wl-mini-cta" href={mailto}>
+              <a
+                className="wl-mini-cta"
+                href={hasMessage ? mailto : undefined}
+                aria-disabled={!hasMessage || undefined}
+              >
                 <Mail size={14} aria-hidden="true" />
                 Open email draft
               </a>
               <button
                 type="button"
-                className={`wl-mini-secondary ${copied ? "is-copied" : ""}`}
+                className={`wl-mini-secondary ${copyState === "copied" ? "is-copied" : ""}`}
+                disabled={!hasMessage}
                 onClick={handleCopy}
               >
-                {copied ? (
+                {copyState === "copied" ? (
                   <>
                     <Check size={14} aria-hidden="true" />
                     Copied
@@ -349,19 +360,19 @@ export function WavelengthFooter({
             <BrandMark />
             <span>TalentGro</span>
           </Link>
+          <p className="wl-footer-copy">
+            Career guidance, assessments and practical skills training across India.
+          </p>
           <div className="wl-footer-creds">
             <span className="wl-cred-chip">PARAKH-NCERT Certified</span>
             <span className="wl-cred-chip">PHDCCI Campus to Corporate</span>
           </div>
-          <p className="wl-footer-copy">
-            TalentGro Global · Career guidance, assessments &amp; practical
-            skilling across India.
-          </p>
         </div>
 
-        <div className="wl-footer-cols">
+        <div role="navigation" className="wl-footer-cols" aria-label="Footer">
           {org ? (
             <div>
+              <h2>Programs</h2>
               <Link href={homeFor(people[3])}>Schools</Link>
               <Link href={homeFor(people[4])}>Colleges &amp; Universities</Link>
               <Link href={homeFor(people[5])}>Employers</Link>
@@ -371,6 +382,7 @@ export function WavelengthFooter({
             </div>
           ) : (
             <div>
+              <h2>Explore</h2>
               <Link href={homeFor(people[0])}>School Students</Link>
               <Link href={homeFor(people[1])}>College Students</Link>
               <Link href={homeFor(people[2])}>Working Professionals</Link>
@@ -380,6 +392,7 @@ export function WavelengthFooter({
             </div>
           )}
           <div>
+            <h2>TalentGro</h2>
             <Link href="/pricing">Pricing</Link>
             <Link href="/reviews">Reviews</Link>
             <Link href="/about-us">About us</Link>

@@ -1,22 +1,3 @@
-.program-examples-heading {
-  margin: 0 auto var(--landing-heading-gap);
-  text-align: center;
-  max-width: 66ch;
-}
-
-.tg3[data-signal="true"] .wl-page .program-examples-heading h2 {
-  text-align: center;
-  text-wrap: balance;
-}
-
-.program-examples-heading p {
-  margin: 10px auto 0;
-  max-width: 56ch;
-  color: var(--wl-muted);
-  line-height: 1.6;
-  text-wrap: pretty;
-}
-
 .program-examples-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -102,16 +83,6 @@
   color: var(--wl-muted);
 }
 
-.program-examples-action {
-  display: flex;
-  justify-content: center;
-  margin-top: 16px;
-}
-
-.program-examples-action a {
-  min-height: 44px;
-}
-
 @media (max-width: 700px) {
   .program-examples-grid {
     grid-template-columns: minmax(0, 1fr);
@@ -119,26 +90,5 @@
 }
 
 @media (max-width: 760px) {
-  .program-examples-heading {
-    text-align: left;
-    margin-inline: 0;
-  }
-
-  .tg3[data-signal="true"] .wl-page .program-examples-heading h2 {
-    text-align: left;
-    text-wrap: pretty;
-  }
-
-  .program-examples-heading p {
-    margin-inline: 0;
-  }
-
-  .program-example-card {
-    gap: 14px;
-  }
-
-  .program-examples-action {
-    justify-content: flex-start;
-    margin-top: 8px;
-  }
+  .program-example-card {gap: 14px}
 }

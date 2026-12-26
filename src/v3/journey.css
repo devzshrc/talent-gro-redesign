@@ -416,8 +416,28 @@
 .portrait-link span {display:flex;justify-content:space-between;align-items:center;margin:18px 16px 6px;font-size:17px;font-weight:650;letter-spacing:-.035em;line-height:1.2}
 .portrait-link svg {flex:none;color:#225ac8}
 .portrait-link small {display:block;margin:0 16px;color:#535c6b;font-size:14px;line-height:1.45}
-.portrait-link:is(:hover,:focus-visible) {background:#f2f7ff;color:#1954c7}
-.portrait-link:focus-visible {outline:3px solid #225ac8;outline-offset:-4px}
+.portrait-link:focus-visible {background:#f2f7ff;color:#1954c7}
+@media (hover:hover) and (pointer:fine) {
+  .portrait-link:hover {background:#f2f7ff;color:#1954c7}
+}
+.portrait-link:focus-visible {outline:3px solid var(--accent-text);outline-offset:2px}
+.portrait-grid .portrait-link:focus-visible {
+  border-color:color-mix(in srgb,var(--accent-text) 36%,var(--wl-border));
+}
+.portrait-grid .portrait-link:focus-visible svg {color:var(--accent-text)}
+@media (hover:hover) and (pointer:fine) {
+  .portrait-grid .portrait-link:hover {
+    border-color:color-mix(in srgb,var(--accent-text) 36%,var(--wl-border));
+  }
+  .portrait-grid .portrait-link:hover svg {color:var(--accent-text)}
+}
+@media (prefers-reduced-motion:no-preference) and (hover:hover) and (pointer:fine) {
+  .portrait-grid .portrait-link {transition:background-color 180ms,border-color 180ms,color 180ms}
+  .portrait-link svg {transition:transform 180ms ease-out,color 180ms}
+  .portrait-link img {transition:transform 260ms cubic-bezier(.23,1,.32,1)}
+  .portrait-link:hover svg {transform:translate(2px,-2px)}
+  .portrait-link:hover img {transform:scale(1.025)}
+}
 @media(min-width:761px){
   .portrait-link small {min-height:2.9em}
   .portrait-link span {min-height:1.2em;margin:20px 20px 8px}
@@ -429,8 +449,8 @@
   .portrait-link span {font-size:16px}
 }
 @media(max-width:760px){
-  .portrait-strip > .portrait-grid {display:grid;grid-template-columns:1fr;grid-auto-rows:1fr;min-height:clamp(396px,108vw,456px)}
-  .portrait-grid .portrait-link {display:grid;grid-template-columns:32% 1fr;padding:0}
+  .portrait-strip > .portrait-grid {display:grid;grid-template-columns:1fr;grid-auto-rows:1fr;min-height:clamp(348px,96vw,408px)}
+  .portrait-grid .portrait-link {display:grid;grid-template-columns:32% 1fr;min-height:106px;padding:0}
   .portrait-grid .portrait {grid-row:1/3;height:auto;position:relative}
   .portrait-grid img {position:absolute;inset:0}
   .portrait-grid .portrait-link span {align-self:end;font-size:16px;margin:8px 12px 4px}

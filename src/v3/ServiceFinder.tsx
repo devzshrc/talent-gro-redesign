@@ -777,7 +777,7 @@ export function NavServiceMenu({
         {groups.map(group => (
           <TabsPanel key={group.id} value={group.id}>
             <div className="directory-links">
-              {services(group).sort((a, b) => serviceName(a).localeCompare(serviceName(b))).map(service => {
+              {[...services(group)].sort((a, b) => serviceName(a).localeCompare(serviceName(b))).map(service => {
                 const href = aboutService(group, service.href);
                 const note = menuNotes[service.href];
                 const label = (
@@ -909,6 +909,7 @@ export function ServiceCommandModal({
 
   useLayoutEffect(() => {
     if (open) {
+      pointerSelection.current = false;
       setActiveIndex(0);
       inputRef.current?.focus({ preventScroll: true });
     } else {
@@ -916,20 +917,23 @@ export function ServiceCommandModal({
     }
   }, [open]);
 
-  useEffect(() => {
+  function updateQuery(value: string) {
+    pointerSelection.current = false;
     setActiveIndex(0);
-  }, [query]);
+    setQuery(value);
+  }
 
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => {
+      if (e.isComposing || e.defaultPrevented) return;
       if (
         e.key === "Escape" ||
         ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k")
       ) {
         e.preventDefault();
         onClose("keyboard");
-      } else if (e.target !== inputRef.current || e.isComposing) return;
+      } else if (e.target !== inputRef.current) return;
       else if (e.key === "ArrowDown") {
         e.preventDefault();
         pointerSelection.current = false;
@@ -956,8 +960,9 @@ export function ServiceCommandModal({
     if (!current) return;
     const list = current.parentElement;
     if (!list) return;
+    if (pointerSelection.current) return;
     if (!activeIndex) list.scrollTop = 0;
-    else if (!pointerSelection.current) {
+    else {
       const bottom = current.offsetTop + current.offsetHeight;
       if (current.offsetTop < list.scrollTop)
         list.scrollTop = current.offsetTop;
@@ -988,7 +993,8 @@ export function ServiceCommandModal({
           <input
             ref={inputRef}
             role="combobox"
-            aria-expanded="true"
+            aria-autocomplete="list"
+            aria-expanded={items.length > 0}
             aria-controls="service-options"
             aria-activedescendant={
               items[activeIndex] ? `service-option-${activeIndex}` : undefined
@@ -996,7 +1002,7 @@ export function ServiceCommandModal({
             type="search"
             enterKeyHint="search"
             value={query}
-            onChange={(e) => setQuery(e.target.value)}
+            onChange={(e) => updateQuery(e.target.value)}
             placeholder="Search services…"
             aria-label={
               organization
@@ -1010,7 +1016,7 @@ export function ServiceCommandModal({
               className="wl-clear-btn"
               aria-label="Clear search query"
               onClick={() => {
-                setQuery("");
+                updateQuery("");
                 inputRef.current?.focus();
               }}
             >
@@ -1028,13 +1034,16 @@ export function ServiceCommandModal({
           </button>
         </div>
 
+        <span role="status" className="sr-only">
+          {query.trim() && (items.length ? `${items.length} results shown` : "No matching services")}
+        </span>
         <div
           className="wl-cmd-list"
           id="service-options"
-          role="listbox"
+          role={items.length ? "listbox" : "region"}
           aria-label="Search results"
         >
-          <div className="wl-cmd-section-label" aria-live="polite">
+          <div className="wl-cmd-section-label" role="presentation">
             {query.trim()
               ? `${items.length} matching ${items.length === 1 ? "service" : "services"}`
               : "Suggested services"}
