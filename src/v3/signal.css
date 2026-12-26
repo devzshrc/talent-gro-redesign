@@ -1,25 +1,12 @@
 /* ==========================================================================
    TalentGro V3 Unified Design System
    - Single source of truth (zero legacy stylesheet conflicts)
-   - Optical typography (Gellix display + Navbar Geist UI)
+   - Optical typography (Switzer variable)
    - Individuals: HubSpot Orange primary (#ff5c35 / #d43812 AA / #c4320e AA)
    - Organizations: Precision Blue primary (#3074fe / #2462dc AA / #204da5 AA)
    - Full mobile-native platform ergonomics, strict pointer-fine hover gating,
      interruptible compositor transitions, and WCAG AA accessibility.
    ========================================================================== */
-
-@font-face {
-  font-family: Gellix;
-  src: url("./gellix.woff2") format("woff2");
-  font-weight: 100 900;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Navbar Geist";
-  src: url("./geist.woff2") format("woff2");
-  font-weight: 100 900;
-  font-display: swap;
-}
 
 :root {
   /* transitions-dev shared motion tokens */
@@ -65,7 +52,7 @@
   --org-hero-bg: #f8faff;
   --org-chrome: #202735;
 
-  --wl-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, monospace;
+  --wl-mono: var(--site-font);
 }
 
 .sr-only {
@@ -95,18 +82,18 @@ body:has(.tg3[data-signal="true"]) {
   width: 100%;
   background: #ffffff;
   margin: 0;
-  font-family: "Navbar Geist", Geist, Inter, sans-serif;
+  font-family: var(--site-font);
   letter-spacing: -0.012em;
 }
 
 .tg3[data-signal="true"] {
   background: #ffffff;
   color: var(--wl-ink);
-  font-family: "Navbar Geist", Geist, Inter, sans-serif;
+  font-family: var(--site-font);
   font-size: 15px;
   line-height: 1.5;
   letter-spacing: -0.012em;
-  --display: Gellix, sans-serif;
+  --display: var(--site-font);
   --ink: var(--wl-ink);
   --text: var(--wl-ink);
   --text-secondary: var(--wl-ink-soft);
@@ -245,7 +232,7 @@ body:has(.tg3[data-signal="true"]) {
   z-index: 46;
   background: var(--wl-ink);
   color: rgba(255, 255, 255, 0.9);
-  font-family: "Navbar Geist", sans-serif;
+  font-family: var(--site-font);
   font-size: 13px;
   font-weight: 460;
   min-height: 36px;
@@ -329,7 +316,7 @@ body:has(.tg3[data-signal="true"]) {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font: 660 20.5px / 1 Gellix, sans-serif;
+  font: 660 20.5px / 1 var(--site-font);
   letter-spacing: -0.042em;
   color: var(--wl-ink);
   min-height: 40px;
@@ -356,7 +343,7 @@ body:has(.tg3[data-signal="true"]) {
   justify-content: center;
   gap: 6px;
   height: 32px;
-  font: 530 13px / 1 "Navbar Geist", sans-serif;
+  font: 530 13px / 1 var(--site-font);
   letter-spacing: -0.012em;
   border-radius: var(--corner-detail);
   color: #5d5c57;
@@ -727,7 +714,7 @@ body:has(.tg3[data-signal="true"]) {
   cursor: pointer;
   text-align: left;
   white-space: normal;
-  font: 500 13.5px / 1.35 "Navbar Geist", sans-serif;
+  font: 500 13.5px / 1.35 var(--site-font);
   border-radius: var(--corner-control);
   text-decoration: none;
   color: var(--wl-ink);
@@ -893,7 +880,7 @@ body:has(.tg3[data-signal="true"]) {
     0 2px 10px rgba(15, 16, 20, 0.06);
   overflow: hidden;
   color: var(--wl-ink);
-  font-family: "Navbar Geist", sans-serif;
+  font-family: var(--site-font);
 }
 .wl-cmd-input-row {
   display: flex;
@@ -914,7 +901,7 @@ body:has(.tg3[data-signal="true"]) {
   border: 0;
   outline: none;
   background: transparent;
-  font: 460 15px / 1.4 "Navbar Geist", sans-serif;
+  font: 460 15px / 1.4 var(--site-font);
   color: var(--wl-ink);
 }
 .tg3[data-signal="true"] :is(.wl-cmd-input-row, .wl-search-box) input:focus-visible {
@@ -1059,7 +1046,7 @@ body:has(.tg3[data-signal="true"]) {
     0 28px 80px -16px rgba(15, 16, 20, 0.32),
     0 2px 10px rgba(15, 16, 20, 0.06);
   color: var(--wl-ink);
-  font-family: "Navbar Geist", sans-serif;
+  font-family: var(--site-font);
 }
 .wl-quick-head {
   display: flex;
@@ -1089,7 +1076,7 @@ body:has(.tg3[data-signal="true"]) {
   color: var(--wl-muted);
 }
 .tg3[data-signal="true"] .wl-quick-head h2 {
-  font-family: Gellix, sans-serif;
+  font-family: var(--site-font);
   font-size: 24px;
   font-weight: 580;
   line-height: 1.18;
@@ -1177,7 +1164,7 @@ body:has(.tg3[data-signal="true"]) {
   border: 1px solid var(--wl-border);
   background: #ffffff;
   color: var(--wl-ink);
-  font: 440 14px / 1.5 "Navbar Geist", sans-serif;
+  font: 440 14px / 1.5 var(--site-font);
   resize: vertical;
   transition:
     border-color var(--duration-quick) ease,
@@ -1232,7 +1219,7 @@ body:has(.tg3[data-signal="true"]) {
   min-height: 46px;
   padding: 11px 20px;
   border-radius: var(--corner-control);
-  font-family: "Navbar Geist", sans-serif;
+  font-family: var(--site-font);
   font-size: 14.5px;
   font-weight: 550;
   letter-spacing: -0.01em;
@@ -1355,7 +1342,7 @@ body:has(.tg3[data-signal="true"]) {
   margin-inline: auto;
 }
 .wl-hero-copy h1 {
-  font-family: Gellix, sans-serif;
+  font-family: var(--site-font);
   font-size: clamp(34px, 4.7vw, 58px);
   font-weight: 590;
   line-height: 1.05;
@@ -1431,7 +1418,7 @@ body:has(.tg3[data-signal="true"]) {
   flex-wrap: wrap;
 }
 .wl-app-title {
-  font-family: "Navbar Geist", sans-serif;
+  font-family: var(--site-font);
   font-size: 13.5px;
   font-weight: 580;
   color: #ffffff;
@@ -1601,7 +1588,7 @@ body:has(.tg3[data-signal="true"]) {
   background: #fafaf9;
   border-bottom: 1px solid var(--wl-border-soft);
   color: var(--wl-muted);
-  font: 500 12.5px "Navbar Geist", sans-serif;
+  font: 500 12.5px var(--site-font);
   font-variant-numeric: tabular-nums;
 }
 .wl-result-info button {
@@ -1645,7 +1632,7 @@ body:has(.tg3[data-signal="true"]) {
 .wl-table {
   width: 100%;
   border-collapse: collapse;
-  font-family: "Navbar Geist", sans-serif;
+  font-family: var(--site-font);
   font-size: 13.5px;
 }
 .wl-table thead th {
@@ -1668,11 +1655,9 @@ body:has(.tg3[data-signal="true"]) {
 }
 .wl-window-ind .wl-table tbody tr.is-selected {
   background: #fcfaf7;
-  box-shadow: inset 3px 0 0 var(--hs-core);
 }
 .wl-window-org .wl-table tbody tr.is-selected {
   background: #f6f9ff;
-  box-shadow: inset 3px 0 0 var(--org-core);
 }
 @media (hover: hover) and (pointer: fine) {
   .wl-table tbody tr:hover:not(.is-selected) {
@@ -1983,7 +1968,7 @@ body:has(.tg3[data-signal="true"]) {
 .tg3[data-signal="true"] .wl-sec-header h2,
 .tg3[data-signal="true"] .wl-dir-head h2,
 .tg3[data-signal="true"] .wl-faq-intro h2 {
-  font-family: Gellix, sans-serif;
+  font-family: var(--site-font);
   font-size: clamp(28px, 3.5vw, 42px);
   font-weight: 560;
   line-height: 1.09;
@@ -2461,7 +2446,7 @@ body:has(.tg3[data-signal="true"]) {
   white-space: nowrap;
 }
 .wl-service-card h3 {
-  font-family: Gellix, sans-serif;
+  font-family: var(--site-font);
   font-size: 19px;
   font-weight: 590;
   line-height: 1.2;
@@ -2596,7 +2581,7 @@ body:has(.tg3[data-signal="true"]) {
   transform: scale(1.12);
 }
 .wl-assist-head h3 {
-  font-family: Gellix, sans-serif;
+  font-family: var(--site-font);
   font-size: 21px;
   font-weight: 580;
   line-height: 1.2;
@@ -2703,7 +2688,7 @@ body:has(.tg3[data-signal="true"]) {
 }
 .wl-walk-copy h4,
 .wl-compare-result h4 {
-  font-family: Gellix, sans-serif;
+  font-family: var(--site-font);
   font-size: 18.5px;
   font-weight: 580;
   letter-spacing: -0.022em;
@@ -2844,7 +2829,7 @@ body:has(.tg3[data-signal="true"]) {
   margin-bottom: 18px;
 }
 .wl-strip-head h3 {
-  font-family: Gellix, sans-serif;
+  font-family: var(--site-font);
   font-size: 21px;
   font-weight: 560;
   letter-spacing: -0.025em;
@@ -2858,7 +2843,7 @@ body:has(.tg3[data-signal="true"]) {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  font-size: 13.5px;
+  font-size: 14px;
   font-weight: 560;
   color: var(--accent-text);
   text-decoration: none;
@@ -2927,7 +2912,7 @@ body:has(.tg3[data-signal="true"]) {
     transform var(--duration-fast) var(--ease-smooth-out);
 }
 .wl-guide-tile strong {
-  font-family: Gellix, sans-serif;
+  font-family: var(--site-font);
   font-size: 17.5px;
   font-weight: 580;
   line-height: 1.24;
@@ -2994,9 +2979,9 @@ body:has(.tg3[data-signal="true"]) {
 }
 .wl-faq-spot {
   margin-top: 18px;
-  width: 268px;
+  width: 184px;
   max-width: 100%;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 232 / 152;
   border-radius: var(--corner-card);
   overflow: hidden;
   background: #ffffff;
@@ -3035,7 +3020,7 @@ body:has(.tg3[data-signal="true"]) {
   gap: 16px;
   padding: 18px 20px;
   text-align: left;
-  font-family: Gellix, sans-serif;
+  font-family: var(--site-font);
   font-size: 16.5px;
   font-weight: 540;
   line-height: 1.3;
@@ -3122,7 +3107,7 @@ body:has(.tg3[data-signal="true"]) {
   justify-content: center;
 }
 .tg3[data-signal="true"] .wl-closing-copy h2 {
-  font-family: Gellix, sans-serif;
+  font-family: var(--site-font);
   font-size: clamp(30px, 3.8vw, 46px);
   font-weight: 550;
   line-height: 1.08;
@@ -3166,7 +3151,7 @@ body:has(.tg3[data-signal="true"]) {
   align-items: center;
   gap: 8px;
   color: #ffffff;
-  font-family: Gellix, sans-serif;
+  font-family: var(--site-font);
   font-size: 21px;
   font-weight: 620;
   letter-spacing: -0.04em;
@@ -3371,7 +3356,7 @@ body:has(.tg3[data-signal="true"]) {
   max-width: 600px;
 }
 .wl-not-found h1 {
-  font-family: Gellix, sans-serif;
+  font-family: var(--site-font);
   font-size: clamp(32px, 4vw, 48px);
   font-weight: 580;
   letter-spacing: -0.036em;
@@ -3395,7 +3380,7 @@ body:has(.tg3[data-signal="true"]) {
   gap: clamp(24px, 4.5vw, 56px);
 }
 .tg3[data-signal="true"] .directory .localHero h1 {
-  font-family: Gellix, sans-serif;
+  font-family: var(--site-font);
   font-size: clamp(32px, 4.4vw, 52px);
   font-weight: 580;
   line-height: 1.06;
@@ -3441,7 +3426,7 @@ body:has(.tg3[data-signal="true"]) {
   height: auto;
   padding: 10px 18px;
   border-radius: var(--corner-control);
-  font-family: "Navbar Geist", sans-serif;
+  font-family: var(--site-font);
   font-size: 14.5px;
   font-weight: 550;
   background: var(--accent-solid);
@@ -3483,7 +3468,7 @@ body:has(.tg3[data-signal="true"]) {
   color: inherit;
 }
 .tg3[data-signal="true"] .directory h2 {
-  font-family: Gellix, sans-serif;
+  font-family: var(--site-font);
   font-size: clamp(25px, 2.8vw, 36px);
   font-weight: 560;
   line-height: 1.14;
@@ -3492,7 +3477,7 @@ body:has(.tg3[data-signal="true"]) {
   margin: 0 0 18px;
 }
 .tg3[data-signal="true"] .directory h3 {
-  font-family: Gellix, sans-serif;
+  font-family: var(--site-font);
   font-size: clamp(19px, 1.5vw, 22px);
   font-weight: 580;
   letter-spacing: -0.022em;
@@ -3513,12 +3498,12 @@ body:has(.tg3[data-signal="true"]) {
   padding: 20px;
 }
 .tg3[data-signal="true"] .directory .programOutline li strong {
-  font-family: Gellix, sans-serif;
+  font-family: var(--site-font);
   font-size: 17px;
   font-weight: 580;
 }
 .tg3[data-signal="true"] .directory .programOutline li span {
-  font-family: "Navbar Geist", sans-serif;
+  font-family: var(--site-font);
   font-size: 14px;
 }
 #edition .tg3[data-signal="true"] .directory #content .decision {
@@ -3529,7 +3514,7 @@ body:has(.tg3[data-signal="true"]) {
   border-bottom-color: var(--wl-border);
 }
 .tg3[data-signal="true"] .directory .decision button {
-  font-family: "Navbar Geist", sans-serif;
+  font-family: var(--site-font);
   font-size: 14px;
   border-radius: var(--corner-control);
   border-color: var(--wl-border);
@@ -3546,7 +3531,6 @@ body:has(.tg3[data-signal="true"]) {
 .tg3[data-signal="true"] .directory .decisionAdvice {
   border-radius: var(--corner-card);
   border: 1px solid var(--decision-rule);
-  border-left: 3px solid var(--accent-solid);
 }
 .tg3[data-signal="true"] .directory .enquire,
 .tg3[data-signal="true"] .directory .recordGrid > article,
@@ -3604,7 +3588,7 @@ body:has(.tg3[data-signal="true"]) {
 }
 .tg3[data-signal="true"] .directory .answers summary,
 .tg3[data-signal="true"] .directory .subjectList summary {
-  font-family: Gellix, sans-serif;
+  font-family: var(--site-font);
   font-size: 17px;
   font-weight: 540;
   padding: 18px 0;
@@ -3640,7 +3624,7 @@ body:has(.tg3[data-signal="true"]) {
   max-height: calc(100dvh - 112px);
 }
 .tg3[data-signal="true"] .library .docBody h1 {
-  font-family: Gellix, sans-serif;
+  font-family: var(--site-font);
   font-size: clamp(32px, 3.6vw, 48px);
   font-weight: 580;
   line-height: 1.08;
@@ -3648,7 +3632,7 @@ body:has(.tg3[data-signal="true"]) {
   color: var(--wl-ink);
 }
 .tg3[data-signal="true"] .library .docBody h2 {
-  font-family: Gellix, sans-serif;
+  font-family: var(--site-font);
   font-weight: 560;
   letter-spacing: -0.03em;
   scroll-margin-top: 96px;
@@ -4149,10 +4133,6 @@ body:has(.tg3[data-signal="true"]) {
     text-overflow: clip;
     overflow: visible;
   }
-  .wl-cmd-item .wl-pill-tag {
-    font-size: 11px;
-    padding-inline: 7px;
-  }
   .wl-cmd-arrow,
   .wl-cmd-footer > span {
     display: none;
@@ -4323,7 +4303,7 @@ body:has(.tg3[data-signal="true"]) {
 .tg3 footer.wl-closing .wl-footer-cols h2 {
   margin: 0 0 4px;
   color: white;
-  font: 600 16px/1.4 "Navbar Geist", sans-serif;
+  font: 600 16px/1.4 var(--site-font);
   letter-spacing: -.025em;
 }
 .wl-footer-cols a:focus-visible, .wl-footer-logo:focus-visible {

@@ -1,14 +1,16 @@
 .wl-page #stories .wl-quote-card blockquote {
   margin: 0;
   padding-block: var(--landing-panel-pad);
-  font-size: clamp(15px, 1.15vw, 17px);
+  font-size: clamp(16px, 1.25vw, 18px);
+  font-weight: 450;
+  letter-spacing: -.012em;
   line-height: 1.55;
   text-wrap: pretty;
 }
 
 .wl-page #stories .wl-quote-author {
   min-height: 82px;
-  align-items: flex-start;
+  align-items: center;
 }
 
 .wl-page #stories .wl-quote-avatar {
@@ -25,7 +27,7 @@
 }
 
 .wl-page #faq .wl-faq-inner p {
-  max-width: 66ch;
+  max-width: 60ch;
   font-size: 15px;
   line-height: 1.55;
   margin-bottom: 4px;
@@ -34,7 +36,15 @@
 
 .wl-page #faq .wl-faq-trigger {
   min-height: 56px;
-  border-radius: inherit;
+  align-items: flex-start;
+}
+
+.wl-page #faq .wl-faq-trigger svg {
+  margin-top: calc(.7em - 9px);
+}
+
+.wl-page #faq .wl-faq-trigger[aria-expanded="true"] {
+  color: var(--accent-text);
 }
 
 .wl-page #faq .wl-faq-item.is-open .wl-faq-trigger svg {
@@ -47,12 +57,19 @@
 }
 
 @media (max-width: 700px) {
-  .wl-page #stories .wl-strip-head {
+  .wl-page #stories .session-gallery .wl-strip-head {
     flex-direction: column;
     align-items: flex-start;
     gap: 0;
-    margin-bottom: 10px;
+    margin-bottom: var(--heading-link-gap);
   }
+  .wl-page #stories .wl-strip-head:has(+ .reading-list) {
+    flex-wrap: wrap;
+    row-gap: 0;
+    margin-bottom: var(--heading-link-gap);
+  }
+  .wl-page #stories .wl-strip-head:has(+ .reading-list) h3 {flex: none}
+
 }
 
 .wl-page #stories .wl-quote-author > div span {
@@ -71,59 +88,14 @@
 .wl-page #stories .wl-strip-head h3 {
   flex: 1 1 auto;
   min-width: 0;
+  letter-spacing: -.035em;
   font-size: var(--landing-subheading);
   line-height: 1.18;
   text-wrap: balance;
 }
 
-.wl-page #stories .wl-guide-tile strong {
-  font-size: clamp(18px, 1.5vw, 20px);
-  line-height: 1.25;
-  text-wrap: pretty;
-}
-
-.wl-page #stories .wl-guide-tile p {
-  display: block;
-  overflow: visible;
-  font-size: 14px;
-  line-height: 1.55;
-  text-wrap: pretty;
-}
-
-.wl-page #stories .wl-guide-cta {
-  font-size: 14px;
-  margin-top: auto;
-  padding-top: 4px;
-}
-
 .wl-page #faq .wl-faq-trigger span {
   text-wrap: pretty;
-}
-
-/* Align the author divider and guide links across each row, even when
-   adjacent names, program labels or guide titles wrap. */
-@supports (grid-template-rows: subgrid) {
-  @media (min-width: 701px) {
-    .wl-page #stories .wl-quote-card,
-    .wl-page #stories .wl-guide-tile {
-      display: grid;
-      grid-template-rows: subgrid;
-    }
-
-    .wl-page #stories .wl-quote-card {
-      grid-row: span 2;
-      row-gap: 0;
-    }
-
-    .wl-page #stories .wl-guide-tile {
-      grid-row: span 3;
-      row-gap: 10px;
-    }
-
-    .wl-page #stories .wl-guide-cta {
-      justify-self: start;
-    }
-  }
 }
 
 .wl-page #faq .wl-faq-intro > a {
@@ -131,11 +103,18 @@
   min-height: 44px;
 }
 
-.wl-page #faq .wl-faq-item {
-  scroll-margin-top: 132px;
+.wl-page #faq :is(.wl-faq-item, button, a) {
+  scroll-margin-block: 132px 16px;
 }
 
-@media (max-width: 700px) {
-  .wl-page #stories .wl-guide-tile {gap: 8px}
-  .wl-page #faq .wl-faq-trigger {padding: 16px}
+/* Keep author dividers aligned when the quotes have different lengths. */
+@supports (grid-template-rows: subgrid) {
+  @media (min-width: 701px) {
+    .wl-page #stories .wl-quote-card {
+      display: grid;
+      grid-template-rows: subgrid;
+      grid-row: span 2;
+      row-gap: 0;
+    }
+  }
 }

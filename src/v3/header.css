@@ -1,6 +1,22 @@
+/* Keep audience colors local to the header and its service search. */
+.tg3 :is(.landing-notice, .wl-nav-shell, .wl-cmd-box) {
+  --nav-tint: color-mix(in srgb, var(--accent-mark) 9%, white);
+  --nav-line: color-mix(in srgb, var(--accent-mark) 25%, white);
+}
+
+.tg3 .wl-nav-shell {
+  background: white;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  border-bottom-color: #e9ebef;
+}
+
 .tg3 .landing-notice {
   min-height: 44px;
   padding-inline: 48px;
+  background: var(--nav-tint);
+  color: var(--accent-text);
+  font-weight: 540;
 }
 .tg3 .landing-notice button {
   width: 44px;
@@ -8,7 +24,7 @@
   border-radius: var(--corner-control);
 }
 .tg3 .landing-notice :is(a, button):focus-visible {
-  outline: 2px solid white;
+  outline: 2px solid currentColor;
   outline-offset: -2px;
 }
 .tg3 .landing-notice a:focus-visible {
@@ -16,39 +32,106 @@
   border-radius: var(--corner-detail);
 }
 .tg3 .tg-bar :is(a, button):focus-visible {
-  outline: 2px solid #2358bb;
+  outline: 2px solid var(--accent-solid);
   outline-offset: 2px;
 }
-.tg3 #navigation > a[aria-current="page"],
-.tg3 .tg-menu[aria-expanded="true"] {
-  color: #194ba7;
-  background: #edf4ff;
+.tg3 .tg-bar .wl-audience-tabs {
+  background: #f6f7f9;
+  box-shadow: inset 0 0 0 1px #e9ebef;
 }
-.tg3 #navigation > a > svg {
+.tg3 .wl-audience-tabs::before {
+  background: var(--nav-tint);
+  box-shadow: inset 0 0 0 1px var(--nav-line), 0 1px 2px #17233808;
+}
+.tg3 .wl-audience-tabs .t-tab[aria-current],
+.tg3 .wl-audience-tabs .t-tab[aria-current] svg {
+  color: var(--accent-text);
+}
+.tg3 .tg-bar :is(.wl-nav-search, .tg-menu) {
+  color: #485366;
+  background: white;
+  border-color: #dfe3e9;
+}
+.tg3 .wl-nav-search > svg,
+.tg3 .tg-login-panel a > svg,
+.tg3 #navigation .directory-search {
+  color: var(--accent-text);
+}
+.tg3 .wl-nav-search kbd {
+  background: #f6f7f9;
+  color: #596374;
+  border-color: #e5e8ed;
+}
+
+/* Override the original dark login treatment for both audiences. */
+.tg3[data-signal="true"][data-org] .tg-bar .tg-action {
+  background: var(--accent-solid);
+  color: white;
+}
+.tg3[data-signal="true"][data-org] .tg-bar .tg-action:is(.is-open, :active) {
+  background: var(--accent-hover);
+}
+.tg3 #navigation > a:is([aria-current="page"], :active),
+.tg3 #navigation .wl-mega-trigger:is(.is-open, :active),
+.tg3 .tg-bar :is(.wl-nav-search, .tg-menu):active,
+.tg3 .tg-login-panel a:is(:focus-visible, :active),
+.tg3 .tg-bar .tg-menu[aria-expanded="true"] {
+  color: var(--accent-text);
+  background: var(--nav-tint);
+}
+.tg3 #navigation > a:not([aria-current], :hover, :active) > svg {
   color: #687384;
 }
 @media (min-width: 1061px) {
+  .tg3 #navigation {
+    gap: clamp(4px, 1vw - 6px, 12px);
+  }
+  .tg3 #navigation > a,
+  .tg3 #navigation .wl-mega-trigger {
+    height: 38px;
+    font-weight: 530;
+  }
   .tg3 #navigation > a > svg { display: none; }
 }
 @media (max-width: 1320px), (pointer: coarse) {
   .tg3 .wl-nav-search kbd { display: none; }
 }
 @media (max-width: 1060px) {
-  .tg3[data-signal="true"] #navigation > a {
+  .tg3[data-signal="true"] #navigation > a,
+  .tg3[data-signal="true"] #navigation .wl-mega-trigger {
     border-top: none;
     min-height: 48px;
+    font-size: 16px;
   }
   .tg3 #navigation :is(a, button):focus-visible {
     outline-offset: -2px;
   }
-  .tg3 #navigation > a:active { background: #edf4ff; }
+  .tg3 #navigation .directory-tabs button[aria-selected="true"] {
+    border-color: var(--nav-line);
+    background: white;
+    color: var(--accent-text);
+  }
 }
 @media (hover: hover) {
   .tg3 .landing-notice a:hover {
     text-decoration: underline;
     text-underline-offset: 3px;
   }
-  .tg3 .landing-notice button:hover { background: rgb(255 255 255 / 10%); }
+  .tg3 .landing-notice button:hover { background: var(--nav-line); }
+  .tg3 .tg-bar :is(.wl-nav-search, .tg-menu):hover {
+    border-color: var(--nav-line);
+  }
+  .tg3 #navigation > a:hover,
+  .tg3 #navigation .wl-mega-trigger:hover,
+  .tg3 .tg-bar :is(.wl-nav-search, .tg-menu):hover,
+  .tg3 .tg-login-panel a:hover,
+  .tg3 .wl-cmd-box .wl-cmd-esc:hover {
+    color: var(--accent-text);
+    background: var(--nav-tint);
+  }
+  .tg3[data-signal="true"][data-org] .tg-bar .tg-action:hover {
+    background: var(--accent-hover);
+  }
 }
 
 /* Anchor the dropdown below both rows when the audience switch wraps. */
@@ -59,7 +142,6 @@
   scroll-padding: 6px;
 }
 .tg3 .tg-login-panel a:focus-visible {
-  background: #f4f7fc;
   outline-offset: -2px;
 }
 @media (max-width: 680px) {
@@ -69,5 +151,109 @@
     right: 0;
     width: min(100%, 340px);
     max-height: calc(100dvh - 184px - env(safe-area-inset-bottom));
+  }
+}
+
+.tg3 .wl-cmd-box .wl-cmd-input-row:focus-within {
+  border-bottom-color: var(--nav-line);
+  caret-color: var(--accent-solid);
+}
+.tg3 .wl-cmd-box .wl-cmd-item.is-active {
+  background: #f4f5f6;
+}
+/* Focus stays in the combobox while arrow keys move the selection. */
+.tg3 .wl-cmd-box:has(input:focus-visible) .wl-cmd-item[aria-selected="true"] {
+  outline: 2px solid var(--accent-solid);
+  outline-offset: -2px;
+}
+.tg3 .wl-cmd-box:has(input:focus-visible) :is(.wl-cmd-item, .wl-cmd-arrow) {
+  transition: none;
+}
+.tg3 .wl-cmd-box .wl-cmd-item {
+  padding-block: 13px;
+  gap: 14px;
+}
+.wl-cmd-box .wl-cmd-item > svg:first-child {
+  flex: none;
+  color: var(--wl-muted);
+}
+.wl-cmd-box .wl-cmd-item.is-active > svg:first-child { color: var(--accent-text); }
+.wl-cmd-audience {
+  color: var(--wl-muted);
+  font-size: 12px;
+  line-height: 1.4;
+}
+.wl-cmd-box .wl-cmd-section-label {
+  font: 520 13px/1.5 var(--site-font);
+  letter-spacing: 0;
+  text-transform: none;
+  padding-block: 10px;
+}
+@media (max-width: 540px) {
+  .tg3 .wl-cmd-box .wl-cmd-item {
+    display: grid;
+    grid-template-columns: 20px minmax(0, 1fr);
+    gap: 3px 12px;
+  }
+  .wl-cmd-audience { grid-column: 2; }
+  .wl-cmd-item > svg:first-child { margin-top: 2px; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .tg3 .landing-notice button,
+  .tg3 #navigation .directory-tabs button,
+  .tg3 .tg-bar .tg-action {
+    transition:
+      background-color var(--duration-quick) ease-out,
+      border-color var(--duration-quick) ease-out,
+      color var(--duration-quick) ease-out,
+      transform var(--duration-quick) var(--ease-smooth-out);
+  }
+}
+
+.page-index {display:none}
+@media (max-width:1060px) {
+  .tg3 .landing-notice {padding-block:0}
+  .tg3 .landing-notice a {min-height:44px}
+  .tg3 #navigation .page-index {
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    border-top:1px solid var(--wl-border-soft);
+    margin:8px 4px 0;
+    padding:14px 0 0;
+    row-gap:2px;
+  }
+  .tg3 #navigation .page-index strong {
+    grid-column:1/-1;
+    padding-inline:8px;
+    color:var(--wl-muted);
+    font-size:13px;
+    font-weight:580;
+  }
+  .tg3 #navigation .page-index a {
+    display:flex;
+    align-items:center;
+    min-height:44px;
+    padding:6px 8px;
+    border-radius:var(--corner-detail);
+    color:var(--wl-ink);
+    font-size:14px;
+    font-weight:540;
+    line-height:1.35;
+    text-decoration:none;
+  }
+  .tg3 #navigation .page-index a:is(:active,:focus-visible) {
+    color:var(--accent-text);
+    background:var(--nav-tint);
+  }
+}
+
+.menu-symbol {display:grid;place-items:center}
+.menu-symbol svg {grid-area:1/1}
+.tg-menu[aria-expanded=false] .lucide-x,
+.tg-menu[aria-expanded=true] .lucide-menu {opacity:0;transform:scale(.85)}
+@media (prefers-reduced-motion:no-preference) {
+  html:not([data-keyboard]) .menu-symbol svg {
+    transition:opacity var(--duration-quick) ease-out, transform var(--duration-quick) var(--ease-smooth-out);
   }
 }

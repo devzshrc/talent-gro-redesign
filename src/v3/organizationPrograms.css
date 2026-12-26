@@ -16,7 +16,7 @@
 }
 
 .tg3 #our-solutions.program-explorer .wl-service-cards > .wl-service-card:is(:hover, :focus-within) {
-  background: var(--landing-panel-tint);
+  background: transparent;
 }
 
 .program-explorer .wl-service-card:has(h3 a:focus-visible) .program-card-preview {
@@ -25,65 +25,42 @@
 }
 
 .program-card-preview {
+  background: #f8f8f6;
+  border-radius: var(--corner-control);
   display: grid;
   grid-template-rows: 1fr auto;
   padding: clamp(10px, 1vw, 14px);
   min-height: clamp(144px, 13vw, 168px);
 }
 
-.program-card-preview .service-sketch {
-  align-self: center;
-  background: transparent;
-  height: auto;
-}
-
-.program-card-preview .service-sketch svg {
-  width: min(180px, 100%);
-  height: auto;
-}
-
-.org-program-topics {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  align-content: center;
-  flex-wrap: wrap;
-  gap: 5px;
-  list-style: none;
-  padding: 0;
-  margin: 4px 0 0;
-}
-
-.org-program-topics li {
-  background: var(--landing-panel-tint);
-  color: var(--wl-ink);
-  border: 1px solid var(--landing-panel-line);
-  border-radius: var(--corner-detail);
-  padding: 4px 7px;
-  font-size: 12px;
-  line-height: 1.35;
-}
-
 .tg3 #our-solutions.program-explorer .wl-service-card-body {
-  padding: 14px 0 0;
-  gap: 6px;
+  min-width: 0;
+  padding: var(--tile-space) 0 0;
+  gap: 8px;
 }
 
 .tg3 #our-solutions.program-explorer .wl-service-card h3 {
-  font-size: var(--landing-card-title);
+  font: 560 var(--landing-card-title)/1.24 var(--site-font);
+  letter-spacing: -.022em;
   margin: 0;
+}
+
+.tg3 #our-solutions.program-explorer .wl-service-card h3 a {
+  align-items: flex-start;
+}
+
+.tg3 #our-solutions.program-explorer .wl-service-card h3 svg {
+  flex: none;
+  margin-top: calc(.62em - 8.5px);
 }
 
 .tg3 #our-solutions.program-explorer .wl-service-desc {
   margin: 0;
-  font-size: 14px;
+  text-wrap: pretty;
 }
 
 .tg3 #our-solutions.program-explorer .wl-card-primary {
   min-height: 44px;
-  padding-inline: 8px;
-  margin-inline-start: -8px;
-  border-radius: var(--corner-detail);
 }
 
 /* Finish a partial row without leaving a blank slot beside the final card. */
@@ -103,7 +80,7 @@
   .tg3 #our-solutions.program-explorer .wl-service-cards > .wl-service-card:last-child:nth-child(odd) {
     --program-columns: 1;
     display: grid;
-    grid-template-columns: minmax(132px, 36%) 1fr;
+    grid-template-columns: minmax(132px, 36%) minmax(0, 1fr);
     gap: var(--grid-gap);
     align-items: center;
   }
@@ -121,7 +98,7 @@
 
   .tg3 #our-solutions.program-explorer .wl-service-cards > .wl-service-card:only-child {
     display: grid;
-    grid-template-columns: minmax(128px, 28%) 1fr;
+    grid-template-columns: minmax(128px, 28%) minmax(0, 1fr);
     align-items: center;
     gap: var(--grid-gap);
   }
@@ -140,19 +117,7 @@
 @media (min-width: 1160px) {
   .tg3 #our-solutions.program-explorer .wl-service-cards:has(> :is(:nth-child(4), :nth-child(8)):last-child) {
     --program-columns: 4;
-    --landing-panel-pad: 18px;
-    --landing-card-title: 21px;
   }
-}
-
-@media (min-width: 541px) {
-  .org-program-preview {
-    grid-template-rows: 104px auto;
-    align-content: center;
-    min-height: 196px;
-  }
-
-  .org-program-preview .service-sketch svg {max-height: 104px}
 }
 
 @media (max-width: 960px) {
@@ -164,45 +129,35 @@
 @media (max-width: 540px) {
   .tg3 #our-solutions.program-explorer .wl-service-cards {
     --program-columns: 1;
-    gap: 12px;
+    gap: 16px;
   }
 
   .tg3 #our-solutions.program-explorer .wl-service-cards > .wl-service-card {
     display: grid;
-    grid-template-columns: clamp(76px, 24vw, 104px) minmax(0, 1fr);
-    gap: 12px;
+    grid-template-columns: var(--mobile-art) minmax(0, 1fr);
+    gap: var(--tile-space);
   }
 
-  .program-card-preview {
+  .tg3 #our-solutions .program-card-preview {
     grid-template-rows: 1fr;
-    align-self: center;
+    align-self: start;
+    width: 100%;
     aspect-ratio: 1;
     min-height: 0;
     padding: 4px;
   }
 
-  /* The summary already conveys the key details in the compact layout. */
-  .org-program-topics {
-    display: none;
-  }
 
   .tg3 #our-solutions.program-explorer .wl-service-card-body {
-    padding: 1px 0 0;
-    gap: 4px;
+    padding: 0;
+    gap: 6px;
   }
 
   .tg3 #our-solutions.program-explorer .wl-service-card h3 {
-    font-size: 18px;
+    font-size: var(--landing-card-title);
   }
 
   .tg3 #our-solutions.program-explorer .wl-service-card h3 a {
-    display: flex;
-    align-items: flex-start;
-    gap: 5px;
-  }
-
-  .tg3 #our-solutions.program-explorer .wl-service-card h3 svg {
-    flex: none;
-    margin-top: 2px;
+    gap: 8px;
   }
 }

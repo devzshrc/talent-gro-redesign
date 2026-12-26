@@ -1,4 +1,4 @@
-import { useState, type CSSProperties } from "react";
+import { useId, useState, type CSSProperties } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { MorphLabel } from "../MorphLabel";
 import { SiteLink } from "../SiteLink";
@@ -53,34 +53,40 @@ function pinPosition([longitude, latitude]: readonly [number, number]): CSSPrope
 }
 
 export function CollaborationMap() {
+  const groupId = useId();
   const [selection, select] = useState(1);
   const current = locations[selection]!;
 
   return (
-    <section className="collaboration-map" aria-labelledby="collaboration-map-title">
+    <section className="collaboration-map" aria-labelledby={groupId}>
       <div className="collaboration-map-heading">
-        <h3 id="collaboration-map-title">Campus partnerships in Punjab and Haryana</h3>
-        <p>Select a location to see an institutional partnership.</p>
+        <h3 id={groupId}>Campus partnerships in Punjab and Haryana</h3>
+        <p>Select a city to see the partner institution and ceremony photo.</p>
       </div>
       <div className="collaboration-map-layout">
-        <div className="collaboration-map-stage" role="group" aria-label="Collaboration locations">
+        <div className="collaboration-map-stage" role="radiogroup" aria-labelledby={groupId}>
           <img className="collaboration-map-base" src={regionalMap} alt="" loading="lazy" />
-          {locations.map(({ city, point }, index) => (
-            <button
+          {locations.map(({ city, state, point }, index) => (
+            <label
               key={city}
               className="collaboration-pin"
-              type="button"
+              data-city={city}
               style={pinPosition(point)}
-              aria-pressed={index === selection}
-              aria-controls="collaboration-map-detail"
-              onClick={() => select(index)}
             >
+              <input
+                type="radio"
+                name={groupId}
+                aria-label={city + ", " + state}
+                checked={index === selection}
+                aria-controls={groupId + "-detail"}
+                onChange={() => select(index)}
+              />
               <span className="collaboration-pin-dot" aria-hidden="true" />
               <span className="collaboration-pin-label">{city}</span>
-            </button>
+            </label>
           ))}
         </div>
-        <article id="collaboration-map-detail" className="collaboration-map-detail">
+        <article id={groupId + "-detail"} className="collaboration-map-detail">
           <div className="collaboration-map-photos">
             {locations.map((location, index) => location.image && (
               <img
@@ -95,9 +101,13 @@ export function CollaborationMap() {
           </div>
           <div className="collaboration-map-copy">
             <p aria-hidden="true"><MorphLabel phrase>{current.city + ", " + current.state}</MorphLabel></p>
-            <h4>{current.institution}</h4>
+            <h4>
+              {locations.map(({ city, institution }, index) => (
+                <span key={city} aria-hidden={index !== selection}>{institution}</span>
+              ))}
+            </h4>
             <p aria-hidden="true">{current.event}</p>
-            <p className="sr-only" role="status">
+            <p className="sr-only" role="status" aria-atomic="true">
               {current.city + ", " + current.state + ". " + current.institution + ". " + current.event + "."}
             </p>
             <SiteLink className="wl-text-link" href="/gallery?category=MoUs%20%26%20Alliances#content">

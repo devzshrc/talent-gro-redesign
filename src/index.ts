@@ -1,8 +1,13 @@
 import { serve } from "bun";
 import index from "./index.html";
+import alternate from "./alternate.html";
 
 const server = serve({
   routes: {
+    "/v2": alternate,
+    "/v2/": alternate,
+    "/v2/organizations": alternate,
+    "/v2/organizations/": alternate,
     // Serve index.html for all unmatched routes.
     "/*": index,
 

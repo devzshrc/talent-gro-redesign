@@ -1,0 +1,46 @@
+.tg3 #our-solutions.program-explorer .program-card-preview.service-scene {
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  place-items: center;
+  padding: 0;
+  height: clamp(160px, 14vw, 202px);
+
+  overflow: hidden;
+}
+@media (max-width:540px) {
+  .tg3 #our-solutions.program-explorer .program-card-preview.service-scene {height:auto; width:100%}
+}
+.service-atlas-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: clamp(22px, 2.3vw, 34px);
+}
+.tg3 #our-solutions .service-atlas-heading h2 {margin:0}
+.service-atlas-heading em {
+  font: italic 1.08em/1 "Times New Roman", Times, serif;
+  color: var(--accent-text);
+  letter-spacing: -.04em;
+}
+.tg3 #our-solutions .service-atlas-heading .explore-tabs {margin:0}
+@media (max-width: 860px) {
+  .service-atlas-heading {flex-direction: column; align-items:stretch}
+  .tg3 #our-solutions .service-atlas-heading .explore-tabs {width:100%;display:grid;grid-template-columns:1fr 1fr 1.24fr}
+}
+@media (min-width: 1061px) {
+  #our-solutions .explore-goals {
+    display:flex;
+    align-items:center;
+    flex-wrap:wrap;
+    gap: 12px 20px;
+    margin-bottom: 28px;
+  }
+  #our-solutions .goal-heading {display:contents}
+  #our-solutions .goal-heading > span {order: 2; margin-left:auto}
+}
+
+.wl-service-card[data-preview] .service-scene {
+  outline: 2px solid var(--accent-text);
+  outline-offset: 3px;
+}

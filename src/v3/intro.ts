@@ -17,6 +17,8 @@ function crop(img: HTMLImageElement, rect: DOMRect, align: number, focusX = .5, 
 export function revealBrand() {
   const strip = document.querySelector<HTMLElement>(".portrait-strip");
   if (!strip || reduced() || location.hash || scrollY || document.hidden) return;
+  const originals = Array.from(strip.querySelectorAll("img"));
+  if (!originals.length) return;
   try {
     if (sessionStorage.getItem("tg:intro")) return;
     sessionStorage.setItem("tg:intro", "1");
@@ -29,7 +31,6 @@ export function revealBrand() {
   gallery.className = "intro-gallery";
   const mark = document.createElement("div");
   mark.className = "intro-mark";
-  const originals = Array.from(strip.querySelectorAll("img"));
   const images = originals.map(img => img.cloneNode(false) as HTMLImageElement);
   gallery.append(...images);
   overlay.append(gallery, mark);
@@ -39,6 +40,7 @@ export function revealBrand() {
   const controller = new AbortController();
   let captions: Animation | undefined;
   const finish = () => {
+    if (controller.signal.aborted) return;
     captions?.cancel();
     controller.abort();
     strip.style.removeProperty("opacity");
@@ -47,20 +49,34 @@ export function revealBrand() {
   for (const event of ["pointerdown", "keydown", "scroll", "resize", "wheel", "touchstart"]) {
     window.addEventListener(event, finish, { signal: controller.signal, passive: true });
   }
-  const timeout = window.setTimeout(finish, 1800);
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) finish();
+  }, { signal: controller.signal });
+  matchMedia("(prefers-reduced-motion: reduce)").addEventListener("change", event => {
+    if (event.matches) finish();
+  }, { signal: controller.signal });
+  // Skip the intro on a slow load. Once started, allow the full reveal to settle.
+  let timeout = window.setTimeout(finish, 650);
   controller.signal.addEventListener("abort", () => clearTimeout(timeout));
   const ready = [...originals, ...images].map(img => img.decode());
   Promise.all([...ready, document.fonts.ready, new Promise(resolve => setTimeout(resolve, 180))])
     .then(() => {
       if (!overlay.isConnected) return;
+      clearTimeout(timeout);
+      timeout = window.setTimeout(finish, 1250);
       const {width, height} = gallery.getBoundingClientRect();
       const stacked = matchMedia("(max-width:760px)").matches;
       const count = images.length;
       const align = count === 3 ? .24 : .5;
-      const targets = originals.map(img => img.getBoundingClientRect());
+      // Read every destination before changing the gallery layout.
+      const targets = originals.map(img => ({
+        rect: img.getBoundingClientRect(),
+        radius: parseFloat(getComputedStyle(img.parentElement!).borderTopLeftRadius) || 0,
+      }));
+      if (targets.some(({rect}) => !rect.width || !rect.height)) return finish();
       const settle = {delay:400, duration:560, easing:"cubic-bezier(.45,0,.15,1)", fill:"both"} as const;
       const moves = images.map((img, i) => {
-        const target = targets[i]!;
+        const {rect, radius} = targets[i]!;
         const full = stacked
           ? new DOMRect(0, i*height/count, width, height/count)
           : new DOMRect(i*width/count, 0, width/count, height);
@@ -69,7 +85,7 @@ export function revealBrand() {
         return img.animate([
           // Keep the speaker in frame in the narrow government panel.
           crop(img, full, stacked ? .32 : align, i === 3 ? .1 : .5),
-          crop(img, target, align, .5, parseFloat(getComputedStyle(originals[i]!.parentElement!).borderTopLeftRadius)),
+          crop(img, rect, align, .5, radius),
         ], settle);
       });
       // Expand the actual logo silhouette into the full-bleed gallery.

@@ -108,7 +108,6 @@ main .end {
   font-weight: 600;
 }
 .initiativeList button[aria-pressed="true"] {
-  border-left-color: var(--selection-outline);
   background: var(--accent-soft);
 }
 .initiativeList button > svg:last-child {

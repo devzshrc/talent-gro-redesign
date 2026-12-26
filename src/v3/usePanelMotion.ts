@@ -38,6 +38,15 @@ export function usePanelMotion(
     closeReason.current = "external";
 
     const layer = overlay.current;
+    const panel = layer?.firstElementChild;
+    if (source && panel) {
+      const box = panel.getBoundingClientRect();
+      const origin = (start: number, size: number, target: number) =>
+        Math.max(0, Math.min(size, target - start)) + "px";
+      const x = origin(box.left, box.width, source.rect.left + source.rect.width / 2);
+      const y = origin(box.top, box.height, source.rect.top + source.rect.height / 2);
+      layer?.style.setProperty("--tray-origin", x + " " + y);
+    }
     const viewport = window.visualViewport;
     const fitViewport = () => {
       if (!layer || !viewport) return;

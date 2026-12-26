@@ -1,94 +1,113 @@
-.program-examples-grid {
+.guide-scenes {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--grid-gap);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 36px var(--grid-gap);
+  list-style: none;
+  margin: 0 0 clamp(40px, 5vw, 72px);
+  padding: 0;
 }
-
-.program-example-card {
+.scene-art {
   display: grid;
-  grid-template-rows: auto 1fr;
-  gap: var(--grid-gap);
-  min-width: 0;
-}
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  place-items: center;
+  position: relative;
+  height: clamp(160px, 15vw, 212px);
+  border-radius: var(--corner-card);
 
-@media (min-width: 701px) {
-  .program-example-card {
-    grid-row: span 2;
-    grid-template-rows: subgrid;
+}
+.scene-art span {
+  position: absolute;
+  z-index: 1;
+  top: 12px;
+  left: 16px;
+  font: 520 14px/1.3 var(--site-font);
+  font-variant-numeric: tabular-nums;
+  color: var(--accent-text);
+}
+.guide-drawing {
+  display: block;
+  width: 100%;
+  height: 90%;
+  max-width: 290px;
+}
+.scene-copy {
+  margin-top: var(--tile-space);
+}
+.scene-copy h3 {
+  margin: 0;
+  color: var(--wl-ink);
+  font: 560 var(--landing-card-title)/1.24 var(--site-font);
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+.scene-copy p {
+  margin: 8px 0 0;
+  color: var(--wl-muted);
+  font: 430 var(--landing-card-copy)/1.5 var(--site-font);
+  text-wrap: pretty;
+}
+/* Shared tracks keep captions level when one title wraps. */
+@supports (grid-template-rows: subgrid) {
+  @media (min-width: 621px) {
+    .guide-scenes li,
+    .scene-copy {
+      display: grid;
+      grid-template-rows: subgrid;
+      row-gap: 0;
+    }
+    .guide-scenes li { grid-row: span 3; }
+    .scene-copy { grid-row: span 2; }
   }
 }
-
-.program-example-copy h3 {
-  margin: 0 0 8px;
-  font: 600 var(--landing-card-title)/1.2 Gellix, sans-serif;
-  letter-spacing: -.025em;
-}
-
-.program-example-copy p {
-  margin: 0;
-  max-width: 52ch;
-  font-size: 15px;
-  line-height: 1.55;
-  color: var(--wl-muted);
-}
-
-.program-example-preview {
-  display: grid;
-  grid-template-rows: auto 1fr;
-  min-width: 0;
-  font-size: 14px;
-  line-height: 1.45;
-}
-
-.program-example-label {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 10px 12px;
-  font-weight: 650;
-  border-bottom: 1px solid var(--wl-border-soft);
-}
-
-.program-example-label svg {
-  flex: none;
-  color: var(--wl-muted);
-}
-
-.program-example-rows {
-  display: grid;
-  grid-auto-rows: 1fr;
-  margin: 0;
-  padding: 0 12px;
-}
-
-.program-example-rows > div {
-  display: grid;
-  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
-  align-content: center;
-  gap: 10px;
-  padding-block: 8px;
-  overflow-wrap: anywhere;
-}
-
-.program-example-rows > div + div {
-  border-top: 1px solid var(--wl-border-soft);
-}
-
-.program-example-rows dt {
-  font-weight: 550;
-}
-
-.program-example-rows dd {
-  margin: 0;
-  color: var(--wl-muted);
-}
-
-@media (max-width: 700px) {
-  .program-examples-grid {
-    grid-template-columns: minmax(0, 1fr);
+@media (max-width: 999px) {
+  .scene-art {height:clamp(160px, 23vw, 208px)}
+  .guide-scenes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .scene-copy {
+    margin-top: 16px;
   }
 }
+@media (max-width: 800px) {
+  .program-examples .landing-heading:has(> a) {
+    row-gap: 4px;
+    margin-bottom: var(--heading-link-gap);
+  }
+  .program-examples .landing-heading > div {flex-basis: 100%}
+}
+@media (max-width: 620px) {
+  .guide-scenes {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .guide-scenes li {
+    display: grid;
+    grid-template-columns: var(--mobile-art) minmax(0, 1fr);
+    gap: var(--tile-space);
+    align-items: start;
+  }
+  .scene-art {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+    border-radius: 16px;
+  }
+  .scene-art span {
+    top: 7px;
+    left: 10px;
+    font-size: 12px;
+  }
+  .guide-drawing {
+    width: 100%;
+    height: 78%;
+    margin-top: 12px;
+  }
+  .scene-copy {
+    margin: 0;
+  }
 
-@media (max-width: 760px) {
-  .program-example-card {gap: 14px}
+  .scene-copy p {
+    margin-top: 6px;
+    line-height: 1.48;
+  }
 }

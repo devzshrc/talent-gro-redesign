@@ -4,6 +4,7 @@ import { usePanelMotion, type PanelSource } from "./usePanelMotion";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import {
   ArrowRight,
+  ArrowUp,
   ArrowUpRight,
   Check,
   Copy,
@@ -15,7 +16,7 @@ import {
   aboutService,
   enquiryFor,
   homeFor,
-  people,
+  audiences,
   remember,
   type Person,
   type services,
@@ -257,11 +258,6 @@ export function QuickFinishModal({
   );
 }
 
-/**
- * Unified Wavelength Dark Closing CTA + Sweeping Tracks + Clean Footer.
- * Shared across EVERY V3 page (Individuals, Organizations, Detail pages, Docs/Blog)
- * for 100% visual continuity.
- */
 export function WavelengthFooter({
   person,
   home,
@@ -270,137 +266,128 @@ export function WavelengthFooter({
   home: boolean;
 }) {
   const org = "planner" in person;
+  const finder = org ? "/organizations" : "/";
+  const primaryHref =
+    home && !org && person.destination
+      ? aboutService(person, person.destination)
+      : enquiryFor(person);
+  const primaryLabel = home
+    ? org
+      ? person.ask
+      : person.id === "college"
+        ? "View internships"
+        : person.goal
+    : "Send an enquiry";
+  const secondaryLabel = home
+    ? org ? "Review your shortlist" : "Contact us"
+    : org ? "Explore programs" : "Explore services";
 
   return (
     <footer className={`wl-closing ${org ? "wl-org-theme" : "wl-hubspot"}`}>
-      <div className="wl-closing-cta wl-container">
-        <div className={`wl-closing-copy ${home ? "landing-close" : ""}`}>
-          {home ? (
-            org ? (
-              <>
-                <h2>
-                  Ready to plan your{" "}
-                  <span className="wl-blue-on-dark">institutional program</span>
-                  ?
-                </h2>
-                <p className="wl-closing-sub">
-                  Share who it is for and when you want to start.
-                </p>
-                <div className="wl-closing-actions">
-                  <Link className="wl-btn-blue" href={enquiryFor(person)}>
-                    Discuss a program <ArrowRight size={16} aria-hidden="true" />
-                  </Link>
-                  <Link className="wl-btn-charcoal" href="/contact-us#enquiry">
-                    Contact Us
-                  </Link>
-                </div>
-              </>
-            ) : (
-              <>
-                <h2>
+      <div className="wl-closing-band">
+        <div className="wl-closing-cta wl-container">
+          <div className="wl-closing-copy landing-close">
+            <h2>
+              {home ? (
+                <>
                   {person.closingStart}{" "}
-                  <span className="wl-hs-on-dark">{person.highlight}</span>
+                  <span>{person.highlight}</span>
                   {person.closingEnd === "?" ? "?" : " " + person.closingEnd}
-                </h2>
-                <p className="wl-closing-sub">{person.closingCopy}</p>
-                <div className="wl-closing-actions">
-                  <Link
-                    className="wl-btn-primary"
-                    href={
-                      person.destination
-                        ? aboutService(person, person.destination)
-                        : enquiryFor(person)
-                    }
-                  >
-                    {person.goal} <ArrowRight size={16} aria-hidden="true" />
-                  </Link>
-                  <Link className="wl-btn-charcoal" href="/contact-us#enquiry">
-                    Contact Us
-                  </Link>
-                </div>
-              </>
-            )
-          ) : (
-            <>
-              <h2>
-                Need help picking the right{" "}
-                <span className={org ? "wl-blue-on-dark" : "wl-hs-on-dark"}>
-                  TalentGro program
-                </span>
-                ?
-              </h2>
-              <p className="wl-closing-sub">
-                Share your stage or group size and our team will suggest the
-                right program.
-              </p>
-              <div className="wl-closing-actions">
-                <Link
-                  className={org ? "wl-btn-blue" : "wl-btn-primary"}
-                  href={enquiryFor(person)}
-                >
-                  Talk to TalentGro <ArrowRight size={16} aria-hidden="true" />
-                </Link>
-                <Link
-                  className="wl-btn-charcoal"
-                  href={org ? "/organizations" : "/"}
-                >
-                  Back to finder
-                </Link>
-              </div>
-            </>
-          )}
+                </>
+              ) : (
+                <>
+                  Need help choosing a <span>TalentGro program</span>?
+                </>
+              )}
+            </h2>
+            <p className="wl-closing-sub">
+              {home
+                ? person.closingCopy
+                : org
+                  ? "Tell us about your group and what you want them to learn. We’ll suggest a program."
+                  : "Tell us where you are in your studies or career. We’ll help you compare your options."}
+            </p>
+            <div className="wl-closing-actions">
+              <Link
+                className={org ? "wl-btn-blue" : "wl-btn-primary"}
+                href={primaryHref}
+              >
+                {primaryLabel} <ArrowRight size={16} aria-hidden="true" />
+              </Link>
+              <Link
+                className="wl-btn-outline"
+                href={!home ? finder : org ? "#program-shortlist" : "/contact-us#enquiry"}
+              >
+                {secondaryLabel}
+              </Link>
+            </div>
+          </div>
         </div>
       </div>
 
-      <div className="wl-footer-divider wl-container" aria-hidden="true" />
-
       <div className="wl-footer-body wl-container">
         <div className="wl-footer-brand">
-          <Link className="wl-footer-logo" href={org ? "/organizations" : "/"}>
+          <Link className="wl-footer-logo" href={finder}>
             <BrandMark />
             <span>TalentGro</span>
           </Link>
           <p className="wl-footer-copy">
             Career guidance, assessments and practical skills training across India.
           </p>
-          <div className="wl-footer-creds">
-            <span className="wl-cred-chip">PARAKH-NCERT Certified</span>
-            <span className="wl-cred-chip">PHDCCI Campus to Corporate</span>
-          </div>
+          <address className="footer-contact" aria-label="Contact TalentGro">
+            <a href="mailto:contact@talentgroglobal.com">
+              <Mail size={17} aria-hidden="true" />contact@talentgroglobal.com
+            </a>
+            <a href="tel:+919888877722">
+              <Phone size={17} aria-hidden="true" />+91 98888 77722
+            </a>
+          </address>
+          <p className="footer-credentials">PARAKH-NCERT Certified · PHDCCI Campus to Corporate</p>
         </div>
 
         <div role="navigation" className="wl-footer-cols" aria-label="Footer">
-          {org ? (
-            <div>
-              <h2>Programs</h2>
-              <Link href={homeFor(people[3])}>Schools</Link>
-              <Link href={homeFor(people[4])}>Colleges &amp; Universities</Link>
-              <Link href={homeFor(people[5])}>Employers</Link>
-              <Link href={homeFor(people[6])}>Government</Link>
-              <Link href="/">For Individuals</Link>
-              <Link href="/collaborations">Collaborations</Link>
-            </div>
-          ) : (
-            <div>
-              <h2>Explore</h2>
-              <Link href={homeFor(people[0])}>School Students</Link>
-              <Link href={homeFor(people[1])}>College Students</Link>
-              <Link href={homeFor(people[2])}>Working Professionals</Link>
-              <Link href="/organizations">For Organizations</Link>
-              <Link href="/courses">Courses</Link>
-              <Link href="/blog">Guides &amp; Resources</Link>
-            </div>
-          )}
+          <div>
+            <h2>{org ? "For organizations" : "For individuals"}</h2>
+            {audiences(org).map((audience) => (
+              <Link
+                key={audience.id}
+                href={homeFor(audience)}
+                aria-current={home && person.id === audience.id ? "page" : undefined}
+              >
+                {audience.nav}
+              </Link>
+            ))}
+            {!org && <Link href="/courses">Courses</Link>}
+            <Link href="/blog">Guides &amp; resources</Link>
+            <Link className="wl-footer-switch" href={org ? "/" : "/organizations"}>
+              {org ? "For individuals" : "For organizations"}
+              <ArrowRight size={14} aria-hidden="true" />
+            </Link>
+          </div>
           <div>
             <h2>TalentGro</h2>
-            <Link href="/pricing">Pricing</Link>
-            <Link href="/reviews">Reviews</Link>
             <Link href="/about-us">About us</Link>
-            <Link href="/privacy-policy">Privacy Policy</Link>
-            <Link href="/terms-and-conditions">Terms &amp; Conditions</Link>
-            <Link href="/refund-policy">Refund Policy</Link>
+            <Link href="/collaborations">Collaborations</Link>
+            <Link href="/gallery">Gallery</Link>
+            <Link href="/reviews">Reviews</Link>
+            <Link href="/pricing">Pricing</Link>
+            <Link href="/contact-us#enquiry">Send an enquiry</Link>
           </div>
         </div>
+      </div>
+      <div className="wl-footer-base wl-container">
+        <span>© {new Date().getFullYear()} TalentGro</span>
+        <div className="wl-footer-policies" role="navigation" aria-label="Policies">
+          <Link href="/privacy-policy">Privacy policy</Link>
+          <Link href="/terms-and-conditions">Terms &amp; conditions</Link>
+          <Link href="/refund-policy">Refund policy</Link>
+        </div>
+        <button type="button" onClick={event => {
+          document.querySelector<HTMLElement>(".tg-brand-home")?.focus({preventScroll: true});
+          window.scrollTo({ top: 0, behavior: event.detail === 0 || window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
+        }}>
+          Back to top <ArrowUp size={15} aria-hidden="true" />
+        </button>
       </div>
     </footer>
   );

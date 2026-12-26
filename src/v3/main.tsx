@@ -21,7 +21,6 @@ import { WavelengthOrgPage } from "./Organization";
 import { WavelengthIndividualsPage } from "./Individuals";
 import { NavServiceMenu, ServiceCommandModal } from "./ServiceFinder";
 import { flushSync } from "react-dom";
-import { reduced, revealBrand } from "./intro";
 import { AudienceTabs } from "./AudienceTabs";
 import {
   QuickFinishModal,
@@ -38,6 +37,10 @@ import "./organizationPrograms.css";
 import "./landingSurfaces.css";
 import "./header.css";
 import "./desktop.css";
+import "./explorerFinish.css";
+import "./storyFinish.css";
+import "./closing.css";
+import "./editorial.css";
 import { serviceName } from "./serviceName";
 
 import { art } from "./Guide";
@@ -235,8 +238,10 @@ function Edition() {
         target &&
         (target.tagName === "INPUT" ||
           target.tagName === "TEXTAREA" ||
+          target.tagName === "SELECT" ||
           target.isContentEditable);
-      if (quickTarget || cmdOpen || e.defaultPrevented || e.isComposing || e.altKey) return;
+      if (typing || quickTarget || cmdOpen || e.defaultPrevented || e.isComposing || e.altKey) return;
+      if (document.querySelector("dialog:modal")) return;
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
         e.preventDefault();
         const searchBtn =
@@ -247,7 +252,7 @@ function Edition() {
         toggle(false);
         setCmdInstant(true);
         setCmdOpen(true);
-      } else if (!typing && e.key === "/" && !e.metaKey && !e.ctrlKey) {
+      } else if (e.key === "/" && !e.metaKey && !e.ctrlKey) {
         e.preventDefault();
         const searchBtn =
           document.querySelector<HTMLElement>(".wl-nav-search");
@@ -262,17 +267,6 @@ function Edition() {
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [cmdOpen, quickTarget]);
-
-  useLayoutEffect(() => {
-    if (home) return revealBrand();
-  }, [home]);
-
-  // The audience pages remount. Keep the clouds on the same timeline.
-  useLayoutEffect(() => {
-    if (!home || reduced()) return;
-    const clouds = document.querySelector<HTMLElement>(".sky-clouds");
-    clouds?.style.setProperty("--sky-offset", `-${performance.now()}ms`);
-  }, [home, org]);
 
   function openSearchFromPointer() {
     // A search inside the compact directory closes its own trigger.
@@ -290,32 +284,44 @@ function Edition() {
   }
 
   function selectAudience(next: Person) {
+    // Preserve the original selection before changing the saved preference.
+    const previous = new URL(location.href);
+    if (!previous.searchParams.has("audience")) {
+      previous.searchParams.set("audience", person.id);
+      history.replaceState(history.state, "", previous);
+    }
     remember(next);
     history.pushState(null, "", siteBase() + homeFor(next));
     refresh();
   }
 
   function handleModeSwitch() {
+    const motion = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const previous = document.querySelector(".prompt-anchor")?.getBoundingClientRect();
     toggle(false);
     setServicesOpen(false);
     setLoginOpen(false);
     window.scrollTo({ top: 0, behavior: "instant" });
-    const old = document.querySelector(".portrait-strip");
-    if (reduced() || document.documentElement.dataset.keyboard || !old) return refresh();
-    const previous = old.cloneNode(true) as HTMLElement;
-    previous.removeAttribute("id");
-    previous.querySelector(".switch-out")?.remove();
-    previous.inert = true;
-    previous.classList.add("switch-out");
-    flushSync(refresh);
-    const next = document.querySelector(".portrait-strip");
-    if (!next) return;
-    next.append(previous);
-    const fade = previous.animate([{opacity:1},{opacity:0}], {
-      duration:180, easing:"cubic-bezier(.23,1,.32,1)", fill:"forwards",
+    // The two pages mount separate heroes. Match the shared words across
+    // the commit without freezing the page or delaying a second switch.
+    flushSync(() => refresh());
+    if (!motion || !previous || previous.top < 0 || previous.top > innerHeight) return;
+    const hero = document.querySelector(".pathway-hero");
+    const anchor = hero?.querySelector(".prompt-anchor");
+    if (!hero || !anchor) return;
+    const next = anchor.getBoundingClientRect();
+    const timing = {duration: 250, easing: "cubic-bezier(.22,1,.36,1)"};
+    anchor.parentElement?.animate([
+      { transform: `translate(${previous.left - next.left}px, ${previous.top - next.top}px)` },
+      { transform: "none" },
+    ], timing);
+    const shift = org ? -8 : 8;
+    hero.querySelectorAll(org ? "h1, .prompt-detail, .pathway-photos" : "h1, .prompt-detail").forEach(element => {
+      element.animate([
+        { opacity: 0, translate: shift + "px 0" },
+        { opacity: 1, translate: "0 0" },
+      ], timing);
     });
-    fade.onfinish = () => previous.remove();
-    document.querySelector(".wl-hero-copy")?.animate([{opacity:.4},{opacity:1}], {duration:180,easing:"cubic-bezier(.23,1,.32,1)"});
   }
 
   const service = entry && searchable(person).find(item => item.href === entry.path);
@@ -342,7 +348,7 @@ function Edition() {
       {(home || detail) && showNotice && (
         <div className="landing-notice">
           <Link href="/collaborations">
-            <span>Workshops in 1,000+ schools · </span>Meet our partners <ArrowRight size={14} aria-hidden="true" />
+            Workshops in 1,000+ schools<span> · Meet our partners</span> <ArrowRight size={14} aria-hidden="true" />
           </Link>
           <button type="button" aria-label="Dismiss announcement" onClick={event => {
             setShowNotice(false);
@@ -409,11 +415,23 @@ function Edition() {
                 <ChevronRight size={16} aria-hidden="true" />
               </Link>
             ))}
+            {home && (
+              <div className="page-index" role="group" aria-label="On this page">
+                <strong>On this page</strong>
+                <a href="#our-solutions">{org ? "Programs" : "Services"}</a>
+                <a href="#comparison">Compare options</a>
+                {org && <a href="#program-shortlist">Shortlist</a>}
+                <a href="#stories">Stories</a>
+                <a href="#sessions">Sessions</a>
+                <a href="#guides">Guides</a>
+                <a href="#faq">FAQs</a>
+              </div>
+            )}
           </div>
           <button
             type="button"
             className="wl-nav-search"
-            aria-label="Search all TalentGro services"
+            aria-label={org ? "Search organization programs" : "Search individual services"}
             aria-keyshortcuts="Control+k Meta+k /"
             aria-haspopup="dialog"
             onClick={openSearchFromPointer}
@@ -448,11 +466,10 @@ function Edition() {
               else setServicesOpen(false);
             }}
           >
-            {menu ? (
-              <X size={20} aria-hidden="true" />
-            ) : (
-              <Menu size={20} aria-hidden="true" />
-            )}
+            <span className="menu-symbol" aria-hidden="true">
+              <Menu size={20} />
+              <X size={20} />
+            </span>
           </button>
         </div>
       </div>

@@ -13,7 +13,20 @@
   cursor: zoom-in;
 }
 
+@supports (grid-template-rows: subgrid) {
+  .session-photos button {
+    grid-row: span 4;
+    grid-template-rows: subgrid;
+    row-gap: 0;
+  }
+  .session-caption {
+    grid-row: span 3;
+    grid-template-rows: subgrid;
+  }
+}
+
 .session-image {
+  position: relative;
   display: block;
   overflow: hidden;
   aspect-ratio: 16 / 10;
@@ -30,15 +43,16 @@
 
 .session-caption {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr);
   align-content: start;
-  gap: 4px 10px;
+  row-gap: 4px;
   padding: 12px 0 0;
+  text-wrap: pretty;
 }
 
 .session-caption strong, .session-controls strong {
   display: block;
-  font: 600 clamp(17px, 1.5vw, 20px)/1.25 Gellix, sans-serif;
+  font: 600 clamp(18px, 1.55vw, 21px)/1.25 var(--site-font);
   letter-spacing: -.025em;
 }
 
@@ -48,30 +62,62 @@
   line-height: 1.45;
 }
 
-.session-caption svg {
-  grid-area: 1 / 2;
-  margin-top: 3px;
-  color: var(--accent-text);
+.session-image svg {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  box-sizing: content-box;
+  padding: 8px;
+  border-radius: 50%;
+  background: rgb(12 16 22 / 72%);
+  color: white;
+}
+
+.session-photos button:is(:focus-visible, :active) .session-image svg {
+  background: var(--accent-text);
+}
+
+.session-photos button:focus-visible strong {color: var(--accent-text)}
+
+@media (hover: hover) and (pointer: fine) {
+  .session-photos button:hover .session-image svg {background: var(--accent-text)}
+  .session-photos button:hover strong {color: var(--accent-text)}
+  .session-viewer button:hover {
+    background: color-mix(in srgb, var(--accent-text) 8%, white);
+    color: var(--accent-text);
+  }
 }
 
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .session-image img {transition: transform 260ms cubic-bezier(.23,1,.32,1)}
+  .session-image img {transition: transform var(--duration-medium) var(--ease-smooth-out)}
+  .session-caption strong, .session-image svg {
+    transition: color var(--duration-quick) ease, background-color var(--duration-quick) ease;
+  }
   .session-photos button:hover img {transform: scale(1.025)}
 }
 
 .session-pages {display: none}
 
 @media (max-width: 700px) {
-  .session-photos {
+  .wl-page #stories :is(.session-photos, .wl-quote-grid) {
+    position: relative;
     grid-template-columns: none;
+    gap: 12px;
     grid-auto-flow: column;
-    grid-auto-columns: 100%;
+    grid-auto-columns: calc(100% - 32px);
     overflow-x: auto;
     overscroll-behavior-x: contain;
     scroll-snap-type: x mandatory;
     scrollbar-width: none;
   }
-  .session-photos button {scroll-snap-align: start}
+  :is(.session-photos, .wl-quote-grid) > * {scroll-snap-align: center}
+  .wl-page #stories .wl-quote-card blockquote {display: grid; align-content: center; font-size: 16px; padding-block: 22px}
+  .wl-page #stories .wl-quote-author {align-items: center; padding-block: 14px; min-height: 72px}
+  .wl-page #stories .session-pages + .wl-campus-strip,
+  .wl-page #stories .session-pages + .collaboration-map,
+  .wl-page #stories .session-gallery + .wl-campus-strip {
+    margin-top: max(30px, var(--group-space) - 20px);
+  }
   .wl-page #stories .session-photos button:focus-visible {outline-offset: -3px}
   .session-pages {display: flex; justify-content: center}
   .session-pages button {
@@ -87,15 +133,21 @@
     width: 20px;
     height: 4px;
     border-radius: 4px;
-    background: var(--wl-border);
+    background: color-mix(in srgb, var(--wl-muted) 70%, white);
   }
-  .session-pages button[aria-current]::after {background: var(--accent-text)}
+  .session-pages button[aria-current]::after {
+    background: var(--accent-text);
+    transform: scaleX(1.45);
+  }
+  .session-pages button:active::after {background: var(--accent-text)}
 }
 
 @media (max-width: 700px) and (prefers-reduced-motion: no-preference) {
-  .session-photos {scroll-behavior: smooth}
-  .session-pages button::after {transition: transform 160ms ease-out, background-color 160ms}
-  .session-pages button[aria-current]::after {transform: scaleX(1.45)}
+  :is(.session-photos, .wl-quote-grid) {scroll-behavior: smooth}
+  .session-pages button::after {
+    transition: transform var(--duration-quick) var(--ease-smooth-out), background-color var(--duration-quick) ease;
+  }
+  .session-pages:has(:focus-visible) button::after {transition: none}
 }
 
 html:has(.session-viewer[open]) {overflow: hidden}
@@ -115,7 +167,18 @@ html:has(.session-viewer[open]) {overflow: hidden}
 .session-viewer::backdrop {background: rgb(12 16 22 / 78%)}
 .session-content {position: relative; overflow: hidden}
 @media (prefers-reduced-motion: no-preference) {
-  .session-content > img {transition: translate 180ms cubic-bezier(.23, 1, .32, 1)}
+  .session-content > img {transition: translate var(--duration-fast) var(--ease-smooth-out)}
+}
+
+@media (min-width: 701px) and (prefers-reduced-motion: no-preference) {
+  html:not([data-keyboard]) .session-viewer[open] {
+    transition: opacity var(--duration-fast) ease-out, transform var(--duration-fast) var(--ease-smooth-out);
+    @starting-style {opacity: 0; transform: scale(.985)}
+  }
+  html:not([data-keyboard]) .session-viewer[open]::backdrop {
+    transition: opacity var(--duration-fast) ease-out;
+    @starting-style {opacity: 0}
+  }
 }
 .session-content > img {
   display: block;
@@ -123,7 +186,10 @@ html:has(.session-viewer[open]) {overflow: hidden}
   height: min(66dvh, 64vw, 680px, calc(100dvh - 124px));
   touch-action: pan-y pinch-zoom;
   object-fit: contain;
-  background: #151617;
+  background-color: var(--landing-panel-tint);
+  background-position: center;
+  background-size: contain;
+  background-repeat: no-repeat;
 }
 .session-viewer button {
   display: grid;
@@ -137,13 +203,43 @@ html:has(.session-viewer[open]) {overflow: hidden}
   border-radius: 50%;
   color: var(--wl-ink);
 }
-.session-viewer button:hover {background: var(--landing-panel-tint)}
+.session-viewer button:focus-visible {
+  outline: 2px solid var(--accent-text);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 5px white;
+}
 .session-close {position: absolute; z-index: 1; top: 12px; right: 12px}
 .session-controls {display: flex; align-items: center; gap: 8px; padding: 16px}
 .session-controls div {margin-right: auto}
-.session-controls span {display: block; margin-top: 4px}
+.session-controls div > span {display: block; margin-top: 4px; text-wrap: pretty}
+.session-count {margin-right: 6px; white-space: nowrap; font-variant-numeric: tabular-nums}
 @media (max-width: 480px) {
-  .session-controls {padding: 12px; gap: 6px}
+  .session-controls {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    padding: 14px 16px 12px;
+    gap: 10px 8px;
+  }
+  .session-controls div {grid-column: 1 / -1}
+  .session-count {align-self: center}
   .session-controls strong {font-size: 16px}
   .session-controls span {font-size: 13px}
+}
+
+.session-caption .session-note {
+  grid-column: 1 / -1;
+  margin-top: 4px;
+  max-width: 46ch;
+  font-size: 15px;
+  line-height: 1.55;
+}
+.session-caption .session-place {
+  color: var(--accent-text);
+  font-weight: 500;
+  text-wrap: balance;
+}
+
+@media (max-width: 700px) {
+  .session-caption .session-place {font-size: 13px}
+  .session-caption .session-note {font-size: 14px; line-height: 1.5}
 }

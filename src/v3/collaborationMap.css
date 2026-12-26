@@ -4,7 +4,7 @@
 
 .collaboration-map-heading h3 {
   margin: 0;
-  font: 560 var(--landing-subheading)/1.15 Gellix, sans-serif;
+  font: 560 var(--landing-subheading)/1.15 var(--site-font);
   letter-spacing: -.035em;
   text-wrap: balance;
 }
@@ -24,6 +24,7 @@
 }
 
 .collaboration-map-stage {
+  container-type: inline-size;
   isolation: isolate;
   position: relative;
   aspect-ratio: 1.18;
@@ -41,26 +42,43 @@
 
 .collaboration-pin {
   position: absolute;
-  display: grid;
-  place-items: center;
-  width: 44px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: max-content;
   height: 44px;
-  translate: -50% -50%;
-  border-radius: var(--corner-pill);
+  translate: -8px -50%;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.collaboration-pin input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+
+.collaboration-pin[data-city="Mohali"] {
+  flex-direction: row-reverse;
+  translate: calc(-100% + 8px) -50%;
 }
 
 .collaboration-pin-dot {
   width: 16px;
   height: 16px;
   border: 3px solid #fff;
-  border-radius: inherit;
+  border-radius: var(--corner-pill);
   background: #395d96;
   box-shadow: 0 0 0 1px #395d96;
 }
 
 .collaboration-pin-label {
-  position: absolute;
-  left: calc(50% + 14px);
+  color: #234986;
+  font-family: var(--site-font);
   padding: 4px 8px;
   border: 1px solid #d4dfee;
   border-radius: var(--corner-detail);
@@ -71,27 +89,67 @@
   white-space: nowrap;
 }
 
-.collaboration-pin:nth-of-type(2) .collaboration-pin-label {
-  left: auto;
-  right: calc(50% + 14px);
-}
-
-.collaboration-pin[aria-pressed="true"] {
-  z-index: 1;
-}
-
-.collaboration-pin[aria-pressed="true"] .collaboration-pin-label {
+.collaboration-pin input:checked ~ .collaboration-pin-label {
   background: #234986;
   border-color: #234986;
   color: white;
 }
 
-.collaboration-pin[aria-pressed="true"] .collaboration-pin-dot {
+.collaboration-pin input:checked + .collaboration-pin-dot {
   transform: scale(1.28);
 }
 
-.collaboration-pin:hover .collaboration-pin-label {
-  border-color: #395d96;
+.collaboration-pin input:focus-visible ~ .collaboration-pin-label {
+  outline: 2px solid #234986;
+  outline-offset: 3px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .collaboration-pin:hover input:not(:checked) ~ .collaboration-pin-label {
+    background: #edf4ff;
+    border-color: #395d96;
+  }
+}
+
+@media (forced-colors: active) {
+  .collaboration-pin input:checked ~ .collaboration-pin-label {
+    border: 3px double Highlight;
+  }
+}
+
+/* Separate the two closest hit areas while keeping the dots on the map. */
+@container (max-width: 450px) {
+  .collaboration-pin[data-city="Mohali"] {
+    translate: calc(-100% + 8px) calc(-50% - 10px);
+  }
+
+  .collaboration-pin[data-city="Ambala"] {
+    translate: -8px calc(-50% + 10px);
+  }
+
+  .collaboration-pin[data-city="Phagwara"] {
+    translate: -8px calc(-50% - 10px);
+  }
+
+  .collaboration-pin:is([data-city="Phagwara"], [data-city="Mohali"]) .collaboration-pin-dot {
+    translate: 0 10px;
+  }
+
+  .collaboration-pin[data-city="Ambala"] .collaboration-pin-dot {
+    translate: 0 -10px;
+  }
+}
+
+/* Give the eastern labels room inside narrow screens and zoomed layouts. */
+@container (max-width: 280px) {
+  .collaboration-pin-label {
+    padding-inline: 5px;
+  }
+
+  .collaboration-pin[data-city="Panipat"] {
+    flex-direction: row-reverse;
+    translate: calc(-100% + 8px) -50%;
+  }
 }
 
 .collaboration-map-detail {
@@ -122,18 +180,25 @@
   padding: var(--landing-panel-pad);
 }
 
+/* Reserve the tallest title at the current width so selection keeps the map still. */
 .collaboration-map-copy h4 {
+  display: grid;
   margin: 6px 0;
-  font: 600 var(--landing-card-title)/1.2 Gellix, sans-serif;
+  font: 600 var(--landing-card-title)/1.2 var(--site-font);
   letter-spacing: -.025em;
   text-wrap: balance;
 }
 
-.collaboration-map-copy h4 + p {margin-top: 0}
-.collaboration-pin:focus-visible {outline: none; z-index: 2}
-.collaboration-pin:focus-visible .collaboration-pin-label {
-  outline: 2px solid #234986;
-  outline-offset: 3px;
+.collaboration-map-copy h4 span {
+  grid-area: 1 / 1;
+}
+
+.collaboration-map-copy h4 span[aria-hidden="true"] {
+  visibility: hidden;
+}
+
+.collaboration-map-copy h4 + p {
+  margin-top: 0;
 }
 
 .collaboration-map-copy a {
@@ -142,6 +207,14 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  .collaboration-pin-label {
+    transition: transform var(--duration-quick) var(--ease-smooth-out);
+  }
+
+  .collaboration-pin:active .collaboration-pin-label {
+    transform: scale(.97);
+  }
+
   .collaboration-pin-dot {
     transition: transform var(--duration-quick) var(--ease-smooth-out);
   }
@@ -151,7 +224,11 @@
   }
 }
 
-@media (max-width: 700px) {
+.collaboration-map-layout:has(input:focus-visible) :is(.collaboration-pin-dot, .collaboration-map-photos img) {
+  transition: none;
+}
+
+@media (max-width: 760px) {
   .collaboration-map-layout {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -160,21 +237,5 @@
 @media (max-width: 540px) {
   .collaboration-map-layout {
     gap: 10px;
-  }
-
-  .collaboration-pin {
-    display: flex;
-    gap: 6px;
-    width: max-content;
-    translate: -8px -50%;
-  }
-
-  .collaboration-pin-label {
-    position: static;
-  }
-
-  .collaboration-pin:nth-of-type(2) {
-    flex-direction: row-reverse;
-    translate: calc(-100% + 8px) -50%;
   }
 }

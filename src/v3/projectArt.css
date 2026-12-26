@@ -1,0 +1,77 @@
+@media (prefers-reduced-motion: no-preference) {
+  .in-view [data-drawing="desk"] .pj-pointer,
+  .in-view [data-drawing="format"] .pj-pin,
+  .in-view [data-drawing="review"] :is(.pj-line, .pj-pencil),
+  .in-view [data-drawing="award"] .pj-seal {
+    animation: var(--pj-action) 560ms cubic-bezier(0.22, 0.72, 0.28, 1)
+      var(--delay, 0ms) backwards;
+  }
+  .pj-pointer,
+  .pj-seal {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  .pj-pointer {
+    --pj-action: pj-click;
+  }
+  .pj-pin {
+    --pj-action: pj-locate;
+  }
+  .pj-line {
+    --pj-action: pj-draw;
+    stroke-dasharray: 1;
+  }
+  .pj-pencil {
+    --pj-action: pj-underline;
+  }
+  .pj-seal {
+    --pj-action: pj-stamp;
+  }
+}
+@keyframes pj-click {
+  from {
+    transform: translate(16px, 10px);
+  }
+  55%,
+  100% {
+    transform: none;
+  }
+  73% {
+    transform: scale(0.88);
+  }
+}
+@keyframes pj-locate {
+  from {
+    transform: translateY(-13px);
+    opacity: 0;
+  }
+  65% {
+    transform: translateY(2px);
+  }
+}
+@keyframes pj-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes pj-underline {
+  from {
+    transform: translate(-64px, 7px);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes pj-stamp {
+  from {
+    opacity: 0;
+    transform: scale(1.22) rotate(10deg);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(0.94);
+  }
+}

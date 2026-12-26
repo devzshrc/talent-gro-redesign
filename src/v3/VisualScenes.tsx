@@ -1,3 +1,4 @@
+import { AnswerArt } from "./StudioArt";
 import type { Person } from "../discovery";
 import { ServiceIllustration, sceneFor } from "../SolutionScenes";
 import { categoryForService, type CategoryId } from "./categories";
@@ -11,7 +12,7 @@ import orgProgressArt from "./art/org-progress.webp";
 import orgFacultyArt from "./art/org-faculty.webp";
 import orgCampusArt from "./art/org-campus.webp";
 import orgTeamsArt from "./art/org-teams.webp";
-import faqGuideArt from "./art/faq-guide.webp";
+
 
 const categoryArt: Record<CategoryId, string> = {
   discover: indDiscoverArt,
@@ -100,15 +101,7 @@ export function FaqSpotIllustration({
       className={`wl-faq-spot ${organization ? "is-org" : "is-ind"}`}
       aria-hidden="true"
     >
-      <img
-        src={faqGuideArt}
-        alt=""
-        width={960}
-        height={540}
-        className="wl-faq-spot-img"
-        loading="lazy"
-        decoding="async"
-      />
+      <AnswerArt />
     </div>
   );
 }

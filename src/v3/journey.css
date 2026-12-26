@@ -1,466 +1,362 @@
-.wl-journey,
 #our-solutions,
 #stories,
 #faq {
   scroll-margin-top: 118px;
 }
-.journey-proof {
-  position: relative;
-  z-index: 2;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 8px 0;
-  padding: 20px 0 24px;
-  font-family: "Navbar Geist", sans-serif;
-  font-size: 13.5px;
-  font-weight: 520;
-  color: var(--wl-muted);
+
+/* A single audience picker for both landing pages. */
+.tg3 .wl-page .wl-hero.pathway-hero {overflow: visible; z-index: 1}
+.tg3 .wl-page .pathway-hero .wl-hero-frame {
+  padding-top: clamp(56px, min(7vw, 10svh), 108px);
+}
+.tg3 .wl-page .pathway-hero .wl-hero-stage {
+  padding: 0;
   text-align: center;
 }
-.journey-proof span {
-  display: inline-flex;
-  align-items: center;
+.pathway-hero #pathway-heading {
+  margin: 0;
+  font: 530 clamp(54px, 5.55vw, 80px)/1.06 var(--site-font);
+  letter-spacing: -.041em;
+  color: var(--wl-ink);
+  text-wrap: balance;
 }
-.journey-proof span + span::before {
-  content: "";
-  width: 3px;
-  height: 3px;
-  border-radius: 50%;
-  background: rgba(30, 30, 28, 0.28);
-  margin-inline: 18px;
-  flex: none;
+.pathway-hero h1 em {
+  color: var(--accent-text);
+  font-family: "Times New Roman", Times, serif;
+  font-size: 1.08em;
+  font-weight: 400;
+  letter-spacing: -.045em;
+  white-space: nowrap;
 }
-
-@media (max-width: 960px) {
-  .journey-proof {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px 16px;
-    padding: 18px 8px 24px;
-    font-size: 13px;
-    line-height: 1.35;
-  }
-  .journey-proof span {
-    justify-content: center;
-  }
-  .journey-proof span + span::before {
-    display: none;
-  }
+.pathway-hero #pathway-prompt {
+  margin: clamp(16px, 1.5vw, 22px) auto 0;
+  color: var(--wl-muted);
+  font: 420 clamp(17px, 1.4vw, 20px)/1.5 var(--site-font);
+  letter-spacing: -.012em;
+  text-wrap: balance;
 }
-@media (max-width: 680px) {
-  .wl-journey,
-  #our-solutions,
-  #stories,
-  #faq {
-    scroll-margin-top: 128px;
-  }
-  .journey-proof {
-    padding: 16px 4px 20px;
-    font-size: 12.5px;
-  }
+.pathway-photos {
+  --photo-height: clamp(144px, 13vw, 186px);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(16px, 1.8vw, 28px);
+  padding-block: clamp(42px, min(4.6vw, 7svh), 76px) 18px;
+  scroll-margin-top: 132px;
 }
-
-.tg3 .wl-journey {
-  --paint: #df481f;
-  --frame: #fff8ec;
+.wl-org-theme .pathway-photos {grid-template-columns: repeat(4, minmax(0, 1fr))}
+.pathway-photos .portrait-link {
+  display: grid;
+  grid-template-rows: 1fr auto auto;
   position: relative;
   isolation: isolate;
-  border-radius: var(--corner-panel);
-  overflow: hidden;
-  background: linear-gradient(#c8e4f3, #fff3db 40%);
-  width: 100%;
-  aspect-ratio: 16/10;
-  container-type: inline-size;
-  box-shadow:
-    0 1px 2px #25364516,
-    0 16px 38px -22px #26374950;
-}
-.tg3 .wl-journey[data-org="true"] {
-  --paint: #315ec8;
-  --frame: #f6f9ff;
-  background: linear-gradient(#b5d3fb, #ebf5ff 42%);
-}
-.office-sky {
-  position: absolute;
-  inset: 0 0 auto;
-  width: 100%;
-  height: 34%;
-  z-index: -1;
-}
-.office-sign {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  width: fit-content;
-  position: absolute;
-  bottom: 66%;
-  left: 50%;
-  transform: translateX(-50%);
-  height: 46px;
-  padding-inline: 22px;
-  background: var(--frame);
-  border-radius: var(--corner-control) var(--corner-control) 0 0;
-  color: #242a34;
-  font:
-    700 22px/1 "Navbar Geist",
-    sans-serif;
-  letter-spacing: -0.05em;
-}
-.office-sign svg {
-  color: var(--paint);
-}
-.office-floor {
-  position: absolute;
-  inset: 34% 4% 17%;
-  display: grid;
-  grid-template-rows: minmax(0, 1fr);
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  background: var(--frame);
-  padding: 14px 12px 0;
-  gap: 10px;
-}
-.office-floor::before {
-  content: "";
-  position: absolute;
-  inset: -3px -1.5% auto;
-  background: var(--frame);
-  height: 12px;
-  box-shadow: 0 5px 0 #27354c20;
-  border-radius: var(--corner-detail);
-}
-[data-org="true"] > .office-floor {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-}
-.tg3 .office-door {
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  color: #242d3b;
-  text-decoration: none;
-  background: #fff;
   min-width: 0;
-  overflow: hidden;
+  min-height: var(--photo-height);
+  border-radius: clamp(20px, 2vw, 30px);
+  padding: clamp(16px, 1.55vw, 24px);
+  color: white;
+  text-align: left;
+  text-decoration: none;
 }
-.office-room {
-  width: 100%;
-  height: 0;
-  flex: 1;
-  overflow: visible;
-}
-.office-door span {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 9px;
-  flex: 0 0 max(64px, 6cqw);
-  background: white;
-  z-index: 1;
-  padding: 8px;
-  text-align: center;
-  text-wrap: balance;
-  font:
-    570 clamp(14px, 1.4vw, 17px)/1.25 "Navbar Geist",
-    sans-serif;
-  letter-spacing: -0.025em;
-}
-.office-door span svg {
-  flex: none;
-  color: var(--paint);
-}
-.office-door:focus-visible span {
-  color: var(--paint);
-}
-@media (hover: hover) and (pointer: fine) {
-  .office-door:hover span {
-    color: var(--paint);
-  }
-  .office-door:hover span svg {
-    transform: translate(2px, -2px);
-  }
-}
-
-.office-garden {
+.portrait-photo {
   position: absolute;
-  bottom: 0;
-  left: 0;
-  width: 100%;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  background: #282523;
   z-index: -1;
 }
-.office-prev,
-.office-next {
-  display: none;
+.pathway-photos img, .portrait-photo::after {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--crop, 50% 48%);
+  z-index: -1;
 }
-@media (max-width: 960px) {
-  .office-floor {
-    gap: 5px;
-    padding: 10px 6px 0;
-  }
-  .office-door span {
-    gap: 4px;
-    font-size: 13px;
-    padding: 5px;
-  }
-  .office-sign {
-    font-size: 18px;
-    height: 38px;
+.pathway-photos [data-audience="school"] {--crop: 56% 39%}
+.pathway-photos [data-audience="college"] {--crop: 48% 62%}
+.pathway-photos [data-audience="schools"] {--crop: 54% 70%}
+.pathway-photos [data-audience="campus"] {--crop: 53% 32%}
+.pathway-photos [data-audience="employer"] {--crop: 48% 28%}
+.pathway-photos [data-audience="government"] {--crop: 52% 30%}
+.portrait-photo::after {
+  content: "";
+  background: linear-gradient(180deg, rgba(14,12,10,.04), rgba(14,12,10,.48) 36%, rgba(14,12,10,.78) 80%, rgba(14,12,10,.91));
+}
+.pathway-name {
+  grid-row: 2;
+  align-self: end;
+  font: 550 clamp(21px, 1.8vw, 27px)/1.14 var(--site-font);
+  letter-spacing: -.026em;
+  text-wrap: balance;
+}
+.pathway-detail {
+  grid-row: 3;
+  margin-top: 6px;
+  font: 440 clamp(14px, 1.1vw, 16px)/1.42 var(--site-font);
+  text-wrap: pretty;
+}
+.tg3 .wl-page:has(.pathway-hero) .wl-trusted {padding-top: var(--section-space)}
+.tg3 .pathway-photos .portrait-link:focus-visible {
+  outline: 3px solid var(--accent-text);
+  outline-offset: 5px;
+}
+/* Share caption baselines only within a row, including when a label wraps. */
+@supports (grid-template-rows: subgrid) {
+  @media (min-width:600px) {
+    .pathway-photos {
+      box-sizing: content-box;
+      min-height: var(--photo-height);
+      grid-auto-rows: 1fr auto auto;
+      row-gap: 0;
+    }
+    .pathway-photos .portrait-link {
+      grid-row: span 3;
+      grid-template-rows: subgrid;
+      row-gap: 0;
+    }
   }
 }
-@media (max-width: 680px) {
-  .tg3 .wl-journey {
+@media (max-width:1000px) {
+  .wl-org-theme .pathway-photos {grid-template-columns: repeat(2,minmax(0,1fr)); --photo-height: 306px; row-gap: 18px}
+  .wl-org-theme .pathway-photos .portrait-link {min-height: 144px}
+  .pathway-hero h1 em {display: block}
+  .pathway-hero #pathway-prompt {max-width: 43ch}
+}
+@media (max-width:760px) {
+  .tg3 .wl-page .pathway-hero .wl-hero-frame {padding-top: clamp(26px, 4svh, 42px)}
+  .pathway-hero #pathway-heading {font-size: clamp(36px, 10.6vw, 54px)}
+  .pathway-hero #pathway-prompt {font-size: 16px; margin-top: 14px; max-width: 36ch}
+}
+@media (min-width:600px) and (max-width:760px) {
+  .pathway-photos {padding-block:32px 0;gap:14px}
+  .pathway-photos .portrait-link {padding:14px}
+  .pathway-name {font-size:19px}
+  .pathway-detail {font-size:14px}
+}
+@media (max-width:599px) {
+  .wl-page .pathway-photos {min-height: 0; grid-template-columns: 1fr; gap: clamp(10px, 1.3svh, 14px); padding: 24px 0 0; grid-auto-rows: 1fr}
+  .wl-page .pathway-photos .portrait-link {
+    display: flex;
+    flex-direction: column;
+    min-height: clamp(96px, max(23vw, 12svh), 128px);
+    justify-content: center;
+    padding: 10px 39% 10px clamp(16px, 5vw, 30px);
     border-radius: var(--corner-card);
   }
-  .office-sign,
-  .office-garden,
-  .office-sky,
-  .office-floor::before {
-    display: none;
+  .pathway-photos img {width: 68%; left: auto}
+  .portrait-photo::after {
+    background: linear-gradient(90deg, #282523 32%, rgba(40,37,35,.93) 43%, rgba(40,37,35,.65) 60%, transparent 88%);
   }
-  .tg3 .office-floor {
-    inset: 0;
-    display: flex;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    scrollbar-width: none;
-    gap: 0;
-    padding: 0;
-    overscroll-behavior-inline: contain;
+  .pathway-name {align-self: start; font-size: clamp(19px, 5.3vw, 25px)}
+  .pathway-detail {font-size: 14px; margin-top: 4px}
+}
+@media (max-width:360px) {
+  .pathway-hero #pathway-prompt {font-size: 15px}
+  .pathway-detail {font-size: 13px}
+}
+@media (min-width:520px) and (max-width:599px) {
+  .pathway-detail {font-size: 15px}
+}
+@media (prefers-reduced-motion:reduce) and (hover:hover) and (pointer:fine) {
+  .portrait-link:hover .portrait-photo {box-shadow: 0 6px 18px rgb(40 28 16 / .18)}
+}
+/* Reveal more of the photo without moving the caption or adjacent links. */
+@media (min-width:761px) and (prefers-reduced-motion:no-preference) {
+  .pathway-photos {
+    --expanded-frame: clamp(-44px, max(-3vw, -4.5svh), -26px) -5px -16px;
+    --expanded-shadow: 0 12px 26px rgb(40 28 16 / .16);
   }
-  .tg3 .office-door {
-    flex: 0 0 100%;
-    scroll-snap-align: center;
-    scroll-snap-stop: always;
+  @media (max-width:1000px) {
+    .wl-org-theme .pathway-photos {--expanded-frame: -7px -5px}
   }
-  .office-door span {
-    flex-basis: 46px;
-    gap: 6px;
-    font-size: 14px;
+  .portrait-photo {
+    transition: translate var(--duration-fast) var(--ease-smooth-out),
+      inset var(--duration-fast) var(--ease-smooth-out),
+      box-shadow var(--duration-fast) var(--ease-smooth-out);
   }
-  .tg3 .office-door:focus-visible {
-    outline-offset: -4px;
+  .tg3 .pathway-photos .portrait-link:focus-visible {outline: none}
+  .portrait-link:focus-visible .portrait-photo {
+    transform: none;
+    inset: var(--expanded-frame);
+    box-shadow: var(--expanded-shadow);
+    outline: 3px solid var(--accent-text);
+    outline-offset: 4px;
   }
-  .office-prev,
-  .office-next {
-    position: absolute;
-    bottom: 1px;
-    z-index: 3;
-    display: grid;
-    place-items: center;
-    width: 44px;
-    height: 44px;
-    background: white;
-    color: var(--wl-ink);
-    cursor: pointer;
-  }
-  .office-prev {
-    left: 0;
-  }
-  .office-next {
-    right: 0;
-  }
-  .tg3 .wl-journey button:focus-visible {
-    outline-offset: -4px;
+  @media (hover:hover) and (pointer:fine) {
+    .pathway-photos:not(:has(:focus-visible)) .portrait-link:hover .portrait-photo {
+      transform: none;
+      inset: var(--expanded-frame);
+      box-shadow: var(--expanded-shadow);
+    }
   }
 }
-@media (max-width: 360px) {
-  .office-door span {
-    font-size: 12.5px;
-  }
+
+/* Keep the actual letter in the headline for selection and assistive tech. */
+.sun-word {
+  display: inline-block;
+  position: relative;
+  margin-left: .105em;
 }
-@media (max-width: 680px) and (prefers-reduced-motion: no-preference) {
-  .office-floor {
-    scroll-behavior: smooth;
-  }
+.sun-word::first-letter {
+  letter-spacing: .01em;
+  color: transparent;
+}
+.sun-word svg {
+  position: absolute;
+  width: .49em;
+  height: auto;
+  left: 0;
+  bottom: .18em;
+  overflow: visible;
+  transform: rotate(-10deg);
+}
+@media (forced-colors: active) {
+  .sun-word::first-letter {color: inherit; letter-spacing: inherit}
+  .sun-word svg {display: none}
 }
 @media (prefers-reduced-motion: no-preference) {
-  .office-door span,
-  .office-door span svg {
-    transition:
-      color 0.18s,
-      transform 0.18s;
-  }
-  .office-head {
-    transform-origin: 0 7px;
-    animation: office-nod 4s ease-in-out 1;
-  }
-  .office-write,
-  .office-point {
-    transform-origin: 0 24px;
-    animation: office-gesture 1.6s ease-in-out 2;
-  }
-  .office-write {
-    animation-name: office-note;
-  }
-  .office-bubbles {
-    animation: office-rise 1.9s ease-out 2;
-  }
-  .office-atom {
-    transform-origin: 58px 33px;
-    animation: office-orbit 4s linear 1;
-  }
-  .office-bar {
+  .sun-eye {
+    transform-origin: center;
     transform-box: fill-box;
-    transform-origin: bottom;
-    animation: office-grow 0.65s ease-out;
+    animation: sunshine-wink 460ms 700ms ease-in-out;
   }
-  .office-door:nth-child(even) :is(.office-head, .office-point, .office-write) {
-    animation-delay: 0.55s;
+  .sun-word svg {
+    transform: rotate(calc(-10deg + var(--look-x, 0) * 12deg));
+    transition: transform var(--duration-fast) var(--ease-smooth-out);
   }
-  .office-door:is(:focus-visible, :hover) .office-head {
-    animation-name: office-look;
-    animation-duration: 1s;
+  .sun-face {
+    transform: translate(calc(var(--look-x, 0) * 3px), calc(var(--look-y, 0) * 2.5px));
+    transition: transform 150ms var(--ease-smooth-out);
   }
-  @keyframes office-nod {
-    30%,
-    55% {
-      transform: rotate(8deg);
-    }
+}
+@keyframes sunshine-wink {
+  35%, 60% {transform: rotate(90deg)}
+}
+
+.prompt-anchor {display: inline-block}
+
+/* Move only the neighbouring frames. The links and text stay anchored. */
+@media (min-width:761px) and (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+  .pathway-photos {--nudge: 4px}
+  @media (max-width:1000px) {
+    .wl-org-theme .pathway-photos {--nudge: 0px}
   }
-  @keyframes office-look {
-    50% {
-      transform: rotate(-9deg);
-    }
+  .pathway-photos:not(:has(:focus-visible)) .portrait-link:has(+ .portrait-link:hover) .portrait-photo {translate: calc(-1 * var(--nudge))}
+  .pathway-photos:not(:has(:focus-visible)) .portrait-link:hover + .portrait-link .portrait-photo {translate: var(--nudge)}
+}
+@media (pointer:coarse) and (prefers-reduced-motion:no-preference) {
+  .wl-hubspot .portrait-photo img {transition: transform var(--duration-fast) var(--ease-smooth-out)}
+  .wl-hubspot .portrait-link:active .portrait-photo img {transform: scale(1.07); transition-duration: 100ms}
+}
+
+/* The compass occupies the lowercase o, keeping the word selectable. */
+.compass-word {position: relative; display: inline-block}
+.compass-letter {
+  color: transparent;
+  margin-inline: .045em .035em;
+}
+.compass-word svg {
+  position: absolute;
+  width: .48em;
+  height: .48em;
+  left: .45em;
+  bottom: .18em;
+  color: var(--accent-text);
+}
+.compass-bearing, .compass-needle {transform-origin: 24px 24px}
+.compass-bearing {transform: rotate(40deg)}
+@media (prefers-reduced-motion:no-preference) {
+  .compass-bearing {
+    transform: rotate(calc(40deg + var(--look-x, 0) * 30deg + var(--look-y, 0) * 18deg));
+    transition: transform 320ms var(--ease-smooth-out);
   }
-  @keyframes office-gesture {
-    50% {
-      transform: rotate(-17deg);
-    }
-  }
-  @keyframes office-note {
-    30%,
-    70% {
-      transform: rotate(-5deg);
-    }
-  }
-  @keyframes office-rise {
-    from {
-      opacity: 0;
-      transform: translateY(8px);
-    }
-    40% {
-      opacity: 1;
-    }
-    to {
-      opacity: 0;
-      transform: translateY(-12px);
-    }
-  }
-  @keyframes office-orbit {
-    50% {
-      transform: translateX(-56px);
-    }
-  }
-  @keyframes office-grow {
-    from {
-      transform: scaleY(0.35);
-    }
+  .compass-needle {animation: compass-settle 760ms 120ms ease-in-out both}
+}
+@keyframes compass-settle {
+  from {transform: rotate(-58deg)}
+  55% {transform: rotate(10deg)}
+  80% {transform: rotate(-4deg)}
+  to {transform: rotate(0)}
+}
+@media (forced-colors: active) {
+  .compass-letter {color: inherit; margin: 0}
+  .compass-word svg {display: none}
+}
+
+/* Keep the horizon tied to the copy, independent of the number of cards. */
+.pathway-hero .wl-hero-stage {position: relative; isolation: isolate}
+@media (min-width:1001px) {
+  .pathway-hero h1 em {margin-left: .08em}
+  .wl-org-theme .pathway-hero h1 em {margin-left: .15em}
+}
+.hero-horizon {
+  position: absolute;
+  bottom: clamp(-175px, -11.5vw, -126px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(100vw, 1760px);
+  height: clamp(265px, 25vw, 420px);
+  z-index: -1;
+  pointer-events: none;
+  mask-image: linear-gradient(transparent, black 9% 70%, transparent);
+}
+.hero-horizon > :is(svg, canvas) {
+  position: absolute;
+  left: 0;
+  height: 100%;
+  width: 55%;
+  /* Let the two sides meet beneath the prompt, leaving a clear reading area. */
+  mask-image: linear-gradient(to right, black 81%, transparent),
+    linear-gradient(to right, black 10%, transparent 34%),
+    linear-gradient(transparent 58%, black 73%);
+  mask-composite: intersect, add;
+}
+.hero-horizon .east {left: auto; right: 0; transform: scaleX(-1)}
+@media (max-width:760px) {
+  .hero-horizon {bottom:clamp(-104px, -16vw, -76px); height:clamp(192px, 38vw, 240px)}
+  .hero-horizon > :is(svg, canvas) {
+    width: max(244px, 55%);
+    mask-image:linear-gradient(to right, black 44vw, transparent 55vw),
+      linear-gradient(to right, black, transparent 16vw),
+      linear-gradient(transparent 62%, black 76%);
   }
 }
 
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .office-door:hover .office-point {
-    animation: office-show 1.2s ease-in-out;
-  }
-  .office-door:hover .office-write {
-    animation: office-sketch 1.2s ease-in-out;
-  }
-  @keyframes office-show {
-    50% {
-      transform: rotate(-12deg);
-    }
-  }
-  @keyframes office-sketch {
-    25%,
-    75% {
-      transform: rotate(-6deg);
-    }
-  }
+@media (min-width:1760px) {
+  .hero-horizon {mask-image:linear-gradient(transparent,black 9% 70%, transparent), linear-gradient(to right,transparent,black 12% 88%,transparent); mask-composite:intersect}
 }
 
-@media (min-width:681px) {
-  .wl-journey::before {
-    content: "";
-    position:absolute;
-    inset:33.8% 0 24%;
-    z-index:-2;
-    background:linear-gradient(#397668 0 30%, #649b87 30% 74%, #b9d5a9 74%);
+@media (prefers-reduced-motion:no-preference) {
+  .hero-horizon .far-hill {animation: hill-drift 12s ease-in-out infinite alternate}
+  .hero-horizon .east .far-hill {animation-delay: -7s}
+  .hero-horizon .tree {animation: tree-breeze 5s ease-in-out infinite}
+  .hero-horizon .swallows {animation: swallow-glide 9s ease-in-out infinite alternate}
+  .hero-horizon .swallows path {
+    transform-box: fill-box;
+    transform-origin: bottom center;
+    animation: wing-beat 1.9s ease-in-out infinite;
   }
+  .hero-horizon .swallows path:nth-child(2) {animation-delay: -.7s}
+  .hero-horizon .swallows path:last-child {animation-delay: -1.2s}
+  .hero-horizon[data-running=false] :is(.tree, .far-hill, .swallows, .swallows path) {animation-play-state: paused}
 }
-
-.portrait-strip {
-  position: relative;
-  margin: auto;
-  width:100%;
-  scroll-margin-top: 100px;
-  border-radius: var(--corner-panel);
-
+@keyframes hill-drift {
+  from {transform: translate(-16px, 2px)}
+  to {transform: translate(16px, -3px)}
 }
-.portrait-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.4vw,18px)}
-[data-org=true] > .portrait-grid {grid-template-columns:repeat(4,minmax(0,1fr))}
-.portrait-grid .portrait-link {min-width:0;text-align:left;color:#192235;text-decoration:none;padding-bottom:22px}
-.portrait-grid .portrait-link {
-  border:1px solid var(--wl-border);
-  border-radius:var(--corner-card);
-  background:white;
-  overflow:hidden;
+@keyframes tree-breeze {
+  0%, 100% {transform: rotate(-4deg)}
+  38% {transform: rotate(6deg)}
+  68% {transform: rotate(-1deg)}
+  82% {transform: rotate(2deg)}
 }
-.portrait {
-  overflow:hidden;
-  height:min(31vw,348px);
-  margin:8px;
-  border-radius:var(--corner-control);
+@keyframes swallow-glide {
+  from {transform: translate(-14px, 4px)}
+  to {transform: translate(32px, -12px)}
 }
-.portrait img {width:100%;height:100%;object-fit:cover;display:block}
-[data-org=false] > .portrait-grid img {object-position: center 24%}
-.portrait-link span {display:flex;justify-content:space-between;align-items:center;margin:18px 16px 6px;font-size:17px;font-weight:650;letter-spacing:-.035em;line-height:1.2}
-.portrait-link svg {flex:none;color:#225ac8}
-.portrait-link small {display:block;margin:0 16px;color:#535c6b;font-size:14px;line-height:1.45}
-.portrait-link:focus-visible {background:#f2f7ff;color:#1954c7}
-@media (hover:hover) and (pointer:fine) {
-  .portrait-link:hover {background:#f2f7ff;color:#1954c7}
-}
-.portrait-link:focus-visible {outline:3px solid var(--accent-text);outline-offset:2px}
-.portrait-grid .portrait-link:focus-visible {
-  border-color:color-mix(in srgb,var(--accent-text) 36%,var(--wl-border));
-}
-.portrait-grid .portrait-link:focus-visible svg {color:var(--accent-text)}
-@media (hover:hover) and (pointer:fine) {
-  .portrait-grid .portrait-link:hover {
-    border-color:color-mix(in srgb,var(--accent-text) 36%,var(--wl-border));
-  }
-  .portrait-grid .portrait-link:hover svg {color:var(--accent-text)}
-}
-@media (prefers-reduced-motion:no-preference) and (hover:hover) and (pointer:fine) {
-  .portrait-grid .portrait-link {transition:background-color 180ms,border-color 180ms,color 180ms}
-  .portrait-link svg {transition:transform 180ms ease-out,color 180ms}
-  .portrait-link img {transition:transform 260ms cubic-bezier(.23,1,.32,1)}
-  .portrait-link:hover svg {transform:translate(2px,-2px)}
-  .portrait-link:hover img {transform:scale(1.025)}
-}
-@media(min-width:761px){
-  .portrait-link small {min-height:2.9em}
-  .portrait-link span {min-height:1.2em;margin:20px 20px 8px}
-  .portrait-link small {margin-inline:20px}
-}
-@media(min-width:761px) and (max-width:1050px){
-  .portrait-link span {min-height:2.4em;margin:10px 14px 2px;align-items:flex-start}
-  .portrait-link small {margin-inline:14px}
-  .portrait-link span {font-size:16px}
-}
-@media(max-width:760px){
-  .portrait-strip > .portrait-grid {display:grid;grid-template-columns:1fr;grid-auto-rows:1fr;min-height:clamp(348px,96vw,408px)}
-  .portrait-grid .portrait-link {display:grid;grid-template-columns:32% 1fr;min-height:106px;padding:0}
-  .portrait-grid .portrait {grid-row:1/3;height:auto;position:relative}
-  .portrait-grid img {position:absolute;inset:0}
-  .portrait-grid .portrait-link span {align-self:end;font-size:16px;margin:8px 12px 4px}
-  .portrait-grid .portrait-link small {margin:0 12px 8px;font-size:13px}
-}
-.tg3 .wl-hero-actions .wl-text-link {
-  display:inline-flex;
-  justify-content:center;
-  align-items:center;
-  gap:8px;
-  padding-inline:12px;
-  align-self:center;
+@keyframes wing-beat {
+  0%, 42%, 78%, 100% {transform: scaleY(1)}
+  56%, 88% {transform: scaleY(.35)}
 }

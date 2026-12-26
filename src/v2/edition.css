@@ -624,7 +624,7 @@ body:has(#edition) {
   color: var(--fg);
 }
 .m-tasklist button[aria-pressed="true"] {
-  box-shadow: inset 3px 0 var(--accent-mark);
+  font-weight: 600;
 }
 .m-tasklist button[aria-pressed="true"] span {
   color: var(--accent-text);

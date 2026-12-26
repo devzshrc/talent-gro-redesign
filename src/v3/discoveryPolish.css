@@ -21,18 +21,6 @@
 .tg3 #our-solutions .wl-service-card:has(h3 a:focus-visible) .program-card-preview {
   outline: none;
 }
-.program-explorer .wl-service-card-body .wl-card-primary {
-  margin-top: auto;
-}
-.program-example-preview[data-format="finding"] .program-example-rows > div {
-  grid-template-columns: minmax(0, 1fr);
-  gap: 4px;
-  padding-block: 14px;
-}
-.program-examples .program-example-rows {
-  grid-auto-rows: auto;
-}
-.program-examples .program-example-copy p,
 .program-explorer .wl-service-desc {
   text-wrap: pretty;
 }
@@ -64,11 +52,5 @@
   }
   .program-explorer:not(.org-programs) .explore-tabs {
     grid-template-columns: 1fr 1fr minmax(min-content, 1.18fr);
-  }
-}
-@media (max-width: 380px) {
-  .program-examples .program-example-rows > div {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 2px;
   }
 }

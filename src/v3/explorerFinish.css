@@ -1,0 +1,204 @@
+/* Inherit the audience palette for the controls. */
+.tg3 #our-solutions.program-explorer {
+  --explorer-wash: color-mix(in srgb, var(--accent-mark) 9%, white);
+  --explorer-line: color-mix(in srgb, var(--accent-solid) 30%, white);
+}
+
+#our-solutions .explore-tabs {
+  background: var(--explorer-wash);
+}
+
+#our-solutions .explore-marker {
+  pointer-events: none;
+  box-shadow: inset 0 0 0 1px var(--explorer-line),
+    0 2px 4px color-mix(in srgb, var(--accent-text) 12%, transparent);
+}
+
+#our-solutions .explore-tabs button[aria-selected="true"] {
+  color: var(--accent-text);
+  font-weight: 650;
+}
+
+#our-solutions .explore-goal-options button[aria-pressed="true"] {
+  color: white;
+  background: var(--accent-solid);
+  border-color: var(--accent-solid);
+}
+
+.tg3 #our-solutions.program-explorer .wl-card-primary {
+  margin-inline-start: -6px;
+  padding-inline: 6px;
+  gap: 7px;
+  color: var(--accent-text);
+  background: transparent;
+  border-radius: var(--corner-control);
+}
+
+/* The chat icon stays beside its label while navigation arrows move. */
+#our-solutions .wl-card-primary svg {
+  flex: none;
+  transform: none;
+}
+
+#our-solutions .wl-card-primary:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.tg3 #our-solutions.program-explorer .wl-service-cards > .wl-service-card:focus-within {
+  border-color: var(--explorer-line);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  #our-solutions .explore-tabs button:not([aria-selected="true"]):hover,
+  #our-solutions .explore-goal-options button[aria-pressed="false"]:hover {
+    color: var(--accent-text);
+    background: color-mix(in srgb, var(--accent-mark) 5%, white);
+    border-color: var(--explorer-line);
+  }
+
+  .tg3 #our-solutions.program-explorer .wl-service-cards > .wl-service-card:has(h3 a:hover) {
+    border-color: var(--explorer-line);
+    box-shadow: 0 6px 18px color-mix(in srgb, var(--accent-text) 8%, transparent);
+  }
+
+  .tg3 #our-solutions.program-explorer .wl-card-primary:hover {
+    color: var(--accent-hover);
+    background: var(--explorer-wash);
+    text-decoration: none;
+  }
+}
+
+.tg3 #our-solutions.program-explorer .wl-card-primary:active {
+  color: white;
+  background: var(--accent-hover);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  #our-solutions .explore-marker {
+    transition: transform var(--duration-fast) var(--ease-smooth-out),
+      width var(--duration-fast) var(--ease-smooth-out);
+  }
+
+  .tg3 #our-solutions :is(.explore-tabs button, .explore-goal-options button, .wl-card-primary, h3 a) {
+    transition: color var(--duration-quick) ease-out,
+      background-color var(--duration-quick) ease-out,
+      border-color var(--duration-quick) ease-out,
+      scale var(--duration-quick) var(--ease-smooth-out);
+  }
+
+  .tg3 #our-solutions .wl-service-card {
+    transition: border-color var(--duration-quick) ease-out,
+      box-shadow var(--duration-fast) var(--ease-smooth-out);
+  }
+}
+
+@media (max-width: 600px) {
+  .explore-tabs .stage-suffix { display: none; }
+  .wl-hubspot .explore-tabs { grid-template-columns: 1fr 1fr 1.35fr; }
+}
+
+.service-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0 8px;
+  margin-top: auto;
+}
+.save-program {
+  position: relative;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 13.5px;
+  font-weight: 550;
+  border-radius: var(--corner-detail);
+  color: var(--wl-muted);
+  cursor: pointer;
+}
+.save-program[aria-pressed="true"],
+.save-program:focus-visible {color: var(--accent-text)}
+.save-program[aria-pressed="true"] svg {fill: currentColor}
+@media (hover:hover) {
+  .save-program:hover {color:var(--accent-text)}
+}
+.review-saved {
+  display: flex;
+  width: fit-content;
+  margin: 16px auto 0;
+  min-height: 44px;
+}
+@media (prefers-reduced-motion:no-preference) {
+  .save-program[aria-pressed=true] svg {animation: bookmark-set 220ms var(--ease-smooth-out)}
+  @keyframes bookmark-set {
+    from {transform: translateY(-3px) scale(.84)}
+    to {transform: none}
+  }
+}
+
+#our-solutions .goal-heading {
+  flex-wrap: wrap;
+  row-gap: 4px;
+}
+
+/* Reserve the clear icon's space so a selection never moves the next goal. */
+#our-solutions .explore-goal-options button:has(svg) {
+  position: relative;
+  padding-inline: 24px;
+  text-align: center;
+}
+#our-solutions .explore-goal-options svg {
+  position: absolute;
+  inset-inline-end: 7px;
+  top: calc(50% - 7px);
+  opacity: 0;
+}
+#our-solutions .explore-goal-options button[aria-pressed="true"] svg {
+  opacity: 1;
+}
+
+#our-solutions .wl-service-card h3 a {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+#our-solutions .wl-service-card h3 span {
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+#our-solutions .wl-service-card h3 svg {
+  flex: none;
+  margin-top: .18em;
+}
+#our-solutions .save-program:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  #our-solutions .explore-goal-options svg {
+    transition: opacity var(--duration-quick) ease-out;
+  }
+  #our-solutions .save-program {
+    transition: color var(--duration-quick) ease-out, scale var(--duration-quick) var(--ease-smooth-out);
+  }
+  #our-solutions .save-program:active {scale: .97}
+}
+
+/* Preserve room for both actions on the narrowest screens. */
+@media (max-width: 370px) {
+  #our-solutions .wl-service-card:has(.save-program) .wl-service-card-body {display:contents}
+  #our-solutions .wl-service-card:has(.save-program) .service-scene {grid-row:1 / 3}
+  #our-solutions .wl-service-card:has(.save-program) .wl-service-desc {grid-column:2}
+  #our-solutions .wl-service-card:has(.save-program) .service-actions {grid-column:1 / -1}
+  .tg3 #our-solutions.program-explorer .wl-service-cards > .wl-service-card:has(.save-program) {row-gap:6px}
+}
+@media (max-width: 420px) {
+  #our-solutions .explore-goal-options button:has(svg) {
+    padding-inline: 18px;
+    overflow-wrap: anywhere;
+  }
+  #our-solutions .explore-goal-options svg {inset-inline-end: 3px}
+}

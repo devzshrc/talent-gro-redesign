@@ -888,9 +888,17 @@ export function ServiceCommandModal({
   const items = useMemo(() => {
     const q = query.trim();
     if (q) {
-      return searchServices(activePerson, q)
-        .filter(({ person }) => "planner" in person === organization)
-        .slice(0, 12);
+      const matches = searchServices(activePerson, q)
+        .filter(({ person }) => "planner" in person === organization);
+      // Some menu labels differ from the underlying catalogue names.
+      const label = q.toLowerCase().replace(/\s+/g, " ");
+      const exact = [activePerson, ...audiences(organization).filter(p => p.id !== activePerson.id)]
+        .flatMap(person => services(person)
+          .filter(product => serviceName(product).toLowerCase() === label)
+          .map(product => ({ person, product })));
+      return [...exact, ...matches.filter(({ person, product }) =>
+        !exact.some(hit => hit.person.id === person.id && hit.product.href === product.href)
+      )];
     }
     const defaults: {
       person: Person;
@@ -933,8 +941,11 @@ export function ServiceCommandModal({
       ) {
         e.preventDefault();
         onClose("keyboard");
-      } else if (e.target !== inputRef.current) return;
-      else if (e.key === "ArrowDown") {
+        return;
+      }
+      if (e.target !== inputRef.current || !items.length ||
+          e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+      if (e.key === "ArrowDown") {
         e.preventDefault();
         pointerSelection.current = false;
         setActiveIndex((i) => Math.min(i + 1, Math.max(0, items.length - 1)));
@@ -995,15 +1006,17 @@ export function ServiceCommandModal({
             role="combobox"
             aria-autocomplete="list"
             aria-expanded={items.length > 0}
-            aria-controls="service-options"
+            aria-controls={items.length ? "service-options" : undefined}
+            aria-describedby="service-search-help"
             aria-activedescendant={
               items[activeIndex] ? `service-option-${activeIndex}` : undefined
             }
             type="search"
-            enterKeyHint="search"
+            enterKeyHint="go"
+            autoComplete="off"
             value={query}
             onChange={(e) => updateQuery(e.target.value)}
-            placeholder="Search services…"
+            placeholder={organization ? "Search programs…" : "Search individual services…"}
             aria-label={
               organization
                 ? "Search organization services"
@@ -1034,8 +1047,13 @@ export function ServiceCommandModal({
           </button>
         </div>
 
+        <span id="service-search-help" className="sr-only">
+          Use Up and Down to select a result, Enter to open it, or Escape to close search.
+        </span>
         <span role="status" className="sr-only">
-          {query.trim() && (items.length ? `${items.length} results shown` : "No matching services")}
+          {query.trim() && (items.length
+            ? `${items.length} ${items.length === 1 ? "result" : "results"} shown`
+            : "No matching services")}
         </span>
         <div
           className="wl-cmd-list"
@@ -1043,14 +1061,14 @@ export function ServiceCommandModal({
           role={items.length ? "listbox" : "region"}
           aria-label="Search results"
         >
-          <div className="wl-cmd-section-label" role="presentation">
+          <div className="wl-cmd-section-label" aria-hidden="true">
             {query.trim()
               ? `${items.length} matching ${items.length === 1 ? "service" : "services"}`
-              : "Suggested services"}
+              : organization ? "Programs for organizations" : "Services for individuals"}
           </div>
           {items.length === 0 ? (
             <div className="wl-cmd-empty">
-              <p>No exact match for “{query}”.</p>
+              <p>No matches for “{query}” in {organization ? "Organizations" : "Individuals"}.</p>
               <Link
                 href={enquiryFor(activePerson)}
                 onClick={() => onClose("external")}
@@ -1080,19 +1098,12 @@ export function ServiceCommandModal({
                     onClose("external");
                   }}
                 >
-                  <span className="wl-custom-icon-box">
-                    <ServiceSymbol href={product.href} />
-                  </span>
+                  <ServiceSymbol href={product.href} />
                   <span className="wl-cmd-text">
                     <strong>{serviceName(product)}</strong>
                     <small>{product.goal}</small>
                   </span>
-                  <span
-                    className="wl-pill-tag"
-                    style={{ color: meta.color, backgroundColor: meta.bg }}
-                  >
-                    {meta.short}
-                  </span>
+                  <span className="wl-cmd-audience">{meta.short}</span>
                   <ArrowUpRight
                     size={15}
                     className="wl-cmd-arrow"

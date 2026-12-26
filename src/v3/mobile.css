@@ -183,12 +183,12 @@
 @media (max-height: 480px) and (max-width: 1060px) {
   .tg3 #navigation .directory-tabs {position: static}
   .tg3 .wl-page :is(a,button,label) {scroll-margin-top: 76px}
-  .tg3 .wl-hero-stage {padding-block: 24px 20px}
+  .tg3 .wl-hero-stage {padding-block: 32px 28px}
   .tg3 .wl-hero-copy h1 {font-size: clamp(28px, 5vw, 40px)}
 }
 
 @media (pointer: coarse) {
-  .tg3 :is(.portrait-link, .wl-guide-tile, .program-shortlist-option, .wl-faq-trigger,
+  .tg3 :is(:where(.wl-hubspot) .portrait-link, .reading-list a, .program-shortlist-option, .wl-faq-trigger,
     .explore-goal-options button, .session-photos button, .session-viewer button,
     .tg-menu, .wl-nav-search, .t-tab, .wl-card-primary, .wl-hero-actions a,
     .wl-closing-actions a, .program-shortlist-actions button):active:not(:disabled) {
@@ -202,11 +202,11 @@
 }
 
 @media (pointer: coarse) and (prefers-reduced-motion: no-preference) {
-  .tg3 :is(.portrait-link, .wl-guide-tile, .program-shortlist-option, .session-photos button,
+  .tg3 :is(:where(.wl-hubspot) .portrait-link, .reading-list a, .program-shortlist-option, .session-photos button,
     .session-viewer button, .tg-menu, .wl-nav-search, .explore-goal-options button) {
     transition: scale 150ms cubic-bezier(.23, 1, .32, 1), opacity 140ms, background-color 160ms, border-color 160ms;
   }
-  .tg3 :is(.portrait-link, .wl-guide-tile, .program-shortlist-option, .session-photos button,
+  .tg3 :is(:where(.wl-hubspot) .portrait-link, .reading-list a, .program-shortlist-option, .session-photos button,
     .session-viewer button, .tg-menu, .wl-nav-search, .explore-goal-options button):active {
     scale: .98;
     transition-duration: 100ms;
@@ -214,16 +214,12 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .tg3 .program-shortlist-option .service-sketch {
-    transition: transform 160ms cubic-bezier(.23, 1, .32, 1);
-  }
-  .tg3 .program-shortlist-option:has(:checked) .service-sketch {transform: translateY(-2px)}
   .tg3 .session-content > img {animation: photo-in 140ms ease-out}
   @keyframes photo-in {from {opacity: .65} to {opacity: 1}}
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .tg3 .wl-page :is(.wl-faq-body, .wl-faq-trigger svg, .wl-guide-tile, .session-viewer),
+  .tg3 .wl-page :is(.wl-faq-body, .wl-faq-trigger svg, .reading-list a, .session-viewer),
   .tg3 #navigation .wl-mega-panel {
     transition: none !important;
   }
@@ -255,8 +251,149 @@
 }
 
 @media (max-width: 480px) and (max-height: 740px) {
-  .tg3 .wl-page .wl-hero-stage {padding-block: 24px 20px}
+  .tg3 .wl-page .wl-hero-stage {padding-block: 32px 28px}
   .tg3 .wl-hero-copy p {margin-bottom: 16px}
   .tg3 .portrait-strip > .portrait-grid {min-height: 0}
   .tg3 .portrait-grid .portrait-link {min-height: 96px}
+}
+
+@media (max-width: 700px) {
+  .tg3 .wl-hero-copy p {line-height: 1.45}
+  .tg3 .wl-hero-copy h1 {letter-spacing: -.034em}
+  .tg3 .portrait-strip > .portrait-grid {min-height: 0; gap: 12px}
+  .tg3 .portrait-grid .portrait-link {min-height: clamp(96px, 26vw, 114px)}
+  .tg3 .portrait-grid .portrait-link span {
+    font: 580 16px/1.24 var(--site-font);
+    letter-spacing: -.025em;
+  }
+  .tg3 .portrait-grid .portrait-link small {font-size: 13px}
+  .tg3 .wl-page .partner-heading h2 {font: 560 18px/1.25 var(--site-font); letter-spacing: -.025em}
+  .tg3 .wl-page .partner-grid {gap: 18px 14px}
+  .tg3 .wl-page .partner-grid img {height: clamp(36px, 11vw, 50px)}
+  .tg3 .wl-page .explore-goal-options {gap: 8px}
+  .tg3 .wl-page .explore-goal-options button {font-size: 13.5px}
+  .tg3 .wl-page .explore-tabs button {line-height: 1.25}
+  .tg3 .wl-page .collaboration-map-copy {padding: 16px}
+  .tg3 .wl-page .collaboration-map-copy a {min-height: 44px}
+  .tg3 .wl-page .program-shortlist-option {min-height: 50px}
+  .tg3 .wl-closing-actions a {min-height: 48px}
+  .tg3 .wl-footer-cols a {text-wrap: pretty}
+}
+@media (max-width: 340px) {
+  .tg3 .wl-hero-copy h1 {letter-spacing: -.041em}
+}
+@media (max-width: 540px) {
+  .tg3 .wl-page .wl-hero-stage {padding-block: var(--section-space) 24px}
+  .tg3 #our-solutions.program-explorer .wl-service-cards {gap: 12px}
+  .tg3 #our-solutions.program-explorer .wl-service-cards > .wl-service-card {
+    padding: 15px 14px 6px;
+    gap: 14px;
+    grid-template-columns: clamp(70px, 22vw, 100px) minmax(0, 1fr);
+  }
+  .tg3 #our-solutions .program-card-preview {align-self: start}
+  .tg3 #our-solutions.program-explorer .wl-service-card h3 a {
+    justify-content: space-between;
+    line-height: 1.26;
+  }
+  .tg3 #our-solutions.program-explorer .wl-service-desc {line-height: 1.46}
+  .tg3 #our-solutions .wl-service-card-body {min-width: 0}
+}
+@media (max-width: 360px) {
+  .tg3 .portrait-grid .portrait-link span {font-size: 15px}
+  .tg3 .portrait-grid .portrait-link :is(span, small) {margin-inline: 10px}
+  .tg3 #our-solutions.program-explorer .wl-service-cards > .wl-service-card {
+    padding-inline: 10px;
+    gap: 10px;
+  }
+}
+@media (pointer:coarse) {
+  .tg3 :is(.session-pages button, .collaboration-pin, .wl-closing-actions a, .save-program, .wl-text-link):active {opacity:.74}
+  .tg3 .wl-page :is(:where(.wl-hubspot) .portrait-link, .reading-list a, .session-pages button, .wl-faq-trigger, .save-program, .wl-card-primary) {
+    touch-action: manipulation;
+  }
+}
+
+/* Leave the destination visible below the two-row phone header. */
+@media (max-width:1060px) {
+  .tg3[data-signal=true] .wl-page :is(#comparison,#stories,#sessions,#guides,#faq,#our-solutions,#program-shortlist) {
+    scroll-margin-top:84px;
+  }
+}
+@media (max-width:680px) {
+  .tg3[data-signal=true] .wl-page :is(#comparison,#stories,#sessions,#guides,#faq,#our-solutions,#program-shortlist) {
+    scroll-margin-top:140px;
+  }
+}
+@media (max-width:700px) {
+  .tg3 .wl-page .reading-list a:not(:first-child) {min-height:64px}
+  .tg3 .wl-page .service-actions button {min-height:44px}
+}
+@media (pointer:coarse) {
+  .tg3 :is(.faq-more,.wl-footer-base button,.wl-strip-links a,.footer-contact a,.wl-footer-cols a,
+    .wl-footer-policies a,.wl-faq-inner a,.partner-heading a,.wl-faq-trigger):active {color:var(--accent-text);opacity:.75}
+}
+@media (max-width:1060px) and (prefers-reduced-motion:no-preference) {
+  .page-index a {transition:background-color var(--duration-quick) ease-out}
+  .tg3 .wl-page .wl-faq-item:nth-child(n+5),
+  .tg3 #our-solutions .wl-service-card {
+    animation:mobile-content-in var(--duration-fast) var(--ease-smooth-out);
+  }
+  @keyframes mobile-content-in {
+    from {opacity:.55; translate:0 4px}
+    to {opacity:1; translate:0 0}
+  }
+  .tg3 :is(.reading-list a, .wl-strip-links a, .wl-hero-actions a, .wl-closing-actions a) svg {
+    transition:translate var(--duration-quick) var(--ease-smooth-out);
+  }
+  .tg3 .wl-page :is(.reading-list a,.wl-hero-actions a):active .lucide-arrow-right,
+  .tg3 .wl-closing-actions a:active .lucide-arrow-right {translate:3px 0}
+  .tg3 .wl-page .wl-strip-links a:active svg {translate:2px -2px}
+  .tg3 .wl-page .wl-hero-actions a:active .lucide-arrow-down {translate:0 3px}
+}
+
+@media (max-width:700px) {
+  .tg3 :is(.session-photos,.wl-quote-grid,.partner-track) > * {scroll-snap-stop:always}
+  .tg3 .session-controls {align-items:flex-start}
+  .tg3 .session-controls > div {min-width:0; text-wrap:pretty}
+  .tg3 .partner-controls button:active {background:var(--accent-soft)}
+}
+@media (max-width:700px) and (prefers-reduced-motion:no-preference) {
+  .tg3 .session-viewer[open] {animation:session-open var(--duration-fast) var(--ease-smooth-out)}
+  .tg3 .session-viewer[open]::backdrop {animation:session-dim var(--duration-fast) ease-out}
+  @keyframes session-open {from {opacity:0;transform:translateY(8px) scale(.985)}}
+  @keyframes session-dim {from {opacity:0}}
+  .tg3 .partner-controls button {transition:scale var(--duration-quick) var(--ease-smooth-out)}
+  .tg3 .partner-controls button:active {scale:.94}
+}
+
+/* Anchor each tray to its trigger, keeping phone enquiries in thumb reach. */
+.tg3 .wl-cmd-backdrop > :is(.wl-quick-modal, .wl-cmd-box) {
+  transform-origin: var(--tray-origin, center);
+}
+@media (max-width:760px) {
+  .tg3 .wl-cmd-backdrop:has(.wl-quick-modal) {align-items: flex-end}
+  .tg3 .wl-cmd-backdrop > .wl-quick-modal {transform-origin: center bottom}
+}
+@media (prefers-reduced-motion:no-preference) {
+  .tg3 .tg-login-panel {transform-origin: right top}
+  .tg3 .wl-mega-panel {transform-origin: top center}
+  @media (max-width:1060px) {
+    .tg3[data-signal=true] #navigation {
+      transform-origin: right top;
+      clip-path: inset(0 0 16% 16% round var(--corner-card));
+      transition: opacity 150ms, transform 150ms var(--ease-smooth-out),
+        clip-path 150ms var(--ease-smooth-out), visibility 0s 150ms;
+    }
+    .tg3[data-signal=true] #navigation[data-open=true] {
+      clip-path: inset(-60px round var(--corner-card));
+      transition: opacity 150ms, transform 250ms var(--ease-smooth-out),
+        clip-path 250ms var(--ease-smooth-out), visibility 0s;
+    }
+  }
+  @media (max-width:760px) {
+    .tg3 .wl-cmd-backdrop[data-state=open] > .wl-quick-modal {
+      transition: transform 250ms var(--ease-smooth-out), opacity 150ms;
+      @starting-style {transform: translateY(30px) scale(.97)}
+    }
+  }
 }

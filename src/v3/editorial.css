@@ -1,0 +1,62 @@
+@font-face {
+  font-family:Switzer;
+  font-weight:100 900;
+  font-style:italic;
+  src:url("../fonts/Switzer-VariableItalic.woff2") format("woff2");
+  font-display:swap;
+}
+
+/* Shared landing grid */
+.tg3:has(.wl-page) {
+  --inset:clamp(20px,5.6vw,80px);
+  --rail:1400px;
+  --landing-title:clamp(30px,3.35vw,48px);
+  --landing-space:clamp(40px,5vw,72px);
+}
+.tg3 .wl-page {
+  --section-space:var(--landing-space);
+  --grid-gap:clamp(18px,2.4vw,36px);
+  --landing-panel-pad:clamp(18px,2.6vw,36px);
+  --landing-card-title:clamp(20px,1.65vw,24px);
+  --landing-card-copy:clamp(15px,1.15vw,17px);
+  --tile-space:clamp(14px,1.4vw,20px);
+  --mobile-art:clamp(74px,22vw,104px);
+  --group-space:clamp(60px,7vw,100px);
+  --landing-heading-gap:clamp(24px,3vw,40px);
+}
+/* The illustration frames the service. The text sits directly on the page. */
+.tg3 #our-solutions.program-explorer .wl-service-cards > .wl-service-card {
+  padding:0;
+  border:0;
+  background:transparent;
+  box-shadow:none;
+}
+.tg3 #our-solutions.program-explorer .wl-service-cards > .wl-service-card:has(h3 a:hover) {
+  box-shadow:none;
+}
+.tg3 #our-solutions.program-explorer .program-card-preview {
+  background:#f8f6f1;
+  border-radius:var(--corner-card);
+}
+.tg3 .wl-org-theme #our-solutions.program-explorer .program-card-preview {background:#f3f6fa}
+.tg3 #our-solutions.program-explorer .wl-service-desc {font-size:var(--landing-card-copy);line-height:1.5}
+.tg3 #our-solutions.program-explorer .wl-service-cards {row-gap:clamp(28px,3vw,44px)}
+.tg3[data-signal=true] .wl-page .wl-section h2,
+.tg3[data-signal=true]:has(.wl-page) footer.wl-closing .wl-closing-copy h2 {
+  font-size:var(--landing-title);
+  font-weight:510;
+  letter-spacing:-.034em;
+}
+.tg3:has(.wl-page) footer.wl-closing .wl-closing-copy h2 span {font-style:italic;font-weight:490}
+.tg3 .wl-page #stories .wl-quote-card blockquote {font-size:clamp(16px,1.35vw,20px);font-weight:440}
+@media(max-width:540px) {
+  .tg3 #our-solutions.program-explorer .wl-service-cards {row-gap:24px}
+  .tg3 #our-solutions.program-explorer .wl-service-cards > .wl-service-card {
+    padding:0;
+    border-radius:0;
+    border-top:0;
+    align-items:start;
+  }
+  .tg3 .wl-page {--landing-card-title:clamp(18px,4.9vw,20px)}
+  .tg3 #our-solutions.program-explorer .program-card-preview {border-radius:14px}
+}

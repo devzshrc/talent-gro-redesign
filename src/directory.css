@@ -413,7 +413,6 @@
   margin-top: 20px;
 }
 .campusSource {
-  border-inline-start: 3px solid var(--accent-mark);
   padding: 16px 18px;
   border-right: 0;
   margin-bottom: 36px;
@@ -461,7 +460,7 @@
 }
 .programOutline li svg {color:var(--accent-mark);margin-bottom:10px}
 .programOutline li strong {font-size:17px;line-height:1.25}
-.programOutline li span {color:var(--muted);font:450 15px/1.5 Geist,sans-serif}
+.programOutline li span {color:var(--muted);font:450 15px/1.5 var(--site-font)}
 .tg3:not(.meadow) .programOutline li {background:none;border:0;border-top:1px solid var(--rule);border-radius:0;padding-inline:0}
 .meadow .programOutline li {border:0;background:#f5f0ff}
 .meadow .programOutline li:nth-child(even) {background:#e8f8ef}

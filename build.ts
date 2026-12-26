@@ -9,7 +9,7 @@ import path from "node:path";
 const outdir = path.join(process.cwd(), "dist");
 await rm(outdir, { recursive: true, force: true });
 
-const entrypoints = ["src/index.html"];
+const entrypoints = ["src/index.html", "src/alternate.html"];
 
 const result = await Bun.build({
   entrypoints,
@@ -86,3 +86,8 @@ for (const { file, title } of routes) {
   );
   await Bun.write(path.join(outdir, "v3", file), page);
 }
+
+const alternate = await Bun.file(path.join(outdir, "alternate.html")).text();
+await Bun.write(path.join(outdir, "v2/index.html"), alternate);
+await Bun.write(path.join(outdir, "v2/organizations/index.html"),
+  alternate.replace(/<title>.*?<\/title>/, "<title>Organization programs | TalentGro</title>"));
